@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#eef2f6;color:#12202c}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#12202c}
 .layout{display:flex;flex-direction:column}
 /* ---------- карта ---------- */
 .map{position:relative;width:100%;aspect-ratio:650/450;overflow:hidden;background:#e8eef3;order:1}
@@ -23,15 +23,17 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#eef2f6;color:#12
 .badge{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.94);border-radius:999px;padding:5px 10px;
    font-size:11px;color:#43525f;box-shadow:0 1px 4px rgba(0,0,0,.15);z-index:4}
 .attr{position:absolute;right:6px;bottom:4px;font-size:9px;color:#5c6b7a;z-index:4}
-/* ---------- панель с карточкой ---------- */
-.panel{order:2;display:flex;flex-direction:column;gap:10px;padding:12px 10px 28px;background:#eef2f6}
-.card{display:none;background:#fff;border:1px solid #e2e8ee;border-radius:14px;overflow:hidden}
+/* ---------- карточка ---------- */
+.panel{order:2;background:#fff}
+.card{display:none;background:#fff}
 .card.on{display:block}
 .card.sold{opacity:.6}
-.soldtag{margin-left:8px;font-size:12px;font-weight:600;color:#b83838}
-.strip{display:flex;gap:3px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;background:#dfe6ec;height:220px}
-.strip img{flex:0 0 88%;width:88%;height:100%;object-fit:cover;scroll-snap-align:center;display:block;cursor:zoom-in}
-.body{padding:12px 14px 14px}
+.photo img{display:block;width:100%;height:260px;object-fit:cover;cursor:zoom-in;background:#eef2f6}
+.thumbs{display:flex;gap:5px;overflow-x:auto;padding:8px 10px;background:#fff;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs img{flex:0 0 auto;width:62px;height:46px;object-fit:cover;border-radius:7px;opacity:.72;border:2px solid transparent;cursor:pointer}
+.thumbs img.on{opacity:1;border-color:#12202c}
+.body{padding:10px 14px 12px}
 .row{display:flex;align-items:center;gap:8px}
 .num{flex:0 0 24px;height:24px;border-radius:50%;background:#12202c;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
 h3{margin:0;font-size:16px}
@@ -39,14 +41,18 @@ h3{margin:0;font-size:16px}
 .addr{margin:3px 0 6px;color:#5c6b7a;font-size:12.5px}
 .price{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .ppm{font-size:12px;font-weight:400;color:#5c6b7a;margin-left:7px}
+.soldtag{margin-left:8px;font-size:12px;font-weight:600;color:#b83838}
 .meta{margin:4px 0 6px;color:#5c6b7a;font-size:12.5px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 .tag{background:#e8f5ee;color:#14663a;border:1px solid #c4e6d3;border-radius:7px;padding:2px 8px;font-size:11.5px;font-weight:600}
 .tag2{background:#eef3f7;color:#26404f;border-radius:7px;padding:2px 8px;font-size:11.5px}
 .why{margin:0 0 10px;font-size:13px;line-height:1.5;color:#2b3f4d}
 .go{display:inline-block;text-decoration:none;background:#12202c;color:#fff;padding:8px 13px;border-radius:9px;font-size:13px}
-.pager{text-align:center;color:#7b8894;font-size:12px}
-footer{color:#7b8894;font-size:10.5px;padding:0 14px 24px;line-height:1.45}
+.cardnav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 12px;border-top:1px solid #eef2f6}
+.cardnav button{width:38px;height:34px;border:0;border-radius:9px;background:#eef3f7;color:#12202c;font-size:17px;line-height:1;cursor:pointer}
+.cardnav button:active{background:#e2e8ee}
+.cardnav .pos{font-size:12px;color:#5c6b7a}
+footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;background:#fff}
 /* ---------- полноэкранные фото ---------- */
 .lb{position:fixed;inset:0;background:#05090d;display:none;flex-direction:column;z-index:99}
 .lb.on{display:flex}
@@ -54,16 +60,14 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 24px;line-height:1.45}
 .lb .box img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;display:block}
 .lbx{position:absolute;top:6px;right:8px;color:#fff;font-size:30px;line-height:1;padding:8px 12px;cursor:pointer}
 .lbnum{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#cfd9e2;font-size:13px;pointer-events:none}
-/* ---------- десктоп: карта справа, карточка слева ---------- */
+/* ---------- десктоп ---------- */
 @media (min-width:900px){
   html,body{height:100%;overflow:hidden}
   .layout{flex-direction:row;height:100vh}
   .map{order:2;flex:1;height:100vh;aspect-ratio:auto;width:auto}
   .map .static{display:none}
   .map .tiles,.map .ringslayer{display:block}
-  .panel{order:1;width:420px;min-width:420px;height:100vh;overflow-y:auto;padding:14px 12px 20px;
-         border-right:1px solid #dbe3ea;background:#f6f8fa}
-  .pager{display:none}
+  .panel{order:1;width:420px;min-width:420px;height:100vh;overflow-y:auto;border-right:1px solid #e2e8ee}
   footer{display:none}
 }
 </style></head>
@@ -79,7 +83,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 24px;line-height:1.45}
   </div>
   <div class="panel">
     __CARDS__
-    <div class="pager" id="pager">1 / __N__ · свайп влево-вправо</div>
+    <footer>Источник: 2ГИС.Недвижимость, фото — CDN ЦИАН, карта — © Яндекс.Карты. Цены обновляются раз в сутки.</footer>
   </div>
 </div>
 <div id="lb" class="lb"><div class="box"></div><div class="lbx">&times;</div><div class="lbnum"></div></div>
@@ -89,10 +93,9 @@ var GEO = __GEO__;
 var map=document.getElementById('map'),tiles=document.getElementById('tiles'),rings=document.getElementById('ringslayer'),
     markers=[].slice.call(document.querySelectorAll('.m')),
     cards=[].slice.call(document.querySelectorAll('.card')),
-    pager=document.getElementById('pager'),
-    hint='свайп влево-вправо',
     desktop=window.matchMedia('(min-width:900px)'),
-    cur=-1;
+    lb=document.getElementById('lb'),box=lb.querySelector('.box'),num=lb.querySelector('.lbnum'),
+    lp=false,cur=0;
 
 function merc(lat,lon,z){var n=Math.pow(2,z)*256;var x=(lon+180)/360*n;var r=lat*Math.PI/180;
   var y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n;return {x:x,y:y};}
@@ -121,54 +124,61 @@ function drawDesktopMap(){
 
 function setHash(n){try{if(location.hash!=='#'+n)history.pushState({n:n},'','#'+n);}catch(e){}}
 function select(n,addHistory){
-  n=Math.max(-1,Math.min(cards.length-1,n));
-  if(n===cur)return;
+  n=Math.max(0,Math.min(cards.length-1,n));
+  if(n===cur&&cards[n].classList.contains('on'))return;
   cur=n;
   cards.forEach(function(c,i){c.classList.toggle('on',i===cur);});
   markers.forEach(function(m,i){m.classList.toggle('on',i===cur);});
-  if(pager)pager.textContent=cur<0?('1 / '+cards.length+' · '+hint):((cur+1)+' / '+cards.length+' · '+hint);
-  if(addHistory&&cur>=0)setHash(cur+1);
+  cards[cur].querySelectorAll('.pos').forEach(function(p){p.textContent=(cur+1)+' / '+cards.length;});
+  if(addHistory)setHash(cur+1);
 }
-markers.forEach(function(m,i){m.addEventListener('click',function(){select(i,true);
-  if(!desktop.matches&&cards[i])cards[i].scrollIntoView({block:'nearest',behavior:'smooth'});});});
+markers.forEach(function(m,i){m.addEventListener('click',function(){select(i,true);});});
 
-var sx=0,sy=0,sw=false;
-var panel=document.querySelector('.panel');
-panel.addEventListener('touchstart',function(e){if(e.target.closest('.strip')){sw=false;return;}
-  sx=e.touches[0].clientX;sy=e.touches[0].clientY;sw=true;},{passive:true});
-panel.addEventListener('touchend',function(e){if(!sw)return;sw=false;
-  var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
-  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))select(cur+(dx<0?1:-1),true);},{passive:true});
+cards.forEach(function(card,ci){
+  var main=card.querySelector('.photo img'),thumbs=[].slice.call(card.querySelectorAll('.thumbs img'));
+  thumbs.forEach(function(t,i){t.addEventListener('click',function(){
+    main.src=t.src;main.dataset.i=i;
+    thumbs.forEach(function(x){x.classList.toggle('on',x===t);});
+    main.scrollIntoView({block:'nearest'});
+  });});
+  var prev=card.querySelector('.prev'),next=card.querySelector('.next');
+  if(prev)prev.addEventListener('click',function(){select(cur-1,true);});
+  if(next)next.addEventListener('click',function(){select(cur+1,true);});
+  main.addEventListener('click',function(){
+    box.innerHTML='';
+    thumbs.forEach(function(t){var b=new Image();b.src=t.src.replace('-2.jpg','-1.jpg');box.appendChild(b);});
+    lb.classList.add('on');
+    try{history.pushState({lb:1},'');lp=true;}catch(e){lp=false;}
+    var i=parseInt(main.dataset.i||'0',10);
+    setTimeout(function(){box.scrollLeft=i*box.clientWidth;updLb();},40);
+  });
+});
 
-function fromHash(){var n=parseInt((location.hash||'').replace('#',''),10);return isNaN(n)?null:n-1;}
-var h=fromHash();
-select(h===null?0:h,false);
+function fromHash(){var n=parseInt((location.hash||'').replace('#',''),10);return isNaN(n)?0:n-1;}
+select(fromHash(),false);
 window.addEventListener('popstate',function(){
   if(lb.classList.contains('on')){lp=false;lb.classList.remove('on');return;}
-  var n=fromHash();select(n===null?0:n,false);});
-desktop.addEventListener('change',function(){select(desktop.matches?-1:(cur<0?0:cur),false);drawDesktopMap();});
+  select(fromHash(),false);});
+desktop.addEventListener('change',drawDesktopMap);
 window.addEventListener('resize',drawDesktopMap);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawDesktopMap);
 drawDesktopMap();
 
-var lb=document.getElementById('lb'),box=lb.querySelector('.box'),num=lb.querySelector('.lbnum'),lp=false;
-function upd(){num.textContent=(Math.round(box.scrollLeft/box.clientWidth)+1)+' / '+box.children.length;}
-box.addEventListener('scroll',upd);
-document.querySelectorAll('.strip').forEach(function(st){
-[].forEach.call(st.children,function(im,i){
-im.addEventListener('click',function(){
-box.innerHTML='';
-[].forEach.call(st.children,function(s){var b=new Image();b.src=s.src.replace('-2.jpg','-1.jpg');box.appendChild(b);});
-lb.classList.add('on');
-try{history.pushState({lb:1},'');lp=true;}catch(e){lp=false;}
-setTimeout(function(){box.scrollLeft=i*box.clientWidth;upd();},40);
-});});});
+function updLb(){num.textContent=(Math.round(box.scrollLeft/box.clientWidth)+1)+' / '+box.children.length;}
+box.addEventListener('scroll',updLb);
 function closeLb(){if(lp){history.back();}else{lb.classList.remove('on');}}
 lb.querySelector('.lbx').addEventListener('click',closeLb);
 var lx=0,ly=0,lm=false;
 box.addEventListener('touchstart',function(e){lx=e.touches[0].clientX;ly=e.touches[0].clientY;lm=false;},{passive:true});
 box.addEventListener('touchmove',function(e){if(Math.abs(e.touches[0].clientX-lx)>8||Math.abs(e.touches[0].clientY-ly)>8)lm=true;},{passive:true});
 box.addEventListener('touchend',function(){if(!lm)closeLb();});
+
+/* свайп по карточке (мобильный) */
+var panel=document.querySelector('.panel'),sx=0,sy=0,sw=false;
+panel.addEventListener('touchstart',function(e){if(e.target.closest('.thumbs')){sw=false;return;}
+  sx=e.touches[0].clientX;sy=e.touches[0].clientY;sw=true;},{passive:true});
+panel.addEventListener('touchend',function(e){if(!sw)return;sw=false;
+  var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))select(cur+(dx<0?1:-1),true);},{passive:true});
 })();
 </script>
 </body></html>
