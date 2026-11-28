@@ -137,7 +137,7 @@ def main():
         ph = [u.replace(PREFIX, "") for u in c["photos"]]
         main_img = ph[0] if ph else ""
         thumbs = "".join(
-            f'<img src="{u}" data-i="{i}" class="{"on" if i == 0 else ""}">' for i, u in enumerate(ph)
+            f'<img src="{u}" data-i="{i}" draggable="false" class="{"on" if i == 0 else ""}">' for i, u in enumerate(ph)
         )
         sold = ' sold' if c.get("sold") else ""
         soldtag = '<span class="soldtag">снято</span>' if c.get("sold") else ""
@@ -146,15 +146,21 @@ def main():
       <div class="photo"><img src="{main_img}" data-i="0" alt=""></div>
       <div class="thumbs">{thumbs}</div>
       <div class="body">
-        <div class="row"><span class="num">{c['n']}</span><h3>{c['title']}</h3><span class="cnt">{len(ph)} фото</span></div>
+        <div class="row">
+          <button class="prev" aria-label="предыдущая квартира">‹</button>
+          <span class="num">{c['n']}</span>
+          <h3>{c['title']}</h3>
+          <span class="cnt">{len(ph)} фото</span>
+          <button class="next" aria-label="следующая квартира">›</button>
+        </div>
         <p class="addr">{c['addr']}</p>
+        <p class="cpos"></p>
         <div class="price">{c['price']/1e6:.2f} млн ₽<span class="ppm">{round(c['ppm']/1000)} тыс. ₽/м²</span>{soldtag}</div>
         <p class="meta">{c['floors']} · {c['walk']}</p>
         <div class="tags"><span class="tag">{c['repair']}</span><span class="tag2">{c['tag']}</span></div>
         <p class="why">{c['why']}</p>
         <a class="go" href="{c['url']}" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
-      <div class="cardnav"><button class="prev" aria-label="предыдущая">‹</button><span class="pos"></span><button class="next" aria-label="следующая">›</button></div>
     </article>""")
 
     geo = {
