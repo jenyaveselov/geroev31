@@ -43,7 +43,7 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#12202
   border-top:1px solid #e6ecf2;backdrop-filter:blur(6px)}
 .nav button{width:44px;height:44px;border:0;border-radius:50%;background:#12202c;color:#fff;font-size:22px;line-height:1;cursor:pointer}
 .nav button:active{background:#24435a}
-.nav .pos{font-size:12.5px;color:#5c6b7a}
+.nav .pos{font-size:22px;font-weight:600;color:#12202c}
 .panel{padding-bottom:76px}
 .cpos{margin:0 0 6px;font-size:11.5px;color:#8a98a6}
 .num{flex:0 0 24px;height:24px;border-radius:50%;background:#12202c;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
@@ -68,6 +68,16 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 .lb .box img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;display:block}
 .lbx{position:absolute;top:6px;right:8px;color:#fff;font-size:30px;line-height:1;padding:8px 12px;cursor:pointer}
 .lbnum{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#cfd9e2;font-size:13px;pointer-events:none}
+/* ---------- мобильная версия: только превью, во всю ширину ---------- */
+@media (max-width:899px){
+  .card{border:0;border-radius:0}
+  .photo{display:none}
+  .thumbs{padding:0;gap:2px;border-top:2px solid #fff;background:#fff}
+  .thumbs img{width:124px;height:92px;border-radius:0;border:0;opacity:1}
+  .thumbs img.on{border:0;opacity:1}
+  .body{padding:10px 14px 10px}
+  .strip{}
+}
 /* ---------- десктоп ---------- */
 @media (min-width:900px){
   html,body{height:100%;overflow:hidden}
@@ -254,20 +264,25 @@ function select(n,addHistory){
 }
 markers.forEach(function(m,i){m.addEventListener('click',function(){select(i,true);});});
 
+function openLb(card,i){
+  var thumbs=[].slice.call(card.querySelectorAll('.thumbs img'));
+  box.innerHTML='';
+  thumbs.forEach(function(t){var b=new Image();b.src=t.src.replace('-2.jpg','-1.jpg');box.appendChild(b);});
+  lb.classList.add('on');
+  try{history.pushState({lb:1},'');lp=true;}catch(e){lp=false;}
+  setTimeout(function(){box.scrollLeft=i*box.clientWidth;updLb();},40);
+}
 cards.forEach(function(card,ci){
   var main=card.querySelector('.photo img'),thumbs=[].slice.call(card.querySelectorAll('.thumbs img'));
+  function mobileOnly(){return !main||!main.offsetParent;}
   thumbs.forEach(function(t,i){t.addEventListener('click',function(){
+    if(mobileOnly()){openLb(card,i);return;}
     main.src=t.src;main.dataset.i=i;
     thumbs.forEach(function(x){x.classList.toggle('on',x===t);});
     main.scrollIntoView({block:'nearest'});
   });});
-  main.addEventListener('click',function(){
-    box.innerHTML='';
-    thumbs.forEach(function(t){var b=new Image();b.src=t.src.replace('-2.jpg','-1.jpg');box.appendChild(b);});
-    lb.classList.add('on');
-    try{history.pushState({lb:1},'');lp=true;}catch(e){lp=false;}
-    var i=parseInt(main.dataset.i||'0',10);
-    setTimeout(function(){box.scrollLeft=i*box.clientWidth;updLb();},40);
+  if(main)main.addEventListener('click',function(){
+    openLb(card,parseInt(main.dataset.i||'0',10));
   });
 });
 
