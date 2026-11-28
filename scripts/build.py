@@ -168,22 +168,51 @@ def main():
       </div>
     </article>""")
 
-    rows_html = []
-    for c in cards:
-        rows_html.append(
-            f'<tr data-n="{c["n"]}"><td>{c["n"]}</td>'
-            f'<td class="a">{c["addr"]}</td>'
-            f'<td>{c["area"]:g}</td>'
-            f'<td>{str(round(c["price"]/1e6,2)).replace(".", ",")}</td>'
-            f'<td>{round(c["ppm"]/1000)}</td>'
-            f'<td>{c["floors"]}</td>'
-            f'<td>{c["walk"].replace(" мин пешком","")}</td>'
-            f'<td class="r">{"да" if "по описанию" in c["repair"] else "—"}</td></tr>'
+    def _lerp(a, b, t):
+        return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+    def _rgb(v, lo, hi, higher_better):
+        p = 0.5 if hi == lo else (v - lo) / (hi - lo)
+        if not higher_better:
+            p = 1 - p
+        worst, mid, best = (249, 205, 205), (255, 243, 199), (197, 233, 199)
+        c = _lerp(worst, mid, p * 2) if p < 0.5 else _lerp(mid, best, (p - 0.5) * 2)
+        return f"background:rgb({c[0]},{c[1]},{c[2]})"
+
+    metrics = [
+        ("Площадь, м²", [c["area"] for c in cards], True,
+         lambda c: f'{c["area"]:g}'),
+        ("Цена, млн ₽", [c["price"] / 1e6 for c in cards], False,
+         lambda c: str(round(c["price"] / 1e6, 2)).replace(".", ",")),
+        ("₽ за м², тыс.", [c["ppm"] / 1000 for c in cards], False,
+         lambda c: str(round(c["ppm"] / 1000))),
+        ("Пешком, мин", [int(c["walk"].split()[0]) for c in cards], False,
+         lambda c: c["walk"].split()[0]),
+        ("Оценка", [float(c["tag"].split()[-1].replace(",", ".")) for c in cards], True,
+         lambda c: c["tag"].split()[-1]),
+    ]
+
+    head = "".join(f'<th data-n="{c["n"]}">{c["n"]}</th>' for c in cards)
+    rows = []
+    for title, vals, higher, fmt in metrics:
+        lo, hi = min(vals), max(vals)
+        cells = "".join(
+            f'<td data-n="{c["n"]}" style="{_rgb(v, lo, hi, higher)}">{fmt(c)}</td>'
+            for c, v in zip(cards, vals)
         )
+        rows.append(f'<tr><th>{title}</th>{cells}</tr>')
+
+    floors = "".join(f'<td data-n="{c["n"]}">{c["floors"]}</td>' for c in cards)
+    rows.append(f'<tr><th>Этаж</th>{floors}</tr>')
+    repair = "".join(
+        f'<td data-n="{c["n"]}" style="background:{"rgb(197,233,199)" if "по описанию" in c["repair"] else "rgb(240,240,240)"}">'
+        f'{"да" if "по описанию" in c["repair"] else "—"}</td>' for c in cards
+    )
+    rows.append(f'<tr><th>Ремонт</th>{repair}</tr>')
+
     table = (
-        '<div class="cmpwrap"><table class="cmp"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"><col class="c8"></colgroup><thead><tr>'
-        '<th>№</th><th>Адрес</th><th>м²</th><th>млн ₽</th><th>₽/м²</th><th>Эт.</th><th>Мин</th><th>Рем.</th>'
-        '</tr></thead><tbody>' + "".join(rows_html) + "</tbody></table></div>"
+        '<div class="cmpwrap"><table class="cmp cmp-t"><thead><tr><th>Параметр</th>'
+        + head + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
     )
 
     geo = {
