@@ -17,13 +17,17 @@ except Exception:
     print("telegram: нет changes.json")
     sys.exit(0)
 
+BASE = "https://jenyaveselov.github.io/geroev31/"
 lines = []
 for p in ch.get("prices", []):
     d = p["new"] - p["old"]
     sign = "−" if d < 0 else "+"
-    lines.append(f"• №{p['n']} {p['addr']}: {p['old']/1e6:.2f} → {p['new']/1e6:.2f} млн ({sign}{abs(d)/1e3:.0f} тыс.)")
+    lines.append(
+        f'• <a href="{BASE}#{p["n"]}">№{p["n"]}</a> {p["addr"]}: '
+        f'{p["old"]/1e6:.2f} → {p["new"]/1e6:.2f} млн ({sign}{abs(d)/1e3:.0f} тыс.)'
+    )
 for s in ch.get("sold", []):
-    lines.append(f"• №{s['n']} {s['addr']}: снято с продажи")
+    lines.append(f'• <a href="{BASE}#{s["n"]}">№{s["n"]}</a> {s["addr"]}: снято с продажи')
 for n in ch.get("new", [])[:6]:
     lines.append(f"• новый лот {n['price']/1e6:.2f} млн — {n['addr']}")
 
@@ -32,7 +36,7 @@ if not lines:
     sys.exit(0)
 
 text = "🏠 <b>Подборка у пр. Героев 31 обновилась</b>\n" + "\n".join(lines[:15])
-text += '\n<a href="https://jenyaveselov.github.io/geroev31/">Открыть страницу</a>'
+text += f'\n<a href="{BASE}">Открыть страницу</a>'
 
 data = urllib.parse.urlencode({
     "chat_id": CHAT,
