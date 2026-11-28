@@ -228,6 +228,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 .dbintro{font-size:15px;line-height:1.35;color:#12202c;font-weight:600;margin:2px 0 8px}
 .dbtop h2{margin:0 0 8px;font-size:14px;font-weight:400;color:#3b4b57}
 .dbfilters button.on{background:#12202c;color:#fff;border-color:#12202c}
+.cardhost .card{display:block!important}
 </style>
 <div class="dbtop">
   <div class="dbintro">Чем больше критериев включено, тем меньше влияние каждого. «Очень важно» — только тому, без чего вариант не подходит.</div>
@@ -382,7 +383,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
     Array.prototype.forEach.call(table.querySelectorAll('.row'), function (tr) {
       tr.classList.toggle('sel', tr.getAttribute('data-id') === String(i.id));
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    try { host.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { host.scrollIntoView(); }
   }
 
   function buildRows(list) {
