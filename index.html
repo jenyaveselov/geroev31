@@ -241,6 +241,17 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 .mapbtn.on{color:#1f8a4c}
 .mapbtn svg{width:16px;height:15px;display:block}
 .scoreInl{font-weight:700;margin-right:6px}
+
+.tags{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.scorebox{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;padding:6px 9px;border-radius:10px;background:#eef3f7}
+.scorebox .sbl{font:600 10px "Segoe UI",Arial;color:#5c6b7a;line-height:1.1}
+.scorebox .sbv{font:700 20px "Segoe UI",Arial;color:#12202c;line-height:1.05}
+.scorebox.green{background:#e3f3e7}
+.scorebox.green .sbv{color:#22714a}
+.scorebox.green .sbl{color:#22714a}
+.scorebox.gold{background:#f8eed2}
+.scorebox.gold .sbv,.scorebox.gold .sbl{color:#8a6a12}
+.why b{font-weight:600}
 </style>
 <div class="dbtop">
   <h2 id="dbtitle" data-stamp="28.11 12:42"></h2>
@@ -367,23 +378,67 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
     return out;
   }
 
+  function medianPpm() {
+    if (window.__medPpm) return window.__medPpm;
+    var v = db.items.filter(function (i) { return i.status !== 'gone'; }).map(function (i) { return i.ppm; }).sort(function (a, b) { return a - b; });
+    window.__medPpm = v[Math.floor(v.length / 2)] || 0;
+    return window.__medPpm;
+  }
+
+  function prosCons(i) {
+    var pros = [], cons = [], m = medianPpm();
+    if (i.dist <= 800) pros.push('рядом с пр. Героев, 31');
+    else if (i.dist <= 1500) pros.push('в пешей доступности');
+    else cons.push('далеко от цели');
+
+    if (i.ppm < m * 0.9) pros.push('метр дешевле среднего');
+    else if (i.ppm > m * 1.15) cons.push('метр дороже среднего');
+
+    if (i.area >= 55) pros.push('много места');
+    else if (i.area < 42) cons.push('площадь небольшая');
+
+    var f = floorNum(i), ft = floorsTotal(i);
+    if (f === 1) cons.push('первый этаж');
+    else if (ft && f === ft) cons.push('последний этаж');
+    else if (f > 1) pros.push(f + '-й этаж');
+
+    var rl = i.remont_level;
+    if (rl >= 2) pros.push('хорошая отделка');
+    else if (rl === 0) cons.push('нужен ремонт');
+
+    if (i.year && +i.year >= 2015) pros.push('новый дом');
+    else if (i.year && +i.year < 1980) cons.push('старый фонд');
+
+    var d = dropOf(i);
+    if (d > 0) pros.push('подешевело на ' + Math.round(d / 1000) + ' тыс.');
+
+    if (!i.photos || !i.photos.length) cons.push('нет фотографий');
+    return { pros: pros.slice(0, 4), cons: cons.slice(0, 3) };
+  }
+
   function cardHtml(i) {
     var title = (i.rooms ? i.rooms + '-комната, ' : 'Студия, ') + num(i.area, 1) + ' м²';
     var photo = (i.photos && i.photos[0]) ? i.photos[0] : '';
-    var repair = typeof i.remont_level === 'number'
-      ? ['без ремонта', 'косметический', 'евроремонт', 'дизайнерский'][i.remont_level]
-      : 'ремонт не указан';
+    var pc = prosCons(i);
+    var rank = parseInt(i._rank, 10) || 999;
+    var boxCls = rank <= 3 ? ' gold' : (rank <= 10 ? ' green' : '');
+
     var h = '<article class="card">';
     if (photo) h += '<div class="photo"><img src="' + photo + '" alt=""></div>';
     h += '<div class="body">' +
       '<div class="headrow"><div class="headtext"><h3>' + title + '</h3><p class="addr">' + i.addr + '</p></div>' +
       '<a class="go" href="' + (i.url || '#') + '" target="_blank" rel="noopener">ЦИАН→</a></div>' +
       '<div class="price">' + num(i.price / 1e6, 2) + ' млн ₽ <span class="ppm">' + Math.round(i.ppm / 1000) + ' тыс. ₽/м²</span></div>' +
-      '<p class="meta">' + (i.floor ? i.floor + ' этаж · ' : '') + i.walk + ' мин пешком' + (i.floors_total ? ' · ' + i.floors_total + ' этажей в доме' : '') + '</p>' +
-      '<div class="tags"><span class="tag">' + repair.charAt(0).toUpperCase() + repair.slice(1) + '</span>' +
-      '<span class="tag2">оценка ' + num(i._score || 0, 1) + '</span></div>' +
-      '<p class="why">' + (i.year ? i.year + ', ' + (i.house || '') + '. ' : '') +
-      Math.round(i.ppm / 1000) + ' тыс. ₽/м² · ' + i.dist + ' м до пр. Героев, 31. Ранг ' + i._rank + '.</p>' +
+      '<p class="meta">' + (i.floor ? i.floor + ' этаж · ' : '') + i.walk + ' мин пешком · ' + i.dist + ' м' +
+      (i.floors_total ? ' · ' + i.floors_total + ' этажей в доме' : '') + '</p>' +
+      '<div class="tags">' +
+      (typeof i.remont_level === 'number'
+        ? '<span class="tag">' + ['Без ремонта', 'Косметический ремонт', 'Евроремонт', 'Дизайнерский ремонт'][i.remont_level] + '</span>'
+        : '') +
+      '<div class="scorebox' + boxCls + '"><span class="sbl">Оценка</span><span class="sbv">' + num(i._score || 0, 1) + '</span></div>' +
+      '</div>' +
+      (pc.pros.length ? '<p class="why"><b>Плюсы:</b> ' + pc.pros.join(', ') + '.</p>' : '') +
+      '<p class="why"><b>Минусы:</b> ' + (pc.cons.length ? pc.cons.join(', ') + '.' : 'не выявлены.') + '</p>' +
       '</div></article>';
     return h;
   }
