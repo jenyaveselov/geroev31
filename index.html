@@ -13,9 +13,9 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#12202
 /* ---------- карта ---------- */
 .map{position:relative;width:100%;aspect-ratio:650/450;overflow:hidden;background:#e8eef3;order:1}
 .map .static{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.map .tiles,.map .ringslayer{position:absolute;inset:0;display:none;overflow:hidden}
+.map .tiles{position:absolute;inset:0;display:none;overflow:hidden}
 .map .tiles img{position:absolute;width:256px;height:256px;display:block;user-select:none}
-.ring{position:absolute;border:1.5px solid rgba(220,70,70,.55);border-radius:50%;pointer-events:none}
+.ring{display:none}
 .m{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#2b6cb0;color:#fff;
    font:700 13px/1 "Segoe UI",Arial;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);cursor:pointer;padding:0}
 .m.on{background:#1f8a4c;transform:translate(-50%,-50%) scale(1.22);z-index:3}
@@ -76,9 +76,8 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
   <div class="map" id="map">
     <img class="static" src="https://static-maps.yandex.ru/1.x/?ll=30.16080,59.85960&z=14&l=map&size=650,450&lang=ru_RU&pt=30.153292,59.858971,pm2rdm&pt=30.164777,59.860826,pm2blm&pt=30.170254,59.858910,pm2blm&pt=30.167148,59.862595,pm2blm&pt=30.171561,59.867156,pm2blm&pt=30.155099,59.852042,pm2blm&pt=30.142685,59.853127,pm2blm&pt=30.178791,59.859061,pm2blm&pt=30.161216,59.858282,pm2blm" alt="">
     <div class="tiles" id="tiles"></div>
-    <div class="ringslayer" id="ringslayer"></div>
     <div id="markers"><button class="m" data-n="1" style="left:57.13%;top:43.68%">1</button><button class="m" data-n="2" style="left:66.95%;top:53.56%">2</button><button class="m" data-n="3" style="left:61.38%;top:34.56%">3</button><button class="m" data-n="4" style="left:69.29%;top:11.03%">4</button><button class="m" data-n="5" style="left:39.78%;top:88.97%">5</button><button class="m" data-n="6" style="left:17.53%;top:83.37%">6</button><button class="m" data-n="7" style="left:82.25%;top:52.78%">7</button><button class="m" data-n="8" style="left:50.75%;top:56.80%">8</button><div class="target" style="left:36.54%;top:53.24%"></div></div>
-    <div class="badge">данные 28.11 07:14 МСК</div>
+    <div class="badge">данные 28.11 07:24 МСК</div>
     <div class="attr">© Яндекс.Карты</div>
   </div>
   <div class="panel">
@@ -202,7 +201,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 <script>
 var GEO = {"clat": 59.8596, "clon": 30.1608, "z": 14, "dz": 15, "tlat": 59.8589707, "tlon": 30.1532921, "pts": [{"lat": 59.860826, "lon": 30.164777}, {"lat": 59.85891, "lon": 30.170254}, {"lat": 59.862595, "lon": 30.167148}, {"lat": 59.867156, "lon": 30.171561}, {"lat": 59.852042, "lon": 30.155099}, {"lat": 59.853127, "lon": 30.142685}, {"lat": 59.859061, "lon": 30.178791}, {"lat": 59.858282, "lon": 30.161216}]};
 (function(){
-var map=document.getElementById('map'),tiles=document.getElementById('tiles'),rings=document.getElementById('ringslayer'),
+var map=document.getElementById('map'),tiles=document.getElementById('tiles'),
     markers=[].slice.call(document.querySelectorAll('.m')),
     cards=[].slice.call(document.querySelectorAll('.card')),
     desktop=window.matchMedia('(min-width:900px)'),
@@ -223,11 +222,6 @@ function drawDesktopMap(){
          '&lang=ru_RU&projection=web_mercator&scale=1&v=21.06.20" style="left:'+(x*256-px)+'px;top:'+(y*256-py)+'px">';
   }
   tiles.innerHTML=out;
-  var mpp=156543.03392*Math.cos(GEO.clat*Math.PI/180)/Math.pow(2,z);
-  var rg='';
-  [500,1000,1500].forEach(function(m){var d=2*m/mpp, cx=c.x-px, cy=c.y-py;
-    rg+='<div class="ring" style="left:'+(cx-d/2)+'px;top:'+(cy-d/2)+'px;width:'+d+'px;height:'+d+'px"></div>';});
-  rings.innerHTML=rg;
   GEO.pts.forEach(function(p,i){var q=merc(p.lat,p.lon,z);var b=markers[i];
     if(b){b.style.left=(q.x-px)+'px';b.style.top=(q.y-py)+'px';}});
   var t=document.querySelector('.target'), tl=merc(GEO.tlat,GEO.tlon,z);
