@@ -173,13 +173,26 @@ def main():
     def _lerp(a, b, t):
         return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
-    def _rgb(v, lo, hi, higher_better):
+    def _color(v, lo, hi, higher_better):
         p = 0.5 if hi == lo else (v - lo) / (hi - lo)
         if not higher_better:
             p = 1 - p
         worst, mid, best = (249, 205, 205), (255, 243, 199), (197, 233, 199)
-        c = _lerp(worst, mid, p * 2) if p < 0.5 else _lerp(mid, best, (p - 0.5) * 2)
+        return _lerp(worst, mid, p * 2) if p < 0.5 else _lerp(mid, best, (p - 0.5) * 2)
+
+    def _color2(v, lo, hi, higher_better):
+        p = 0.5 if hi == lo else (v - lo) / (hi - lo)
+        if not higher_better:
+            p = 1 - p
+        worst, mid, best = (198, 92, 92), (196, 150, 66), (86, 152, 106)
+        return _lerp(worst, mid, p * 2) if p < 0.5 else _lerp(mid, best, (p - 0.5) * 2)
+    def _rgb(v, lo, hi, higher_better):
+        c = _color(v, lo, hi, higher_better)
         return f"background:rgb({c[0]},{c[1]},{c[2]})"
+
+    def _walk(t):
+        rgb = f"rgb({t[0]},{t[1]},{t[2]})"
+        return ('<svg class="walkico" viewBox="0 0 12 18" width="10" height="16" aria-hidden="true"><g fill="none" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.9" cy="2.4" r="1.5" fill="COLOR" stroke="none"/><path d="M6.6 4.3 6.0 10.2"/><path d="M6.0 10.2 8.5 16.0"/><path d="M6.0 10.2 3.6 14.1"/><path d="M6.4 5.7 9.0 8.3"/><path d="M6.4 5.7 4.0 8.1"/></g></svg>'.replace("COLOR", rgb))
 
     metrics = [
         ("м²", [c["area"] for c in cards], True,
@@ -188,7 +201,7 @@ def main():
          lambda c: str(round(c["price"] / 1e6, 2)).replace(".", ",")),
         ("₽ за м²", [c["ppm"] / 1000 for c in cards], False,
          lambda c: str(round(c["ppm"] / 1000))),
-        ('<svg class="walkico" viewBox="0 0 12 20" width="9" height="15" aria-label="пешком"><g fill="none" stroke="#1f8a4c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.4" cy="2.5" r="1.5" fill="#1f8a4c" stroke="none"/><path d="M6.4 4.6v6.2"/><path d="M6.4 10.8L3.6 17"/><path d="M6.4 10.8l3 5.6"/><path d="M6.4 6.2L3.2 9.1"/><path d="M6.4 6.2l3.1 3.2"/></g></svg> мин', [int(c["walk"].split()[0]) for c in cards], False,
+        ("мин", [int(c["walk"].split()[0]) for c in cards], False,
          lambda c: c["walk"].split()[0]),
         ("Оценка", [float(c["tag"].split()[-1].replace(",", ".")) for c in cards], True,
          lambda c: c["tag"].split()[-1]),
@@ -207,8 +220,8 @@ def main():
     floors = "".join(f'<td data-n="{c["n"]}">{str(c["floors"]).split()[0]}-й</td>' for c in cards)
     rows.append(f'<tr><th>Этаж</th>{floors}</tr>')
     repair = "".join(
-        f'<td data-n="{c["n"]}" style="background:{"rgb(197,233,199)" if "по описанию" in c["repair"] else "rgb(240,240,240)"}">'
-        f'{"да" if "по описанию" in c["repair"] else "—"}</td>' for c in cards
+        f'<td data-n="{c["n"]}" style="background:{"rgb(197,233,199)" if c["repair"] != "Ремонт не указан" else "rgb(240,240,240)"}">'
+        f'{"да" if c["repair"] != "Ремонт не указан" else "—"}</td>' for c in cards
     )
     rows.append(f'<tr><th>Ремонт</th>{repair}</tr>')
 
