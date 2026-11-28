@@ -150,14 +150,17 @@ def main():
         )
         sold = ' sold' if c.get("sold") else ""
         soldtag = '<span class="soldtag">снято</span>' if c.get("sold") else ""
+        photo_block = (
+            f'<div class="photo"><img src="{main_img}" data-i="0" alt=""></div>\n'
+            f'      <div class="thumbs">{thumbs}</div>'
+        ) if ph else ""
         body.append(f"""
     <article class="card{sold}" data-n="{c['n']}">
-      <div class="photo"><img src="{main_img}" data-i="0" alt=""></div>
-      <div class="thumbs">{thumbs}</div>
+      {photo_block}
       <div class="body">
-        <div class="row"><h3>{c['title']}</h3></div>
+        <div class="row"><h3>{c['title'].replace('.',',')}</h3></div>
         <p class="addr">{c['addr']}</p>
-        <div class="price">{c['price']/1e6:.2f} млн ₽<span class="ppm">{round(c['ppm']/1000)} тыс. ₽/м²</span>{soldtag}</div>
+        <div class="price">{str(round(c['price']/1e6,2)).replace('.',',')} млн ₽<span class="ppm">{round(c['ppm']/1000)} тыс. ₽/м²</span>{soldtag}</div>
         <p class="meta">{c['floors']} · {c['walk']}</p>
         <div class="tags"><span class="tag">{c['repair']}</span><span class="tag2">{c['tag']}</span></div>
         <p class="why">{c['why']}</p>
