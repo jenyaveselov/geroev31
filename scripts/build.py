@@ -158,13 +158,15 @@ def main():
     <article class="card{sold}" data-n="{c['n']}">
       {photo_block}
       <div class="body">
-        <div class="row"><h3>{c['title'].replace('.',',')}</h3></div>
-        <p class="addr">{c['addr']}</p>
+        <div class="headrow">
+          <div class="headtext"><h3>{c['title'].replace('.',',')}</h3>
+          <p class="addr">{c['addr']}</p></div>
+          <a class="go" href="{c['url']}" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">{str(round(c['price']/1e6,2)).replace('.',',')} млн ₽<span class="ppm">{round(c['ppm']/1000)} тыс. ₽/м²</span>{soldtag}</div>
         <p class="meta">{c['floors']} · {c['walk']}</p>
         <div class="tags"><span class="tag">{c['repair']}</span><span class="tag2">{c['tag']}</span></div>
         <p class="why">{c['why']}</p>
-        <a class="go" href="{c['url']}" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>""")
 
@@ -202,7 +204,7 @@ def main():
         )
         rows.append(f'<tr><th>{title}</th>{cells}</tr>')
 
-    floors = "".join(f'<td data-n="{c["n"]}">{c["floors"]}</td>' for c in cards)
+    floors = "".join(f'<td data-n="{c["n"]}">{str(c["floors"]).split()[0]}-й</td>' for c in cards)
     rows.append(f'<tr><th>Этаж</th>{floors}</tr>')
     repair = "".join(
         f'<td data-n="{c["n"]}" style="background:{"rgb(197,233,199)" if "по описанию" in c["repair"] else "rgb(240,240,240)"}">'
@@ -211,7 +213,7 @@ def main():
     rows.append(f'<tr><th>Ремонт</th>{repair}</tr>')
 
     table = (
-        '<div class="cmpwrap"><table class="cmp cmp-t"><thead><tr><th>Параметр</th>'
+        '<div class="cmpwrap"><div class="colhl" id="colhl"></div><div class="colhl cells" id="colhl2"></div><table class="cmp cmp-t"><thead><tr><th>Параметр</th>'
         + head + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
     )
 
