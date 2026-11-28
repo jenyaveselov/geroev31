@@ -173,6 +173,26 @@ function fitView(W,H){
   var s=Math.pow(2,z)*256;
   return {z:z,px:((minX+maxX)/2)*s-W/2,py:((minY+maxY)/2)*s-H/2};
 }
+window.__mapProject = function (lat, lon) {
+  var W = map.clientWidth, H = map.clientHeight, fv = fitView(W, H), q = merc(lat, lon, fv.z);
+  return { x: (q.x - fv.px) / W * 100, y: (q.y - fv.py) / H * 100 };
+};
+window.__addPin = function (id, n, lat, lon, onClick) {
+  var p = window.__mapProject(lat, lon);
+  var b = document.createElement('button');
+  b.className = 'm pin';
+  b.setAttribute('data-id', id);
+  b.style.left = p.x + '%';
+  b.style.top = p.y + '%';
+  b.textContent = n;
+  b.addEventListener('click', function (e) { e.stopPropagation(); if (onClick) onClick(id); });
+  document.getElementById('markers').appendChild(b);
+  return b;
+};
+window.__removePin = function (id) {
+  var el = document.querySelector('.m.pin[data-id="' + id + '"]');
+  if (el) el.parentNode.removeChild(el);
+};
 function drawDesktopMap(){
   if(!map.clientWidth)return;
   var W=map.clientWidth,H=map.clientHeight;
