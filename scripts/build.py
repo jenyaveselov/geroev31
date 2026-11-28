@@ -145,6 +145,15 @@ def main():
 
     curated = {c["pid"] for c in cards}
     new_pool = [v for k, v in live.items() if k not in curated and v["area"] > 0 and v.get("img")]
+    seen_keys = set()
+    unique_pool = []
+    for v in sorted(new_pool, key=lambda x: x["price"] / x["area"]):
+        key = (v["addr"], round(v["area"]), round(v["price"] / 10000))
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        unique_pool.append(v)
+    new_pool = unique_pool
     new_pool.sort(key=lambda v: v["price"] / v["area"])
     new_lots = new_pool[:MAX_NEW]
     for n in new_lots:
