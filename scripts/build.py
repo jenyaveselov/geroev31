@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Собирает index.html из data.json + свежих данных 2ГИС."""
+"""Собирает index.html из data.json + свежих данных 2ГИС.
+Пишет state.json (снимок цен) и changes.json (что изменилось с прошлого раза)."""
 import json, math, os, re, sys, urllib.request, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "scripts", "data.json")
+SC = os.path.join(ROOT, "scripts")
+DATA = os.path.join(SC, "data.json")
+STATE = os.path.join(SC, "state.json")
+CHANGES = os.path.join(SC, "changes.json")
 OUT = os.path.join(ROOT, "index.html")
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; flat-list-bot/1.0)"}
@@ -16,6 +20,7 @@ TARGET = (59.8589707, 30.1532921)
 Z, W, H = 14, 650, 450
 CLAT, CLON = 59.8596, 30.1608
 PREFIX = "https://images.cdn-cian.ru/images/"
+MAX_NEW = 6
 
 
 def get(url, timeout=25):
@@ -23,8 +28,17 @@ def get(url, timeout=25):
         return r.read().decode("utf-8", "replace")
 
 
+def head_ok(url):
+    try:
+        req = urllib.request.Request(url, headers=UA, method="HEAD")
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
 def fetch_live():
-    """Возвращает {product_id: price} по актуальным объявлениям."""
+    """{product_id: item} по актуальным объявлениям + общее количество."""
     live, total, page = {}, None, 1
     while page <= 12:
         try:
@@ -37,9 +51,21 @@ def fetch_live():
         items = res.get("items") or []
         for it in items:
             pid = (it.get("product") or {}).get("id")
-            price = (it.get("offer") or {}).get("price")
-            if pid and price:
-                live[pid] = price
+            if not pid or not (it.get("offer") or {}).get("price"):
+                continue
+            attrs = {a["caption"]: a["value"] for a in (it["product"].get("attributes") or [])}
+            b = it.get("building") or {}
+            live[pid] = {
+                "pid": pid,
+                "price": it["offer"]["price"],
+                "name": it["product"].get("name", ""),
+                "addr": b.get("address_name", ""),
+                "url": (it["offer"].get("url") or "").split("?")[0],
+                "area": float(attrs.get("Общая площадь") or 0),
+                "rooms": attrs.get("Количество комнат"),
+                "img": (it["product"].get("images") or [None])[0],
+                "recent": bool(it["offer"].get("is_recent")),
+            }
         if len(items) < 20:
             break
         page += 1
@@ -47,7 +73,6 @@ def fetch_live():
 
 
 def refresh_photos(cid, have):
-    """Пробует обновить список фото из карточки ЦИАН; при ошибке возвращает прежний."""
     try:
         html = get(f"https://spb.cian.ru/sale/flat/{cid}/")
     except Exception:
@@ -58,19 +83,14 @@ def refresh_photos(cid, have):
             obj = json.loads(block)
         except Exception:
             continue
-        stack = list(obj) if isinstance(obj, list) else [obj]
-        for o in stack:
-            if not isinstance(o, dict):
-                continue
-            for im in (o.get("image") or []):
-                u = im if isinstance(im, str) else (im or {}).get("url")
-                if u:
-                    urls.append(u)
+        for o in (obj if isinstance(obj, list) else [obj]):
+            if isinstance(o, dict):
+                for im in (o.get("image") or []):
+                    u = im if isinstance(im, str) else (im or {}).get("url")
+                    if u:
+                        urls.append(u)
     urls = [u for u in dict.fromkeys(urls) if u.endswith("-1.jpg")]
-    if len(urls) < 3:
-        return have
-    thumbs = [u.replace("-1.jpg", "-2.jpg") for u in urls]
-    return thumbs
+    return [u.replace("-1.jpg", "-2.jpg") for u in urls] if len(urls) >= 3 else have
 
 
 def deg2num(lat, lon, z):
@@ -81,21 +101,54 @@ def deg2num(lat, lon, z):
     return x * 256, y * 256
 
 
+def load_json(path, default):
+    try:
+        return json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return default
+
+
 def main():
-    cards = json.load(open(DATA, encoding="utf-8"))
+    cards = load_json(DATA, [])
+    old = load_json(STATE, {})
     live, total = fetch_live()
+    if not live:
+        print("no live data — ничего не меняю", file=sys.stderr)
+        return 1
+
     updated = datetime.datetime.now(datetime.UTC) + datetime.timedelta(hours=3)
     stamp = updated.strftime("%d.%m.%Y %H:%M") + " МСК"
 
+    changes = {"prices": [], "sold": [], "back": [], "new": []}
     for c in cards:
         c["photos"] = refresh_photos(c["cian"], c.get("photos") or [])
-        price = live.get(c["pid"])
-        c["sold"] = price is None
-        if price:
+        item = live.get(c["pid"])
+        was = (old.get("prices") or {}).get(c["pid"])
+        if item:
+            c["sold"] = False
+            price = item["price"]
+            if was and price != was:
+                changes["prices"].append({"n": c["n"], "old": was, "new": price, "addr": c["addr"]})
             c["price"] = price
             c["ppm"] = round(price / c["area"])
+        else:
+            c["sold"] = True
+            if was is not None:
+                changes["sold"].append({"n": c["n"], "addr": c["addr"]})
 
-    json.dump(cards, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for pid, item in live.items():
+        if pid in {c["pid"] for c in cards}:
+            continue
+        if (old.get("prices") or {}).get(pid) is None and pid not in (old.get("new") or []):
+            if len(changes["new"]) < 20:
+                changes["new"].append({"pid": pid, "price": item["price"], "addr": item["addr"], "url": item["url"]})
+
+    curated = {c["pid"] for c in cards}
+    new_pool = [v for k, v in live.items() if k not in curated and v["area"] > 0 and v.get("img")]
+    new_pool.sort(key=lambda v: v["price"] / v["area"])
+    new_lots = new_pool[:MAX_NEW]
+    for n in new_lots:
+        n["ppm"] = round(n["price"] / n["area"])
 
     cx, cy = deg2num(CLAT, CLON, Z)
     px0, py0 = cx - W / 2, cy - H / 2
@@ -145,6 +198,16 @@ def main():
       </div>
     </article>""")
 
+    newcards = []
+    for n in new_lots:
+        img = (n["img"] or "").replace("-1.jpg", "-2.jpg")
+        area = f'{n["area"]:.0f} м²' if n["area"] else ""
+        newcards.append(f"""
+      <a class="nl" href="{n['url']}" target="_blank" rel="noopener">
+        <img loading=lazy src="{img.replace(PREFIX, '')}" onerror="this.style.display='none'">
+        <div class="nlb"><b>{n['price']/1e6:.2f} млн ₽</b><span>{n['name']}</span><i>{n['addr']}</i></div>
+      </a>""")
+
     html = f"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <base href="{PREFIX}">
@@ -190,6 +253,15 @@ h3{{margin:0;font-size:16px}}
 .tag2{{background:#eef3f7;color:#26404f;border-radius:7px;padding:2px 8px;font-size:11.5px}}
 .why{{margin:0 0 10px;font-size:13px;line-height:1.5;color:#2b3f4d}}
 .go{{display:inline-block;text-decoration:none;background:#12202c;color:#fff;padding:8px 13px;border-radius:9px;font-size:13px}}
+h2.sec{{margin:8px 4px 0;font-size:16px}}
+h2.sec span{{font-weight:400;color:#5c6b7a;font-size:12.5px}}
+.newlist{{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+.nl{{background:#fff;border:1px solid #e2e8ee;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:block}}
+.nl img{{width:100%;height:110px;object-fit:cover;display:block}}
+.nlb{{padding:8px 10px;display:flex;flex-direction:column;gap:2px}}
+.nlb b{{font-size:15px}}
+.nlb span{{font-size:11.5px;color:#5c6b7a}}
+.nlb i{{font-size:11px;color:#8a98a6;font-style:normal}}
 footer{{color:#5c6b7a;font-size:11px;padding:0 16px 30px;line-height:1.5}}
 .lb{{position:fixed;inset:0;background:#05090d;display:none;flex-direction:column;z-index:99}}
 .lb.on{{display:flex}}
@@ -209,7 +281,10 @@ footer{{color:#5c6b7a;font-size:11px;padding:0 16px 30px;line-height:1.5}}
   {''.join(rings)}{''.join(marks)}
 </div>
 <div class="note">Карта: север сверху, кольца 500 м / 1 км / 1,5 км от пр. Героев, 31 (красная точка). Цифры — номера карточек. © Яндекс.Карты</div>
-<main>{''.join(body)}</main>
+<main>{''.join(body)}
+  <h2 class="sec">Свежие лоты рядом <span>— не в шорт-листе, лучшие по цене за метр</span></h2>
+  <div class="newlist">{''.join(newcards)}</div>
+</main>
 <footer>Фото листаются влево-вправо; тап по фото — полноразмер. Источник: 2ГИС.Недвижимость, фото — CDN ЦИАН. Цены обновляются автоматически раз в сутки; снятые лоты помечаются.</footer>
 <div id="lb" class="lb"><div class="box"></div><div class="lbx">&times;</div><div class="lbnum"></div></div>
 <script>
@@ -242,8 +317,15 @@ box.addEventListener("touchend",function(){{if(!mv)back();}});
 
     html = re.sub(r">\s+<", "><", html)
     open(OUT, "w", encoding="utf-8").write(html)
-    print(f"saved {OUT} ({len(html.encode('utf-8'))} bytes), live={len(live)}, total={total}, sold={sum(1 for c in cards if c['sold'])}")
+    json.dump(cards, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"ts": stamp, "prices": {c["pid"]: c["price"] for c in cards},
+               "new": [n["pid"] for n in new_lots]}, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(changes, open(CHANGES, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"saved {OUT} ({len(html.encode('utf-8'))} bytes), live={len(live)}, total={total}, "
+          f"sold={sum(1 for c in cards if c['sold'])}, new={len(new_lots)}, "
+          f"changes: prices={len(changes['prices'])} sold={len(changes['sold'])} new={len(changes['new'])}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
