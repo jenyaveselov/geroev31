@@ -174,9 +174,9 @@ body{{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#eef2f6
    font:700 13px/1 "Segoe UI",Arial;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);cursor:pointer;padding:0}}
 .m.on{{background:#1f8a4c;transform:translate(-50%,-50%) scale(1.22);z-index:3}}
 .target{{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:#e34b4b;border:3px solid #fff;pointer-events:none}}
-.badge{{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 10px;
+.badge{{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 10px;
    font-size:11px;color:#43525f;box-shadow:0 1px 4px rgba(0,0,0,.15)}}
-main{{display:flex;flex-direction:column;gap:12px;padding:12px 10px 28px}}
+main{{display:flex;flex-direction:column;gap:12px;padding:12px 10px 28px;touch-action:pan-y}}
 .card{{display:none;background:#fff;border:1px solid #e2e8ee;border-radius:14px;overflow:hidden}}
 .card.on{{display:block}}
 .card.sold{{opacity:.6}}
@@ -236,7 +236,7 @@ function select(n,addHistory){{
   pager.textContent=(cur+1)+" / "+cards.length+" · свайп влево-вправо";
   if(addHistory)setHash(cur+1);
 }}
-marks.forEach(function(m,i){{m.addEventListener("click",function(){{select(i,true);}});}});
+marks.forEach(function(m,i){{m.addEventListener("click",function(){{select(i,true);cards[i].scrollIntoView({{block:"nearest",behavior:"smooth"}});}});}});
 
 var sx=0,sy=0,sw=false;
 document.querySelector("main").addEventListener("touchstart",function(e){{
