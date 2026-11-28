@@ -77,7 +77,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
     <img class="static" src="https://static-maps.yandex.ru/1.x/?ll=30.16080,59.85960&z=14&l=map&size=650,450&lang=ru_RU&pt=30.153292,59.858971,pm2rdm&pt=30.164777,59.860826,pm2blm&pt=30.170254,59.858910,pm2blm&pt=30.167148,59.862595,pm2blm&pt=30.171561,59.867156,pm2blm&pt=30.155099,59.852042,pm2blm&pt=30.142685,59.853127,pm2blm&pt=30.178791,59.859061,pm2blm&pt=30.161216,59.858282,pm2blm" alt="">
     <div class="tiles" id="tiles"></div>
     <div id="markers"><button class="m" data-n="1" style="left:57.13%;top:43.68%">1</button><button class="m" data-n="2" style="left:66.95%;top:53.56%">2</button><button class="m" data-n="3" style="left:61.38%;top:34.56%">3</button><button class="m" data-n="4" style="left:69.29%;top:11.03%">4</button><button class="m" data-n="5" style="left:39.78%;top:88.97%">5</button><button class="m" data-n="6" style="left:17.53%;top:83.37%">6</button><button class="m" data-n="7" style="left:82.25%;top:52.78%">7</button><button class="m" data-n="8" style="left:50.75%;top:56.80%">8</button><div class="target" style="left:36.54%;top:53.24%"></div></div>
-    <div class="badge">данные 28.11 07:24 МСК</div>
+    <div class="badge">данные 28.11 07:38 МСК</div>
     <div class="attr">© Яндекс.Карты</div>
   </div>
   <div class="panel">
@@ -268,6 +268,24 @@ window.addEventListener('popstate',function(){
 desktop.addEventListener('change',drawDesktopMap);
 window.addEventListener('resize',drawDesktopMap);
 drawDesktopMap();
+
+function shiftPhoto(delta){
+  var card=cards[cur];if(!card)return;
+  var main=card.querySelector('.photo img'),thumbs=[].slice.call(card.querySelectorAll('.thumbs img'));
+  if(!thumbs.length)return;
+  var i=parseInt(main.dataset.i||'0',10);
+  i=(i+delta+thumbs.length)%thumbs.length;
+  main.src=thumbs[i].src;main.dataset.i=i;
+  thumbs.forEach(function(x,j){x.classList.toggle('on',j===i);});
+  thumbs[i].scrollIntoView({block:'nearest',inline:'nearest'});
+}
+document.addEventListener('keydown',function(e){
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  var d=e.key==='ArrowRight'?1:-1;
+  if(lb.classList.contains('on')){box.scrollBy({left:d*box.clientWidth,behavior:'smooth'});}
+  else{shiftPhoto(d);}
+  e.preventDefault();
+});
 
 function updLb(){num.textContent=(Math.round(box.scrollLeft/box.clientWidth)+1)+' / '+box.children.length;}
 box.addEventListener('scroll',updLb);
