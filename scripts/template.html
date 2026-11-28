@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<base href="https://images.cdn-cian.ru/images/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Квартиры у пр. Героев, 31</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#eef2f6;color:#12202c}
+.layout{display:flex;flex-direction:column}
+/* ---------- карта ---------- */
+.map{position:relative;width:100%;aspect-ratio:650/450;overflow:hidden;background:#e8eef3;order:1}
+.map .static{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.map .tiles,.map .ringslayer{position:absolute;inset:0;display:none;overflow:hidden}
+.map .tiles img{position:absolute;width:256px;height:256px;display:block;user-select:none}
+.ring{position:absolute;border:1.5px solid rgba(220,70,70,.55);border-radius:50%;pointer-events:none}
+.m{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#2b6cb0;color:#fff;
+   font:700 13px/1 "Segoe UI",Arial;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);cursor:pointer;padding:0}
+.m.on{background:#1f8a4c;transform:translate(-50%,-50%) scale(1.22);z-index:3}
+.target{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:#e34b4b;border:3px solid #fff;pointer-events:none}
+.badge{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.94);border-radius:999px;padding:5px 10px;
+   font-size:11px;color:#43525f;box-shadow:0 1px 4px rgba(0,0,0,.15);z-index:4}
+.attr{position:absolute;right:6px;bottom:4px;font-size:9px;color:#5c6b7a;z-index:4}
+/* ---------- панель с карточкой ---------- */
+.panel{order:2;display:flex;flex-direction:column;gap:10px;padding:12px 10px 28px;background:#eef2f6}
+.card{display:none;background:#fff;border:1px solid #e2e8ee;border-radius:14px;overflow:hidden}
+.card.on{display:block}
+.card.sold{opacity:.6}
+.soldtag{margin-left:8px;font-size:12px;font-weight:600;color:#b83838}
+.strip{display:flex;gap:3px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;background:#dfe6ec;height:220px}
+.strip img{flex:0 0 88%;width:88%;height:100%;object-fit:cover;scroll-snap-align:center;display:block;cursor:zoom-in}
+.body{padding:12px 14px 14px}
+.row{display:flex;align-items:center;gap:8px}
+.num{flex:0 0 24px;height:24px;border-radius:50%;background:#12202c;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+h3{margin:0;font-size:16px}
+.cnt{margin-left:auto;font-size:11px;color:#5c6b7a;background:#eef3f7;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.addr{margin:3px 0 6px;color:#5c6b7a;font-size:12.5px}
+.price{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.ppm{font-size:12px;font-weight:400;color:#5c6b7a;margin-left:7px}
+.meta{margin:4px 0 6px;color:#5c6b7a;font-size:12.5px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tag{background:#e8f5ee;color:#14663a;border:1px solid #c4e6d3;border-radius:7px;padding:2px 8px;font-size:11.5px;font-weight:600}
+.tag2{background:#eef3f7;color:#26404f;border-radius:7px;padding:2px 8px;font-size:11.5px}
+.why{margin:0 0 10px;font-size:13px;line-height:1.5;color:#2b3f4d}
+.go{display:inline-block;text-decoration:none;background:#12202c;color:#fff;padding:8px 13px;border-radius:9px;font-size:13px}
+.pager{text-align:center;color:#7b8894;font-size:12px}
+footer{color:#7b8894;font-size:10.5px;padding:0 14px 24px;line-height:1.45}
+/* ---------- полноэкранные фото ---------- */
+.lb{position:fixed;inset:0;background:#05090d;display:none;flex-direction:column;z-index:99}
+.lb.on{display:flex}
+.lb .box{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.lb .box img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;display:block}
+.lbx{position:absolute;top:6px;right:8px;color:#fff;font-size:30px;line-height:1;padding:8px 12px;cursor:pointer}
+.lbnum{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#cfd9e2;font-size:13px;pointer-events:none}
+/* ---------- десктоп: карта справа, карточка слева ---------- */
+@media (min-width:900px){
+  html,body{height:100%;overflow:hidden}
+  .layout{flex-direction:row;height:100vh}
+  .map{order:2;flex:1;height:100vh;aspect-ratio:auto;width:auto}
+  .map .static{display:none}
+  .map .tiles,.map .ringslayer{display:block}
+  .panel{order:1;width:420px;min-width:420px;height:100vh;overflow-y:auto;padding:14px 12px 20px;
+         border-right:1px solid #dbe3ea;background:#f6f8fa}
+  .pager{display:none}
+  footer{display:none}
+}
+</style></head>
+<body>
+<div class="layout">
+  <div class="map" id="map">
+    <img class="static" src="__MAPURL__" alt="">
+    <div class="tiles" id="tiles"></div>
+    <div class="ringslayer" id="ringslayer"></div>
+    <div id="markers">__MARKERS__<div class="target" style="left:__TX__%;top:__TY__%"></div></div>
+    <div class="badge">данные __STAMP__ МСК</div>
+    <div class="attr">© Яндекс.Карты</div>
+  </div>
+  <div class="panel">
+    __CARDS__
+    <div class="pager" id="pager">1 / __N__ · свайп влево-вправо</div>
+  </div>
+</div>
+<div id="lb" class="lb"><div class="box"></div><div class="lbx">&times;</div><div class="lbnum"></div></div>
+<script>
+var GEO = __GEO__;
+(function(){
+var map=document.getElementById('map'),tiles=document.getElementById('tiles'),rings=document.getElementById('ringslayer'),
+    markers=[].slice.call(document.querySelectorAll('.m')),
+    cards=[].slice.call(document.querySelectorAll('.card')),
+    pager=document.getElementById('pager'),
+    hint='свайп влево-вправо',
+    desktop=window.matchMedia('(min-width:900px)'),
+    cur=-1;
+
+function merc(lat,lon,z){var n=Math.pow(2,z)*256;var x=(lon+180)/360*n;var r=lat*Math.PI/180;
+  var y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n;return {x:x,y:y};}
+
+function drawDesktopMap(){
+  if(!desktop.matches||!map.clientWidth)return;
+  var W=map.clientWidth,H=map.clientHeight;
+  var z=GEO.dz||GEO.z, c=merc(GEO.clat,GEO.clon,z), px=c.x-W/2, py=c.y-H/2;
+  var x0=Math.floor(px/256),y0=Math.floor(py/256),x1=Math.floor((px+W)/256),y1=Math.floor((py+H)/256);
+  var out='';
+  for(var x=x0;x<=x1;x++)for(var y=y0;y<=y1;y++){
+    out+='<img src="https://core-renderer-tiles.maps.yandex.net/tiles?l=map&x='+x+'&y='+y+'&z='+z+
+         '&lang=ru_RU&projection=web_mercator&scale=1&v=21.06.20" style="left:'+(x*256-px)+'px;top:'+(y*256-py)+'px">';
+  }
+  tiles.innerHTML=out;
+  var mpp=156543.03392*Math.cos(GEO.clat*Math.PI/180)/Math.pow(2,z);
+  var rg='';
+  [500,1000,1500].forEach(function(m){var d=2*m/mpp, cx=c.x-px, cy=c.y-py;
+    rg+='<div class="ring" style="left:'+(cx-d/2)+'px;top:'+(cy-d/2)+'px;width:'+d+'px;height:'+d+'px"></div>';});
+  rings.innerHTML=rg;
+  GEO.pts.forEach(function(p,i){var q=merc(p.lat,p.lon,z);var b=markers[i];
+    if(b){b.style.left=(q.x-px)+'px';b.style.top=(q.y-py)+'px';}});
+  var t=document.querySelector('.target'), tl=merc(GEO.tlat,GEO.tlon,z);
+  if(t){t.style.left=(tl.x-px)+'px';t.style.top=(tl.y-py)+'px';}
+}
+
+function setHash(n){try{if(location.hash!=='#'+n)history.pushState({n:n},'','#'+n);}catch(e){}}
+function select(n,addHistory){
+  n=Math.max(-1,Math.min(cards.length-1,n));
+  if(n===cur)return;
+  cur=n;
+  cards.forEach(function(c,i){c.classList.toggle('on',i===cur);});
+  markers.forEach(function(m,i){m.classList.toggle('on',i===cur);});
+  if(pager)pager.textContent=cur<0?('1 / '+cards.length+' · '+hint):((cur+1)+' / '+cards.length+' · '+hint);
+  if(addHistory&&cur>=0)setHash(cur+1);
+}
+markers.forEach(function(m,i){m.addEventListener('click',function(){select(i,true);
+  if(!desktop.matches&&cards[i])cards[i].scrollIntoView({block:'nearest',behavior:'smooth'});});});
+
+var sx=0,sy=0,sw=false;
+var panel=document.querySelector('.panel');
+panel.addEventListener('touchstart',function(e){if(e.target.closest('.strip')){sw=false;return;}
+  sx=e.touches[0].clientX;sy=e.touches[0].clientY;sw=true;},{passive:true});
+panel.addEventListener('touchend',function(e){if(!sw)return;sw=false;
+  var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))select(cur+(dx<0?1:-1),true);},{passive:true});
+
+function fromHash(){var n=parseInt((location.hash||'').replace('#',''),10);return isNaN(n)?null:n-1;}
+var h=fromHash();
+select(h===null?0:h,false);
+window.addEventListener('popstate',function(){
+  if(lb.classList.contains('on')){lp=false;lb.classList.remove('on');return;}
+  var n=fromHash();select(n===null?0:n,false);});
+desktop.addEventListener('change',function(){select(desktop.matches?-1:(cur<0?0:cur),false);drawDesktopMap();});
+window.addEventListener('resize',drawDesktopMap);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawDesktopMap);
+drawDesktopMap();
+
+var lb=document.getElementById('lb'),box=lb.querySelector('.box'),num=lb.querySelector('.lbnum'),lp=false;
+function upd(){num.textContent=(Math.round(box.scrollLeft/box.clientWidth)+1)+' / '+box.children.length;}
+box.addEventListener('scroll',upd);
+document.querySelectorAll('.strip').forEach(function(st){
+[].forEach.call(st.children,function(im,i){
+im.addEventListener('click',function(){
+box.innerHTML='';
+[].forEach.call(st.children,function(s){var b=new Image();b.src=s.src.replace('-2.jpg','-1.jpg');box.appendChild(b);});
+lb.classList.add('on');
+try{history.pushState({lb:1},'');lp=true;}catch(e){lp=false;}
+setTimeout(function(){box.scrollLeft=i*box.clientWidth;upd();},40);
+});});});
+function closeLb(){if(lp){history.back();}else{lb.classList.remove('on');}}
+lb.querySelector('.lbx').addEventListener('click',closeLb);
+var lx=0,ly=0,lm=false;
+box.addEventListener('touchstart',function(e){lx=e.touches[0].clientX;ly=e.touches[0].clientY;lm=false;},{passive:true});
+box.addEventListener('touchmove',function(e){if(Math.abs(e.touches[0].clientX-lx)>8||Math.abs(e.touches[0].clientY-ly)>8)lm=true;},{passive:true});
+box.addEventListener('touchend',function(){if(!lm)closeLb();});
+})();
+</script>
+</body></html>
