@@ -13,9 +13,9 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#12202
 /* ---------- карта ---------- */
 .map{position:relative;width:100%;aspect-ratio:650/450;overflow:hidden;background:#e8eef3;order:1}
 .map .static{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.map .tiles,.map .ringslayer{position:absolute;inset:0;display:none;overflow:hidden}
+.map .tiles{position:absolute;inset:0;display:none;overflow:hidden}
 .map .tiles img{position:absolute;width:256px;height:256px;display:block;user-select:none}
-.ring{position:absolute;border:1.5px solid rgba(220,70,70,.55);border-radius:50%;pointer-events:none}
+.ring{display:none}
 .m{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#2b6cb0;color:#fff;
    font:700 13px/1 "Segoe UI",Arial;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);cursor:pointer;padding:0}
 .m.on{background:#1f8a4c;transform:translate(-50%,-50%) scale(1.22);z-index:3}
@@ -76,7 +76,6 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
   <div class="map" id="map">
     <img class="static" src="__MAPURL__" alt="">
     <div class="tiles" id="tiles"></div>
-    <div class="ringslayer" id="ringslayer"></div>
     <div id="markers">__MARKERS__<div class="target" style="left:__TX__%;top:__TY__%"></div></div>
     <div class="badge">данные __STAMP__ МСК</div>
     <div class="attr">© Яндекс.Карты</div>
@@ -90,7 +89,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 <script>
 var GEO = __GEO__;
 (function(){
-var map=document.getElementById('map'),tiles=document.getElementById('tiles'),rings=document.getElementById('ringslayer'),
+var map=document.getElementById('map'),tiles=document.getElementById('tiles'),
     markers=[].slice.call(document.querySelectorAll('.m')),
     cards=[].slice.call(document.querySelectorAll('.card')),
     desktop=window.matchMedia('(min-width:900px)'),
@@ -111,11 +110,6 @@ function drawDesktopMap(){
          '&lang=ru_RU&projection=web_mercator&scale=1&v=21.06.20" style="left:'+(x*256-px)+'px;top:'+(y*256-py)+'px">';
   }
   tiles.innerHTML=out;
-  var mpp=156543.03392*Math.cos(GEO.clat*Math.PI/180)/Math.pow(2,z);
-  var rg='';
-  [500,1000,1500].forEach(function(m){var d=2*m/mpp, cx=c.x-px, cy=c.y-py;
-    rg+='<div class="ring" style="left:'+(cx-d/2)+'px;top:'+(cy-d/2)+'px;width:'+d+'px;height:'+d+'px"></div>';});
-  rings.innerHTML=rg;
   GEO.pts.forEach(function(p,i){var q=merc(p.lat,p.lon,z);var b=markers[i];
     if(b){b.style.left=(q.x-px)+'px';b.style.top=(q.y-py)+'px';}});
   var t=document.querySelector('.target'), tl=merc(GEO.tlat,GEO.tlon,z);
