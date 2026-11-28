@@ -86,31 +86,40 @@ def load_json(path, default):
 
 
 def main():
+    fast = "--fast" in sys.argv[1:]
     cards = load_json(DATA, [])
     old = load_json(STATE, {})
-    live, total = fetch_live()
-    if not live:
-        print("no live data — ничего не меняю", file=sys.stderr)
-        return 1
-
-    updated = datetime.datetime.now(datetime.UTC) + datetime.timedelta(hours=3)
-    stamp = updated.strftime("%d.%m %H:%M")
     changes = {"prices": [], "sold": [], "new": []}
 
-    for c in cards:
-        c["photos"] = refresh_photos(c["cian"], c.get("photos") or [])
-        item = live.get(c["pid"])
-        was = (old.get("prices") or {}).get(c["pid"])
-        if item:
-            c["sold"] = False
-            if was and item["price"] != was:
-                changes["prices"].append({"n": c["n"], "old": was, "new": item["price"], "addr": c["addr"]})
-            c["price"] = item["price"]
-            c["ppm"] = round(item["price"] / c["area"])
-        else:
-            c["sold"] = True
-            if was is not None:
-                changes["sold"].append({"n": c["n"], "addr": c["addr"]})
+    if fast:
+        live, total = None, None
+        stamp = (old or {}).get("ts") or (datetime.datetime.now(datetime.UTC) + datetime.timedelta(hours=3)).strftime("%d.%m %H:%M")
+        print("fast mode: без сети, данные из data.json")
+    else:
+        live, total = fetch_live()
+        if not live:
+            print("no live data — ничего не меняю", file=sys.stderr)
+            return 1
+
+        updated = datetime.datetime.now(datetime.UTC) + datetime.timedelta(hours=3)
+        stamp = updated.strftime("%d.%m %H:%M")
+
+        for c in cards:
+            c["photos"] = refresh_photos(c["cian"], c.get("photos") or [])
+            item = live.get(c["pid"])
+            was = (old.get("prices") or {}).get(c["pid"])
+            if item:
+                c["sold"] = False
+                if was and item["price"] != was:
+                    changes["prices"].append({"n": c["n"], "old": was, "new": item["price"], "addr": c["addr"]})
+                c["price"] = item["price"]
+                c["ppm"] = round(item["price"] / c["area"])
+            else:
+                c["sold"] = True
+                if was is not None:
+                    changes["sold"].append({"n": c["n"], "addr": c["addr"]})
+
+    cx, cy = deg2num(CLAT, CLON, Z)
 
     cx, cy = deg2num(CLAT, CLON, Z)
     px0, py0 = cx - W / 2, cy - H / 2
@@ -182,9 +191,10 @@ def main():
             .replace("__GEO__", json.dumps(geo, ensure_ascii=False)))
 
     open(OUT, "w", encoding="utf-8").write(html)
-    json.dump(cards, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    json.dump({"ts": stamp, "prices": {c["pid"]: c["price"] for c in cards}}, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    json.dump(changes, open(CHANGES, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if not fast:
+        json.dump(cards, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump({"ts": stamp, "prices": {c["pid"]: c["price"] for c in cards}}, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump(changes, open(CHANGES, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"saved {OUT} ({len(html.encode('utf-8'))} bytes), live={len(live)}, total={total}, "
           f"sold={sum(1 for c in cards if c['sold'])}")
     return 0
