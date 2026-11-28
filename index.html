@@ -210,10 +210,10 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 .dbtable tbody tr.top10 td{padding-top:14px;padding-bottom:14px}
 
 .dblist{font:11px "Segoe UI",Arial;background:#fff;width:100%}
-.dblist .thead,.dblist .row{display:flex;align-items:center;gap:5px;padding:9px 8px;border-bottom:1px solid #f0f3f6}
+.dblist .thead,.dblist .trow{display:flex;align-items:center;gap:5px;padding:9px 8px;border-bottom:1px solid #f0f3f6}
 .dblist .thead{padding:6px 8px;color:#8b98a5;border-bottom:1px solid #e6ecf2;position:sticky;top:0;background:#fff;z-index:2}
-.dblist .row.top10{padding-top:14px;padding-bottom:14px}
-.dblist .row.sel{background:#e6e9ec}
+.dblist .trow.top10{padding-top:14px;padding-bottom:14px}
+.dblist .trow.sel{background:#e6e9ec}
 .dblist .cnum{width:20px;font-weight:700;flex:0 0 auto}
 .dblist .cscore{width:36px;font-weight:600;flex:0 0 auto}
 .dblist .caddr{flex:1 1 auto;min-width:0;line-height:1.25;overflow-wrap:anywhere}
@@ -235,9 +235,14 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 .cmodal-box{position:relative;background:#fff;width:100%;max-width:520px;max-height:82vh;overflow:auto;border-radius:16px 16px 0 0;padding:4px 0 10px}
 .cmodal-x{position:absolute;right:10px;top:8px;z-index:2;border:0;background:#eef3f7;color:#12202c;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
 .cardhost .card,.cmodal .card{display:block!important}
+
+.dblist .cnum{width:46px;display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.mapbtn{border:0;background:none;padding:0;cursor:pointer;display:inline-flex;width:16px;height:15px;color:#8b98a5}
+.mapbtn.on{color:#1f8a4c}
+.mapbtn svg{width:16px;height:15px;display:block}
+.scoreInl{font-weight:700;margin-right:6px}
 </style>
 <div class="dbtop">
-  <div class="dbintro">Чем больше критериев включено, тем меньше влияние каждого. «Очень важно» — только тому, без чего вариант не подходит.</div>
   <h2 id="dbtitle" data-stamp="28.11 12:42"></h2>
   <div class="dbfilters">
     <button data-f="new">Новые</button>
@@ -275,23 +280,17 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
     { v: 2, name: 'Важно', w: 0.7 },
     { v: 3, name: 'Очень важно', w: 1 }
   ];
-  var REMONT = [
-    { v: 'any', name: 'Любой' },
-    { v: 'none', name: 'Без ремонта' },
-    { v: 'cosm', name: 'Косметический' },
-    { v: 'euro', name: 'Евро+' }
-  ];
   var DEFAULTS = { dist: 3, ppm: 2, area: 1 };
   var WALK_SVG = '<svg viewBox="0 0 12 18" width="11" height="17" aria-label="пешком"><g fill="none" stroke="#12202c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.9" cy="2.4" r="1.5" fill="#12202c" stroke="none"/><path d="M6.6 4.3 6.0 10.2"/><path d="M6.0 10.2 8.5 16.0"/><path d="M6.0 10.2 3.6 14.1"/><path d="M6.4 5.7 9.0 8.3"/><path d="M6.4 5.7 4.0 8.1"/></g></svg>';
+  var MAP_OFF = '<svg viewBox="0 0 18 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2 3.2 6.5 1.6l5 1.7L16 1.7v10.9l-4.5 1.6-5-1.7L2 14.1z"/><path d="M6.5 1.6v10.6M11.5 3.3v10.6"/></g></svg>';
+  var MAP_ON = '<svg viewBox="0 0 18 16" aria-hidden="true"><path d="M2 3.2 6.5 1.6l5 1.7L16 1.7v10.9l-4.5 1.6-5-1.7L2 14.1z" fill="#e9f3e2"/><path d="M2 8.8l4.5-1 5 1 4.5-1v5l-4.5 1.6-5-1.7L2 14.1z" fill="#cfe3c6"/><path d="M2.4 12.4c2-1.4 3.6-1.2 5.6-.4s3.6.2 4.6-.4 2.6-1 3.4-1.8" stroke="#9fd0ea" stroke-width="1.7" fill="none"/><g fill="none" stroke="#12202c" stroke-width="1.1" stroke-linejoin="round"><path d="M2 3.2 6.5 1.6l5 1.7L16 1.7v10.9l-4.5 1.6-5-1.7L2 14.1z"/><path d="M6.5 1.6v10.6M11.5 3.3v10.6"/></g></svg>';
 
-  var db = null;
-  var levels = loadL();
-  var flt = { noFirst: false, noLast: false, remont: 'any' };
+  var db = null, levels = loadL(), selected = null;
+  var flt = { noFirst: false, noLast: false, remont: { none: false, cosm: false, euro: false } };
   var fstate = { new: false, old: false, gone: false };
-  var selected = null;
+  var pinned = {};
   var table = document.getElementById('dbtable');
   var host = document.getElementById('cardHost');
-  var modal = document.getElementById('cardModal');
 
   function loadL() {
     try {
@@ -347,9 +346,14 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
     if (flt.noFirst && floorNum(i) === 1) return false;
     if (flt.noLast && floorsTotal(i) && floorNum(i) === floorsTotal(i)) return false;
     var rl = i.remont_level;
-    if (flt.remont === 'none' && rl !== 0) return false;
-    if (flt.remont === 'cosm' && !(rl >= 1)) return false;
-    if (flt.remont === 'euro' && !(rl >= 2)) return false;
+    var anyR = flt.remont.none || flt.remont.cosm || flt.remont.euro;
+    if (anyR) {
+      var ok = false;
+      if (flt.remont.none && rl === 0) ok = true;
+      if (flt.remont.cosm && rl === 1) ok = true;
+      if (flt.remont.euro && rl >= 2) ok = true;
+      if (!ok) return false;
+    }
     return true;
   }
 
@@ -374,7 +378,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
     h += '<div class="body">' +
       '<div class="headrow"><div class="headtext"><h3>' + title + '</h3><p class="addr">' + i.addr + '</p></div>' +
       '<a class="go" href="' + (i.url || '#') + '" target="_blank" rel="noopener">ЦИАН→</a></div>' +
-      '<div class="price">' + num(i.price / 1e6, 2) + ' млн ₽<span class="ppm">' + Math.round(i.ppm / 1000) + ' тыс. ₽/м²</span></div>' +
+      '<div class="price">' + num(i.price / 1e6, 2) + ' млн ₽ <span class="ppm">' + Math.round(i.ppm / 1000) + ' тыс. ₽/м²</span></div>' +
       '<p class="meta">' + (i.floor ? i.floor + ' этаж · ' : '') + i.walk + ' мин пешком' + (i.floors_total ? ' · ' + i.floors_total + ' этажей в доме' : '') + '</p>' +
       '<div class="tags"><span class="tag">' + repair.charAt(0).toUpperCase() + repair.slice(1) + '</span>' +
       '<span class="tag2">оценка ' + num(i._score || 0, 1) + '</span></div>' +
@@ -388,7 +392,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
     if (!i) return;
     selected = i.id;
     host.innerHTML = cardHtml(i);
-    Array.prototype.forEach.call(table.querySelectorAll('.row'), function (tr) {
+    Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
       tr.classList.toggle('sel', tr.getAttribute('data-id') === String(i.id));
     });
     try { host.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { host.scrollIntoView(); }
@@ -396,22 +400,41 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 
   function buildRows(list) {
     var head = '<div class="thead">' +
-      '<span class="cnum"></span><span class="cscore"></span><span class="caddr"></span>' +
+      '<span class="cnum"></span><span class="caddr"></span>' +
       '<span class="cm2">м²</span><span class="cmln">млн</span><span class="cppm">/м²</span>' +
       '<span class="cwalk walkh">' + WALK_SVG + '</span></div>';
     var html = head + '<div class="tbody">';
     list.forEach(function (i, k) {
-      var cls = 'row' + (k < 10 ? ' top10' : '') + (selected === i.id ? ' sel' : '');
+      var cls = 'trow' + (k < 10 ? ' top10' : '') + (selected === i.id ? ' sel' : '');
+      var isPinned = !!pinned[String(i.id)];
       html += '<div class="' + cls + '" data-id="' + i.id + '">' +
-        '<span class="cnum">' + i._rank + '</span>' +
-        '<span class="cscore">' + num(i._score, 1) + '</span>' +
-        '<span class="caddr">' + badges(i) + i.addr + '</span>' +
+        '<span class="cnum"><button class="mapbtn' + (isPinned ? ' on' : '') + '" data-pin="' + i.id + '">' +
+        (isPinned ? MAP_ON : MAP_OFF) + '</button>' + i._rank + '</span>' +
+        '<span class="caddr">' + badges(i) + '<b class="scoreInl">' + num(i._score, 1) + '</b>' + i.addr + '</span>' +
         '<span class="cm2">' + num(i.area, 1) + '</span>' +
         '<span class="cmln">' + num(i.price / 1e6, 2) + '</span>' +
         '<span class="cppm">' + Math.round(i.ppm / 1000) + '</span>' +
         '<span class="cwalk">' + i.walk + '</span></div>';
     });
     return html + '</div>';
+  }
+
+  function togglePin(id) {
+    var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+    if (!it) return;
+    if (pinned[String(id)]) {
+      delete pinned[String(id)];
+      if (window.__removePin) window.__removePin(String(id));
+    } else {
+      pinned[String(id)] = true;
+      if (window.__addPin) {
+        window.__addPin(String(id), it._rank, it.lat, it.lon, function (pid) {
+          var p = db.items.filter(function (x) { return String(x.id) === String(pid); })[0];
+          if (p) select(p);
+        });
+      }
+    }
+    render();
   }
 
   function render() {
@@ -443,15 +466,23 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
       tEl.textContent = active + ' ' + word + ' на ' + (tEl.getAttribute('data-stamp') || '') + ' МСК';
     }
 
-    Array.prototype.forEach.call(table.querySelectorAll('.row'), function (tr) {
-      tr.addEventListener('click', function () {
+    Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
+      tr.addEventListener('click', function (e) {
+        if (e.target.closest('.mapbtn')) return;
         var id = tr.getAttribute('data-id');
         var it = db.items.filter(function (x) { return String(x.id) === id; })[0];
         if (it) select(it);
       });
     });
+    Array.prototype.forEach.call(table.querySelectorAll('.mapbtn'), function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        togglePin(b.getAttribute('data-pin'));
+      });
+    });
+
     if (!selected && list.length) select(list[0]);
-    else Array.prototype.forEach.call(table.querySelectorAll('.row'), function (tr) {
+    else Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
       tr.classList.toggle('sel', tr.getAttribute('data-id') === String(selected));
     });
   }
@@ -474,7 +505,11 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
     html += '<div class="dbline"><div class="dbname">Этаж</div><div class="toggles">' +
       '<button type="button" class="tgl' + (flt.noFirst ? ' on' : '') + '" data-t="noFirst">Не первый</button>' +
       '<button type="button" class="tgl' + (flt.noLast ? ' on' : '') + '" data-t="noLast">Не последний</button></div></div>';
-    html += '<div class="dbline"><div class="dbname">Ремонт</div>' + segHtml('r', 'remont', REMONT, flt.remont) + '</div>';
+    var rcount = (flt.remont.none ? 1 : 0) + (flt.remont.cosm ? 1 : 0) + (flt.remont.euro ? 1 : 0);
+    html += '<div class="dbline"><div class="dbname">Ремонт' + (rcount ? '' : ' (любой)') + '</div><div class="toggles">' +
+      '<button type="button" class="tgl' + (flt.remont.none ? ' on' : '') + '" data-r="none">Без ремонта</button>' +
+      '<button type="button" class="tgl' + (flt.remont.cosm ? ' on' : '') + '" data-r="cosm">Косметический</button>' +
+      '<button type="button" class="tgl' + (flt.remont.euro ? ' on' : '') + '" data-r="euro">Евро+</button></div></div>';
     box.innerHTML = html;
 
     Array.prototype.forEach.call(box.querySelectorAll('.seg button'), function (b) {
@@ -482,17 +517,24 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
         var seg = b.parentNode;
         Array.prototype.forEach.call(seg.querySelectorAll('button'), function (x) { x.classList.remove('on'); });
         b.classList.add('on');
-        var kind = b.getAttribute('data-kind'), key = b.getAttribute('data-key'), v = b.getAttribute('data-v');
-        if (kind === 'w') { levels[key] = +v; saveL(); }
-        else { flt.remont = v; }
+        levels[b.getAttribute('data-key')] = +b.getAttribute('data-v');
+        saveL();
         render();
       });
     });
-    Array.prototype.forEach.call(box.querySelectorAll('.tgl'), function (b) {
+    Array.prototype.forEach.call(box.querySelectorAll('.tgl[data-t]'), function (b) {
       b.addEventListener('click', function () {
         var t = b.getAttribute('data-t');
         flt[t] = !flt[t];
         b.classList.toggle('on', flt[t]);
+        render();
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('.tgl[data-r]'), function (b) {
+      b.addEventListener('click', function () {
+        var r = b.getAttribute('data-r');
+        flt.remont[r] = !flt.remont[r];
+        buildControls();
         render();
       });
     });
@@ -506,11 +548,6 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
       render();
     });
   });
-
-  var mx = document.getElementById('cmodalX');
-  if (mx) mx.addEventListener('click', function () { document.getElementById('cardModal').classList.remove('on'); });
-  var cm = document.getElementById('cardModal');
-  if (cm) cm.addEventListener('click', function (e) { if (e.target === cm) cm.classList.remove('on'); });
 
   var el = document.getElementById('g31db');
   if (el) {
@@ -551,6 +588,26 @@ function fitView(W,H){
   var s=Math.pow(2,z)*256;
   return {z:z,px:((minX+maxX)/2)*s-W/2,py:((minY+maxY)/2)*s-H/2};
 }
+window.__mapProject = function (lat, lon) {
+  var W = map.clientWidth, H = map.clientHeight, fv = fitView(W, H), q = merc(lat, lon, fv.z);
+  return { x: (q.x - fv.px) / W * 100, y: (q.y - fv.py) / H * 100 };
+};
+window.__addPin = function (id, n, lat, lon, onClick) {
+  var p = window.__mapProject(lat, lon);
+  var b = document.createElement('button');
+  b.className = 'm pin';
+  b.setAttribute('data-id', id);
+  b.style.left = p.x + '%';
+  b.style.top = p.y + '%';
+  b.textContent = n;
+  b.addEventListener('click', function (e) { e.stopPropagation(); if (onClick) onClick(id); });
+  document.getElementById('markers').appendChild(b);
+  return b;
+};
+window.__removePin = function (id) {
+  var el = document.querySelector('.m.pin[data-id="' + id + '"]');
+  if (el) el.parentNode.removeChild(el);
+};
 function drawDesktopMap(){
   if(!map.clientWidth)return;
   var W=map.clientWidth,H=map.clientHeight;
