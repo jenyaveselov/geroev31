@@ -127,12 +127,6 @@ def main():
     map_url = ("https://static-maps.yandex.ru/1.x/?ll=" + f"{CLON:.5f},{CLAT:.5f}" +
                f"&z={Z}&l=map&size={W},{H}&lang=ru_RU&" + "&".join(pts))
 
-    rings = []
-    for m in (500, 1000, 1500):
-        d = 2 * m / mpp
-        rings.append(f'<div class="ring" style="left:{(tx - d/2/W*100):.2f}%;top:{(ty - d/2/H*100):.2f}%;'
-                     f'width:{d/W*100:.2f}%;height:{d/H*100:.2f}%"></div>')
-
     marks = []
     for c in cards:
         l, t = pct(c["lat"], c["lon"])
@@ -172,7 +166,6 @@ def main():
     tpl = open(TPL, encoding="utf-8").read()
     html = (tpl
             .replace("__MAPURL__", map_url)
-            .replace("__RINGS__", "".join(rings))
             .replace("__MARKERS__", "".join(marks))
             .replace("__CARDS__", "".join(body))
             .replace("__STAMP__", stamp)
