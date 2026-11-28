@@ -186,7 +186,7 @@ def main():
          lambda c: f'{c["area"]:g}'),
         ("млн ₽", [c["price"] / 1e6 for c in cards], False,
          lambda c: str(round(c["price"] / 1e6, 2)).replace(".", ",")),
-        ("₽ за м², тыс.", [c["ppm"] / 1000 for c in cards], False,
+        ("₽ за м²", [c["ppm"] / 1000 for c in cards], False,
          lambda c: str(round(c["ppm"] / 1000))),
         ('<svg class="walkico" viewBox="0 0 12 20" width="9" height="15" aria-label="пешком"><g fill="none" stroke="#1f8a4c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.4" cy="2.5" r="1.5" fill="#1f8a4c" stroke="none"/><path d="M6.4 4.6v6.2"/><path d="M6.4 10.8L3.6 17"/><path d="M6.4 10.8l3 5.6"/><path d="M6.4 6.2L3.2 9.1"/><path d="M6.4 6.2l3.1 3.2"/></g></svg> мин', [int(c["walk"].split()[0]) for c in cards], False,
          lambda c: c["walk"].split()[0]),
