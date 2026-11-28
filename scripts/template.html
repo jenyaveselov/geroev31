@@ -55,6 +55,11 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#12202
 .cmp th:first-child,.cmp td:first-child{text-align:left}
 .cmp td.r{text-align:center}
 .cmp tbody tr{cursor:pointer}
+.cmp-t{min-width:1020px}
+.cmp-t th:first-child,.cmp-t td:first-child{position:sticky;left:0;z-index:2;background:#f6f8fa;text-align:left;min-width:118px;max-width:118px;white-space:normal;line-height:1.15;font-size:11px;overflow:visible}
+.cmp-t thead th{text-align:center}
+.cmp-t td{text-align:center;padding:6px 3px;font-size:11px}
+.cmp-t td.on,.cmp-t th.on{box-shadow:inset 0 0 0 2px #12202c}
 .cmp tbody tr.on{background:#eaf6ef}
 .cmp tbody tr:hover{background:#f6f9fb}
 .panel{padding-bottom:76px}
@@ -170,7 +175,7 @@ function select(n,addHistory){
   cards.forEach(function(c,i){c.classList.toggle('on',i===cur);});
   markers.forEach(function(m,i){m.classList.toggle('on',i===cur);});
   document.querySelectorAll('.nav .pos').forEach(function(p){p.textContent=(cur+1)+' / '+cards.length;});
-  document.querySelectorAll('.cmp tbody tr').forEach(function(tr){tr.classList.toggle('on',parseInt(tr.dataset.n,10)-1===cur);});
+  document.querySelectorAll('.cmp-t [data-n]').forEach(function(el){el.classList.toggle('on',parseInt(el.dataset.n,10)-1===cur);});
   if(addHistory)setHash(cur+1);
 }
 markers.forEach(function(m,i){m.addEventListener('click',function(){select(i,true);});});
@@ -197,7 +202,7 @@ cards.forEach(function(card,ci){
   });
 });
 
-document.querySelectorAll('.cmp tbody tr').forEach(function(tr){tr.addEventListener('click',function(){select(parseInt(tr.dataset.n,10)-1,true);window.scrollTo({top:0,behavior:'smooth'});});});
+document.querySelectorAll('.cmp-t [data-n]').forEach(function(el){el.addEventListener('click',function(){select(parseInt(el.dataset.n,10)-1,true);window.scrollTo({top:0,behavior:'smooth'});});});
 document.querySelector('.nav .prev').addEventListener('click',function(){select(cur-1,true);});
 document.querySelector('.nav .next').addEventListener('click',function(){select(cur+1,true);});
 
