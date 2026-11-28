@@ -88,6 +88,29 @@ def load_json(path, default):
 def main():
     fast = "--fast" in sys.argv[1:]
     cards = load_json(DATA, [])
+    _dbp = os.path.join(os.path.dirname(TPL), "db.json")
+    _dbm = {}
+    if os.path.exists(_dbp):
+        _dbd = json.load(open(_dbp, encoding="utf-8"))
+        _dbm = {str(i["id"]): i for i in _dbd.get("items", [])}
+    _act = [i for i in _dbm.values() if i.get("status") != "gone" and i.get("lat")]
+    map_items = []
+    if _act:
+        def _nrm(vals):
+            lo, hi = min(vals), max(vals)
+            return [0.5 if hi == lo else (v - lo) / (hi - lo) for v in vals]
+        _d = _nrm([i["dist"] for i in _act])
+        _p = _nrm([i["ppm"] for i in _act])
+        _a = _nrm([i["area"] for i in _act])
+        for k, i in enumerate(_act):
+            i["_s"] = 1 * (1 - _d[k]) + 0.7 * (1 - _p[k]) + 0.35 * _a[k]
+        _act.sort(key=lambda x: -x["_s"])
+        map_items = _act[:10]
+        for k, i in enumerate(map_items, 1):
+            i["n"] = k
+    import datetime as _dt
+    _today = _dt.date.today()
+
     old = load_json(STATE, {})
     changes = {"prices": [], "sold": [], "new": []}
 
@@ -131,13 +154,13 @@ def main():
 
     tx, ty = pct(*TARGET)
     pts = [f"pt={TARGET[1]:.6f},{TARGET[0]:.6f},pm2rdm"]
-    for c in cards:
+    for c in map_items:
         pts.append(f"pt={c['lon']:.6f},{c['lat']:.6f},pm2blm")
     map_url = ("https://static-maps.yandex.ru/1.x/?ll=" + f"{CLON:.5f},{CLAT:.5f}" +
                f"&z={Z}&l=map&size={W},{H}&lang=ru_RU&" + "&".join(pts))
 
     marks = []
-    for c in cards:
+    for c in map_items:
         l, t = pct(c["lat"], c["lon"])
         marks.append(f'<button class="m" data-n="{c["n"]}" style="left:{l:.2f}%;top:{t:.2f}%">{c["n"]}</button>')
 
@@ -150,6 +173,26 @@ def main():
         )
         sold = ' sold' if c.get("sold") else ""
         soldtag = '<span class="soldtag">снято</span>' if c.get("sold") else ""
+        _rec = _dbm.get(str(c["pid"])) or {}
+        _age = None
+        if _rec.get("first_seen"):
+            try:
+                _age = (_today - _dt.date.fromisoformat(_rec["first_seen"])).days
+            except Exception:
+                _age = None
+        _hist = _rec.get("price_history") or []
+        _drop = 0
+        if len(_hist) >= 2:
+            _prev = max(h["p"] for h in _hist[:-1])
+            _drop = max(0, _prev - _hist[-1]["p"])
+        _flags = ""
+        if _age is not None and _age <= 7:
+            _flags += '<span class="flag fresh">свежее</span>'
+        elif _age is not None and _age > 60:
+            _flags += f'<span class="flag old">долго висит ({_age} дн.)</span>'
+        if _drop > 0:
+            _flags += f'<span class="flag drop">подешевело на {round(_drop/1000)} тыс.</span>'
+
         photo_block = (
             f'<div class="photo"><img src="{main_img}" data-i="0" alt=""></div>\n'
             f'      <div class="thumbs">{thumbs}</div>'
@@ -166,6 +209,7 @@ def main():
         <div class="price">{str(round(c['price']/1e6,2)).replace('.',',')} млн ₽<span class="ppm">{round(c['ppm']/1000)} тыс. ₽/м²</span>{soldtag}</div>
         <p class="meta">{c['floors']} · {c['walk']}</p>
         <div class="tags"><span class="tag">{c['repair']}</span><span class="tag2">{c['tag']}</span></div>
+        {_flags}
         <p class="why">{c['why']}</p>
       </div>
     </article>""")
@@ -195,16 +239,16 @@ def main():
         return ('<svg class="walkico" viewBox="0 0 12 18" width="10" height="16" aria-hidden="true"><g fill="none" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.9" cy="2.4" r="1.5" fill="COLOR" stroke="none"/><path d="M6.6 4.3 6.0 10.2"/><path d="M6.0 10.2 8.5 16.0"/><path d="M6.0 10.2 3.6 14.1"/><path d="M6.4 5.7 9.0 8.3"/><path d="M6.4 5.7 4.0 8.1"/></g></svg>'.replace("COLOR", rgb))
 
     metrics = [
-        ("м²", [c["area"] for c in cards], True,
-         lambda c: f'{c["area"]:g}'),
-        ("млн ₽", [c["price"] / 1e6 for c in cards], False,
-         lambda c: str(round(c["price"] / 1e6, 2)).replace(".", ",")),
-        ("₽ за м²", [c["ppm"] / 1000 for c in cards], False,
-         lambda c: str(round(c["ppm"] / 1000))),
-        ("мин", [int(c["walk"].split()[0]) for c in cards], False,
-         lambda c: c["walk"].split()[0]),
         ("Оценка", [float(c["tag"].split()[-1].replace(",", ".")) for c in cards], True,
          lambda c: c["tag"].split()[-1]),
+        ("мин", [int(c["walk"].split()[0]) for c in cards], False,
+         lambda c: c["walk"].split()[0]),
+        ("₽ за м²", [c["ppm"] / 1000 for c in cards], False,
+         lambda c: str(round(c["ppm"] / 1000))),
+        ("млн ₽", [c["price"] / 1e6 for c in cards], False,
+         lambda c: str(round(c["price"] / 1e6, 2)).replace(".", ",")),
+        ("м²", [c["area"] for c in cards], True,
+         lambda c: f'{c["area"]:g}'.replace(".", ",")),
     ]
 
     head = "".join(f'<th data-n="{c["n"]}">{c["n"]}</th>' for c in cards)
@@ -217,13 +261,13 @@ def main():
         )
         rows.append(f'<tr><th>{title}</th>{cells}</tr>')
 
-    floors = "".join(f'<td data-n="{c["n"]}">{str(c["floors"]).split()[0]}-й</td>' for c in cards)
-    rows.append(f'<tr><th>Этаж</th>{floors}</tr>')
     repair = "".join(
         f'<td data-n="{c["n"]}" style="background:{"rgb(197,233,199)" if c["repair"] != "Ремонт не указан" else "rgb(240,240,240)"}">'
         f'{"да" if c["repair"] != "Ремонт не указан" else "—"}</td>' for c in cards
     )
     rows.append(f'<tr><th>Ремонт</th>{repair}</tr>')
+    floors = "".join(f'<td data-n="{c["n"]}">{str(c["floors"]).split()[0]}-й</td>' for c in cards)
+    rows.append(f'<tr><th>Этаж</th>{floors}</tr>')
 
     table = (
         '<div class="cmpwrap"><table class="cmp cmp-t"><thead><tr><th></th>'
@@ -233,10 +277,19 @@ def main():
     geo = {
         "clat": CLAT, "clon": CLON, "z": Z, "dz": 15,
         "tlat": TARGET[0], "tlon": TARGET[1],
-        "pts": [{"lat": c["lat"], "lon": c["lon"]} for c in cards],
+        "pts": [{"lat": c["lat"], "lon": c["lon"]} for c in map_items],
     }
 
     tpl = open(TPL, encoding="utf-8").read()
+    sc = os.path.dirname(TPL)
+    dbv = open(os.path.join(sc, "dbview.html"), encoding="utf-8").read()
+    dbjs = open(os.path.join(sc, "dbview.js"), encoding="utf-8").read()
+    dbjson = open(os.path.join(sc, "db.json"), encoding="utf-8").read()
+    dbv = dbv.replace("__DBJSON__", dbjson)
+    dbv = dbv.replace("__DBJS__", dbjs)
+    _parts = dbv.split("<!--SPLIT-->")
+    tpl = tpl.replace("__DBTOP__", _parts[0])
+    tpl = tpl.replace("__DBBOTTOM__", _parts[1] if len(_parts) > 1 else "")
     html = (tpl
             .replace("__MAPURL__", map_url)
             .replace("__MARKERS__", "".join(marks))
