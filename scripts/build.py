@@ -168,6 +168,24 @@ def main():
       </div>
     </article>""")
 
+    rows_html = []
+    for c in cards:
+        rows_html.append(
+            f'<tr data-n="{c["n"]}"><td>{c["n"]}</td>'
+            f'<td class="a">{c["addr"]}</td>'
+            f'<td>{c["area"]:g}</td>'
+            f'<td>{str(round(c["price"]/1e6,2)).replace(".", ",")}</td>'
+            f'<td>{round(c["ppm"]/1000)}</td>'
+            f'<td>{c["floors"]}</td>'
+            f'<td>{c["walk"].replace(" мин пешком","")}</td>'
+            f'<td class="r">{"да" if "по описанию" in c["repair"] else "—"}</td></tr>'
+        )
+    table = (
+        '<div class="cmpwrap"><table class="cmp"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"><col class="c8"></colgroup><thead><tr>'
+        '<th>№</th><th>Адрес</th><th>м²</th><th>млн ₽</th><th>₽/м²</th><th>Эт.</th><th>Мин</th><th>Рем.</th>'
+        '</tr></thead><tbody>' + "".join(rows_html) + "</tbody></table></div>"
+    )
+
     geo = {
         "clat": CLAT, "clon": CLON, "z": Z, "dz": 15,
         "tlat": TARGET[0], "tlon": TARGET[1],
@@ -178,6 +196,7 @@ def main():
     html = (tpl
             .replace("__MAPURL__", map_url)
             .replace("__MARKERS__", "".join(marks))
+            .replace("__TABLE__", table)
             .replace("__CARDS__", "".join(body))
             .replace("__STAMP__", stamp)
             .replace("__N__", str(len(cards)))
