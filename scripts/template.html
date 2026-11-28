@@ -157,6 +157,24 @@ desktop.addEventListener('change',drawDesktopMap);
 window.addEventListener('resize',drawDesktopMap);
 drawDesktopMap();
 
+function shiftPhoto(delta){
+  var card=cards[cur];if(!card)return;
+  var main=card.querySelector('.photo img'),thumbs=[].slice.call(card.querySelectorAll('.thumbs img'));
+  if(!thumbs.length)return;
+  var i=parseInt(main.dataset.i||'0',10);
+  i=(i+delta+thumbs.length)%thumbs.length;
+  main.src=thumbs[i].src;main.dataset.i=i;
+  thumbs.forEach(function(x,j){x.classList.toggle('on',j===i);});
+  thumbs[i].scrollIntoView({block:'nearest',inline:'nearest'});
+}
+document.addEventListener('keydown',function(e){
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  var d=e.key==='ArrowRight'?1:-1;
+  if(lb.classList.contains('on')){box.scrollBy({left:d*box.clientWidth,behavior:'smooth'});}
+  else{shiftPhoto(d);}
+  e.preventDefault();
+});
+
 function updLb(){num.textContent=(Math.round(box.scrollLeft/box.clientWidth)+1)+' / '+box.children.length;}
 box.addEventListener('scroll',updLb);
 function closeLb(){if(lp){history.back();}else{lb.classList.remove('on');}}
