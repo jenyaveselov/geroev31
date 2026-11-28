@@ -59,11 +59,12 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#12202
 .cmp-t th:first-child,.cmp-t td:first-child{position:sticky;left:0;z-index:2;background:#f6f8fa;text-align:left;white-space:nowrap;line-height:1.15;font-size:9.5px;padding:4px 4px;width:1px}
 .walkico{vertical-align:-3px;margin-right:3px}
 .cmp-t thead th{text-align:center;font:700 13px/1 "Segoe UI",Arial;color:#12202c}
+.cmp-t thead th[data-n]{text-align:center}
 .cmp-t td{text-align:center;padding:4px 3px;font-size:11px;line-height:1.15}
 .cmp-t th{padding-top:4px;padding-bottom:4px;line-height:1.15}
 .cmpblock{position:relative}
-.colhl{position:absolute;top:0;display:none;pointer-events:none;z-index:4;border-radius:10px;background:rgba(17,32,44,.055)}
-.colhl.cells{border-radius:0;background:rgba(17,32,44,.06)}
+.colhl{position:absolute;top:0;display:none;pointer-events:none;z-index:5;border-radius:12px;background:transparent;border:8px solid #12202c;box-sizing:border-box}
+.colhl.cells{display:none!important}
 
 
 .cmp,.cmp td,.cmp th{-webkit-tap-highlight-color:transparent}
@@ -235,7 +236,10 @@ function hl(){
   var r=th.getBoundingClientRect(), br=block.getBoundingClientRect(), tr=tbl.getBoundingClientRect();
   var left=r.left-br.left, top=tr.top-br.top, h=tbl.offsetHeight;
   a.style.display='block';b.style.display='block';
-  a.style.left=(left-8)+'px';a.style.width=(r.width+16)+'px';
+  var lab=tbl.querySelector("thead th:first-child");
+  var labRight=lab?lab.getBoundingClientRect().right-br.left:0;
+  var bandLeft=Math.max(left-8,labRight);
+  a.style.left=bandLeft+'px';a.style.width=(r.right-br.left+8-bandLeft)+'px';
   a.style.top=(top-8)+'px';a.style.height=(h+16)+'px';
   b.style.left=left+'px';b.style.width=r.width+'px';b.style.top=top+'px';b.style.height=h+'px';
 }
