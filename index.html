@@ -55,14 +55,17 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#12202
 .cmp th:first-child,.cmp td:first-child{text-align:left}
 .cmp td.r{text-align:center}
 .cmp tbody tr{cursor:pointer}
-.cmp-t{min-width:1020px}
-.cmp-t th:first-child,.cmp-t td:first-child{position:sticky;left:0;z-index:2;background:#f6f8fa;text-align:left;min-width:118px;max-width:118px;white-space:normal;line-height:1.15;font-size:11px;overflow:visible}
+.cmp-t{min-width:1020px;table-layout:auto}
+.cmp-t th:first-child,.cmp-t td:first-child{position:sticky;left:0;z-index:2;background:#f6f8fa;text-align:left;white-space:nowrap;line-height:1.2;font-size:9.5px;padding:6px 4px;width:1px}
 .cmp-t thead th{text-align:center}
 .cmp-t td{text-align:center;padding:6px 3px;font-size:11px}
-.cmp-t td.on,.cmp-t th.on{box-shadow:inset 0 0 0 2px #12202c}
+.cmpwrap{position:relative}
+.colhl{position:absolute;top:0;display:none;pointer-events:none;z-index:4;border-radius:10px;background:rgba(17,32,44,.055)}
+.colhl.cells{border-radius:0;background:rgba(17,32,44,.06)}
+
 .cmp tbody tr.on{background:#eaf6ef}
 .cmp tbody tr:hover{background:#f6f9fb}
-.panel{padding-bottom:76px}
+.panel{padding-bottom:20px}
 .cpos{margin:0 0 6px;font-size:11.5px;color:#8a98a6}
 .num{flex:0 0 24px;height:24px;border-radius:50%;background:#12202c;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
 h3{margin:0;font-size:16px}
@@ -77,6 +80,13 @@ h3{margin:0;font-size:16px}
 .tag2{background:#eef3f7;color:#26404f;border-radius:7px;padding:2px 8px;font-size:11.5px}
 .why{margin:0 0 10px;font-size:13px;line-height:1.5;color:#2b3f4d}
 .go{display:inline-block;text-decoration:none;background:#12202c;color:#fff;padding:8px 13px;border-radius:9px;font-size:13px}
+.priceline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.priceline .go{padding:6px 11px;font-size:12.5px;white-space:nowrap;border-radius:8px}
+.headrow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px}
+.headrow .go{flex:0 0 auto;margin-top:2px}
+.headtext{min-width:0}
+.headtext h3{margin:0}
+.headtext .addr{margin:2px 0 0}
 .cardnav{display:none}
 footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;background:#fff}
 /* ---------- полноэкранные фото ---------- */
@@ -88,6 +98,10 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 .lbnum{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#cfd9e2;font-size:13px;pointer-events:none}
 /* ---------- мобильная версия: только превью, во всю ширину ---------- */
 @media (max-width:899px){
+  .map{height:224px;aspect-ratio:auto}
+  .cmpblock{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;max-height:44vh;overflow:auto;background:#fff;border-top:1px solid #e6ecf2;box-shadow:0 -8px 24px rgba(0,0,0,.12)}
+  .cmpblock .cmpwrap{border:0;border-radius:0}
+  .panel{padding-bottom:46vh}
   .card{border:0;border-radius:0}
   .photo{display:none}
   .thumbs{padding:0;gap:2px;border-top:2px solid #fff;background:#fff}
@@ -103,7 +117,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
   .map{order:2;flex:1;height:100vh;aspect-ratio:auto;width:auto}
   .map .static{display:none}
   .map .tiles,.map .ringslayer{display:block}
-  .panel{order:1;width:400px;min-width:400px;height:100vh;overflow-y:auto;border-right:1px solid #e2e8ee;padding-bottom:76px}
+  .panel{order:1;width:400px;min-width:400px;height:100vh;overflow-y:auto;border-right:1px solid #e2e8ee;padding-bottom:20px}
   .nav{right:auto;width:400px;left:0}
   footer{display:none}
 }
@@ -123,200 +137,230 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
       <div class="photo"><img src="3022876890-1.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="3022876890-1.jpg" data-i="0" draggable="false" class="on"><img src="3022906684-1.jpg" data-i="1" draggable="false" class=""><img src="3022874636-1.jpg" data-i="2" draggable="false" class=""><img src="3022876887-1.jpg" data-i="3" draggable="false" class=""><img src="3022876885-1.jpg" data-i="4" draggable="false" class=""><img src="3022876879-1.jpg" data-i="5" draggable="false" class=""><img src="3022876888-1.jpg" data-i="6" draggable="false" class=""><img src="3022874635-1.jpg" data-i="7" draggable="false" class=""><img src="3022876886-1.jpg" data-i="8" draggable="false" class=""><img src="3022876878-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>3-комната, 62 м²</h3></div>
-        <p class="addr">Петергофское шоссе, 19/33 / проспект Кузнецова, 33</p>
+        <div class="headrow">
+          <div class="headtext"><h3>3-комната, 62 м²</h3>
+          <p class="addr">Петергофское шоссе, 19/33 / проспект Кузнецова, 33</p></div>
+          <a class="go" href="https://spb.cian.ru/sale/flat/336628716/" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">9,6 млн ₽<span class="ppm">155 тыс. ₽/м²</span></div>
         <p class="meta">9 этаж · 36 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 75,7</span></div>
         <p class="why">Первое место — за метраж и цену метра: 62 м² за 9,6 млн (155 тыс. ₽/м²) при ремонте в описании. Плюсы: три комнаты, 9-й этаж, самая низкая цена за метр среди близких к топу. Минусы: до пр. Героев 31 около 2,1 км (36 минут пешком), район за Ленинским — инфраструктура проще, чем в Жемчужине.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336628716/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="2">
       <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/a4/49/a449c0d9214447278dae049eef68a303.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/a4/49/a449c0d9214447278dae049eef68a303.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/e1/be/e1be1d4cbc274e539ac69dfe8ebc5b9e.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/7c/40/7c401dc75f77435980d59c5f232d59d4.jpg" data-i="2" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/6f/22/6f2240f93462499bae100d4126419258.jpg" data-i="3" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/df/d5/dfd54114d50c4ee1bdc876ce8bda803b.jpg" data-i="4" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/e7/29/e729ae9b6e614583a036b9347858c7a9.jpg" data-i="5" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/50/b5/50b5dcae400c42f59f4722bec6f0b326.jpg" data-i="6" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/1c/95/1c95932150a24b3499f2476b7940152c.jpg" data-i="7" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/93/d0/93d0cae99e4d4a7caccd959ee0e5161b.jpg" data-i="8" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/1d/22/1d22468fb0db411b9d646f3d52e943ea.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>3-комната, 64,2 м²</h3></div>
-        <p class="addr">улица Пограничника Гарькавого, 3 к1</p>
+        <div class="headrow">
+          <div class="headtext"><h3>3-комната, 64,2 м²</h3>
+          <p class="addr">улица Пограничника Гарькавого, 3 к1</p></div>
+          <a class="go" href="https://spb.domclick.ru/card/sale__flat__2078756346" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">8,95 млн ₽<span class="ppm">139 тыс. ₽/м²</span></div>
         <p class="meta">1 этаж · 29 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">оценка 71,6</span></div>
         <p class="why">Второе место: самая большая площадь в подборке (64,2 м²) и самая низкая цена за метр — 139 тыс. ₽/м². Плюсы: за 8,95 млн получаешь четыре комнаты, дом у Петергофского шоссе. Минусы: первый этаж, 29 минут пешком до цели и ремонт в объявлении не описан — состояние надо смотреть.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2078756346" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="3">
       <div class="photo"><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373360-1.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373360-1.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373366-1.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373365-1.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373372-1.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373364-1.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373363-1.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373371-1.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950367427-1.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373359-1.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950367448-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 45,7 м²</h3></div>
-        <p class="addr">проспект Героев, 26 к2 лит А</p>
+        <div class="headrow">
+          <div class="headtext"><h3>1-комната, 45,7 м²</h3>
+          <p class="addr">проспект Героев, 26 к2 лит А</p></div>
+          <a class="go" href="https://spb.cian.ru/sale/flat/333252149/" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">9,55 млн ₽<span class="ppm">209 тыс. ₽/м²</span></div>
         <p class="meta">2 этаж · 11 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 70,1</span></div>
         <p class="why">Третье место — лучший баланс «рядом и просторно»: 45,7 м², 674 м до цели (11 минут), кухня 14,1 м² и спальня 18,1 м². Плюсы: пешая доступность, большой метраж для одного-двух человек, ремонт заявлен. Минусы: 209 тыс. ₽/м² — дороже среднего по рынку, второй этаж.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/333252149/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="4">
       <div class="photo"><img src="2967830891-1.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="2967830891-1.jpg" data-i="0" draggable="false" class="on"><img src="2967830897-1.jpg" data-i="1" draggable="false" class=""><img src="2967830906-1.jpg" data-i="2" draggable="false" class=""><img src="2967830916-1.jpg" data-i="3" draggable="false" class=""><img src="2967830927-1.jpg" data-i="4" draggable="false" class=""><img src="2967830941-1.jpg" data-i="5" draggable="false" class=""><img src="2967830946-1.jpg" data-i="6" draggable="false" class=""><img src="2967830960-1.jpg" data-i="7" draggable="false" class=""><img src="2967830968-1.jpg" data-i="8" draggable="false" class=""><img src="2967830978-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>3-комната, 59 м²</h3></div>
-        <p class="addr">улица Добровольцев, 18</p>
+        <div class="headrow">
+          <div class="headtext"><h3>3-комната, 59 м²</h3>
+          <p class="addr">улица Добровольцев, 18</p></div>
+          <a class="go" href="https://spb.cian.ru/sale/flat/334063852/" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">9,9 млн ₽<span class="ppm">168 тыс. ₽/м²</span></div>
         <p class="meta">5 этаж · 40 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 66,3</span></div>
         <p class="why">Четвёртое место: 59 м² за 9,9 млн (168 тыс. ₽/м²). Плюсы: просторно, пятый этаж, ремонт в описании. Минусы: 40 минут пешком (2,4 км) — это уже не «рядом», а поездка; бюджет почти исчерпан.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/334063852/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="5">
       <div class="photo"><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582642-1.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582642-1.jpg" data-i="0" draggable="false" class="on"><img src="3018681828-1.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018593330-1.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582575-1.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582435-1.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582410-1.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018593329-1.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582616-1.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018587641-1.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582409-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>3-комната, 63,3 м²</h3></div>
-        <p class="addr">улица Тамбасова, 10 к1</p>
+        <div class="headrow">
+          <div class="headtext"><h3>3-комната, 63,3 м²</h3>
+          <p class="addr">улица Тамбасова, 10 к1</p></div>
+          <a class="go" href="https://spb.cian.ru/sale/flat/336410378/" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">9,4 млн ₽<span class="ppm">148 тыс. ₽/м²</span></div>
         <p class="meta">5 этаж · 38 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">оценка 65,9</span></div>
         <p class="why">Пятое место: 63,3 м² за 9,4 млн — 148 тыс. ₽/м², дешевле большинства. Плюсы: метраж, пятый этаж, цена. Минусы: 38 минут пешком, ремонт не указан — вероятно, потребуются вложения.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336410378/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="6">
       <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/9d/68/9d68adbfe2198b22685f23b74cf589292640479c.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/9d/68/9d68adbfe2198b22685f23b74cf589292640479c.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/88/4a/884aa3c1e90cad086c5cedc95ed05c3cd8492303.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/ea/3d/ea3d2c53bf1d81236a099e387a872dfaa0a245cd.jpg" data-i="2" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/6c/d5/6cd5fe8c7d84d1126bdedea282b198d57cc2ec89.jpg" data-i="3" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/2c/a0/2ca0438db590b6b40011e61616153ffa3fd9e5e4.jpg" data-i="4" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/89/dc/89dcd2c8bd98f7c0704b6214352794edd6ffdd90.jpg" data-i="5" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/9d/d1/9dd12dba2387ff23f11c1734f3f7a26380805245.jpg" data-i="6" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/ea/06/ea06fd0a37f9489c9a81f6c9f82e1e76feebc50a.jpg" data-i="7" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/8e/c6/8ec6de58cdb05a5f5ff26e72c42e95d6f2adcbc6.jpg" data-i="8" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/5f/d9/5fd9d82d22968ddf1aa2cc1e75a9dc8788b6df41.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 44,8 м²</h3></div>
-        <p class="addr">улица Маршала Захарова, 12 к2</p>
+        <div class="headrow">
+          <div class="headtext"><h3>1-комната, 44,8 м²</h3>
+          <p class="addr">улица Маршала Захарова, 12 к2</p></div>
+          <a class="go" href="https://spb.domclick.ru/card/sale__flat__2079952659" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">8,82 млн ₽<span class="ppm">197 тыс. ₽/м²</span></div>
         <p class="meta">4 этаж · 8 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">оценка 65,7</span></div>
         <p class="why">Шестое место — самый близкий к цели среди просторных: 44,8 м², 449 м (8 минут пешком), 8,82 млн. Плюсы: локация, цена ниже, чем у соседних домов, четвёртый этаж. Минусы: ремонт в описании не указан, площадь меньше, чем у лидеров.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2079952659" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="7">
       <div class="photo"><img src="3009573980-1.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="3009573980-1.jpg" data-i="0" draggable="false" class="on"><img src="2991195419-1.jpg" data-i="1" draggable="false" class=""><img src="3009574066-1.jpg" data-i="2" draggable="false" class=""><img src="2991126811-1.jpg" data-i="3" draggable="false" class=""><img src="2991126819-1.jpg" data-i="4" draggable="false" class=""><img src="3009574110-1.jpg" data-i="5" draggable="false" class=""><img src="3009574323-1.jpg" data-i="6" draggable="false" class=""><img src="2991126878-1.jpg" data-i="7" draggable="false" class=""><img src="3009574351-1.jpg" data-i="8" draggable="false" class=""><img src="3009574381-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>3-комната, 57,6 м²</h3></div>
-        <p class="addr">проспект Ветеранов, 143 к1</p>
+        <div class="headrow">
+          <div class="headtext"><h3>3-комната, 57,6 м²</h3>
+          <p class="addr">проспект Ветеранов, 143 к1</p></div>
+          <a class="go" href="https://spb.cian.ru/sale/flat/335193334/" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">8,7 млн ₽<span class="ppm">151 тыс. ₽/м²</span></div>
         <p class="meta">2 этаж · 45 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 65,6</span></div>
         <p class="why">Седьмое место: 57,6 м² за 8,7 млн (151 тыс. ₽/м²) — одна из самых низких цен за метр. Плюсы: метраж и цена, ремонт заявлен. Минусы: 45 минут пешком (2,6 км), второй этаж — на таком расстоянии это уже другой район.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/335193334/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="8">
       <div class="photo"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336834-1.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336834-1.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336827-1.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336833-1.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336836-1.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336840-1.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336842-1.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336851-1.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336848-1.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336858-1.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336860-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 43,5 м²</h3></div>
-        <p class="addr">Ленинский проспект, 51</p>
+        <div class="headrow">
+          <div class="headtext"><h3>1-комната, 43,5 м²</h3>
+          <p class="addr">Ленинский проспект, 51</p></div>
+          <a class="go" href="https://spb.cian.ru/sale/flat/336696680/" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">9,3 млн ₽<span class="ppm">214 тыс. ₽/м²</span></div>
         <p class="meta">7 этаж · 15 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 64,4</span></div>
         <p class="why">Восьмое место: 43,5 м² в монолите 2013 года на Ленинском, 15 минут пешком. Плюсы: хороший дом, седьмой этаж из 26, отдельная кухня 12,3 м², продаётся с мебелью и техникой. Минусы: 214 тыс. ₽/м² — дорого за метр, площадь скромная.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336696680/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="9">
       <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/94/42/944264d074e144eaa45f02bbcc6da602.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/94/42/944264d074e144eaa45f02bbcc6da602.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/79/12/7912eb896f32472bb2958714b196e4b3.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/bd/00/bd0049c45c644da28b960e2d2d5fb27f.jpg" data-i="2" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/ba/a1/baa1c469d4414f75902b85d272f05028.jpg" data-i="3" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/3b/dd/3bdd014574a94a25a02349bfdc51d8b6.jpg" data-i="4" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/c4/73/c47330817359439ab7bc68b12e3be959.jpg" data-i="5" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/75/cd/75cd97d736f74ea99570f894f0767e3d.jpg" data-i="6" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/0f/05/0f052499773741fba4d9c02f473b2cb7.jpg" data-i="7" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/dd/eb/ddeb2b577e5d463db176a6dc501766f0.jpg" data-i="8" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/a5/af/a5afe83548134b4faab9c2e603aae7c9.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>3-комната, 62,3 м²</h3></div>
-        <p class="addr">улица Тамбасова, 8 к1</p>
+        <div class="headrow">
+          <div class="headtext"><h3>3-комната, 62,3 м²</h3>
+          <p class="addr">улица Тамбасова, 8 к1</p></div>
+          <a class="go" href="https://spb.domclick.ru/card/sale__flat__2082054777" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">9,9 млн ₽<span class="ppm">159 тыс. ₽/м²</span></div>
         <p class="meta">6 этаж · 36 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">оценка 64,4</span></div>
         <p class="why">Девятое место: 62,3 м² за 9,9 млн (159 тыс. ₽/м²). Плюсы: метраж, шестой этаж. Минусы: 36 минут пешком, ремонт не описан; и рядом есть почти такая же квартира дешевле — см. №10.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2082054777" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="10">
       <div class="photo"><img src="3012731615-1.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="3012731615-1.jpg" data-i="0" draggable="false" class="on"><img src="3012731617-1.jpg" data-i="1" draggable="false" class=""><img src="3012731624-1.jpg" data-i="2" draggable="false" class=""><img src="3012731629-1.jpg" data-i="3" draggable="false" class=""><img src="3012731635-1.jpg" data-i="4" draggable="false" class=""><img src="3012731639-1.jpg" data-i="5" draggable="false" class=""><img src="3012731643-1.jpg" data-i="6" draggable="false" class=""><img src="3012731646-1.jpg" data-i="7" draggable="false" class=""><img src="3012731651-1.jpg" data-i="8" draggable="false" class=""><img src="3012731655-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>3-комната, 62,3 м²</h3></div>
-        <p class="addr">улица Тамбасова, 8 к1</p>
+        <div class="headrow">
+          <div class="headtext"><h3>3-комната, 62,3 м²</h3>
+          <p class="addr">улица Тамбасова, 8 к1</p></div>
+          <a class="go" href="https://spb.cian.ru/sale/flat/336107661/" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">9,99 млн ₽<span class="ppm">160 тыс. ₽/м²</span></div>
         <p class="meta">6 этаж · 36 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">оценка 64,0</span></div>
         <p class="why">Десятое место: та же квартира, что №9 (тот же дом и метраж), но на 90 тыс. дороже. Плюсы те же. Минус очевидный: за идентичный объект просят больше — если выбирать из этих двух, берите №9.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336107661/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="11">
       <div class="photo"><img src="2998524858-1.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="2998524858-1.jpg" data-i="0" draggable="false" class="on"><img src="2998538429-1.jpg" data-i="1" draggable="false" class=""><img src="2998524860-1.jpg" data-i="2" draggable="false" class=""><img src="2998524865-1.jpg" data-i="3" draggable="false" class=""><img src="2998524859-1.jpg" data-i="4" draggable="false" class=""><img src="2998524863-1.jpg" data-i="5" draggable="false" class=""><img src="2998524866-1.jpg" data-i="6" draggable="false" class=""><img src="2998524869-1.jpg" data-i="7" draggable="false" class=""><img src="2998524868-1.jpg" data-i="8" draggable="false" class=""><img src="2998524883-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>2-комната, 47,9 м²</h3></div>
-        <p class="addr">улица Чекистов, 42 / 2-я Комсомольская улица, 2</p>
+        <div class="headrow">
+          <div class="headtext"><h3>2-комната, 47,9 м²</h3>
+          <p class="addr">улица Чекистов, 42 / 2-я Комсомольская улица, 2</p></div>
+          <a class="go" href="https://spb.cian.ru/sale/flat/335422138/" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">9,0 млн ₽<span class="ppm">188 тыс. ₽/м²</span></div>
         <p class="meta">7 этаж · 28 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 63,2</span></div>
         <p class="why">Одиннадцатое место: 47,9 м² за 9 млн (188 тыс. ₽/м²), 28 минут пешком. Плюсы: средний метраж, седьмой этаж, ремонт в описании. Минусы: ни по цене, ни по близости не выигрывает у верхушки.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/335422138/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="12">
       <div class="photo"><img src="3018198934-1.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="3018198934-1.jpg" data-i="0" draggable="false" class="on"><img src="3018198901-1.jpg" data-i="1" draggable="false" class=""><img src="3018198923-1.jpg" data-i="2" draggable="false" class=""><img src="3018198947-1.jpg" data-i="3" draggable="false" class=""><img src="3018198953-1.jpg" data-i="4" draggable="false" class=""><img src="3018198965-1.jpg" data-i="5" draggable="false" class=""><img src="3018198976-1.jpg" data-i="6" draggable="false" class=""><img src="3018198990-1.jpg" data-i="7" draggable="false" class=""><img src="3018199005-1.jpg" data-i="8" draggable="false" class=""><img src="3018199028-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>3-комната, 58,5 м²</h3></div>
-        <p class="addr">улица Лётчика Пилютова, 19</p>
+        <div class="headrow">
+          <div class="headtext"><h3>3-комната, 58,5 м²</h3>
+          <p class="addr">улица Лётчика Пилютова, 19</p></div>
+          <a class="go" href="https://spb.cian.ru/sale/flat/336389452/" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">10,0 млн ₽<span class="ppm">171 тыс. ₽/м²</span></div>
         <p class="meta">3 этаж · 43 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 63,2</span></div>
         <p class="why">Двенадцатое место: 58,5 м² ровно за 10 млн — верхняя граница бюджета, 171 тыс. ₽/м². Плюсы: просторно, третий этаж, ремонт заявлен. Минусы: 43 минуты пешком и нет запаса по цене — торговаться будет тяжело.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336389452/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="13">
       <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/1a/ca/1aca7eed54be414a97a43caf416069b2.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/1a/ca/1aca7eed54be414a97a43caf416069b2.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/60/f1/60f139451f9c4183bb30d780bd47fe05.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/a2/4e/a24e6be13e5c4ecaa537d4ced61deb47.jpg" data-i="2" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/11/02/11022eab96da41c1ab27b793ef9695cc.jpg" data-i="3" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/63/26/6326537aae9c415bbfc665919da9b136.jpg" data-i="4" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/dd/e4/dde42a9fb4424124832ff54e5c519caa.jpg" data-i="5" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/6d/53/6d53eadf640246b7ba66d622fc7112e9.jpg" data-i="6" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/4d/74/4d74396823914da7902cc33e3f118610.jpg" data-i="7" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/d1/48/d148afa6fb334d328329aec55549b65a.jpg" data-i="8" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/59/32/59322d41599e44dcba8f72406b3beb47.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>3-комната, 60,1 м²</h3></div>
-        <p class="addr">улица Добровольцев, 18</p>
+        <div class="headrow">
+          <div class="headtext"><h3>3-комната, 60,1 м²</h3>
+          <p class="addr">улица Добровольцев, 18</p></div>
+          <a class="go" href="https://spb.domclick.ru/card/sale__flat__2082010797" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">9,5 млн ₽<span class="ppm">158 тыс. ₽/м²</span></div>
         <p class="meta">2 этаж · 40 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">оценка 59,6</span></div>
         <p class="why">Тринадцатое место: 60,1 м² за 9,5 млн (158 тыс. ₽/м²). Плюсы: метраж, второй этаж, цена ниже средней. Минусы: 40 минут пешком, ремонт не указан.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2082010797" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="14">
       <div class="photo"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019739974-1.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019739974-1.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019743055-1.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019743368-1.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019744513-1.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019746279-1.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749732-1.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749659-1.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749660-1.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749658-1.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749664-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 38,8 м²</h3></div>
-        <p class="addr">улица Маршала Захарова, 12 к2</p>
+        <div class="headrow">
+          <div class="headtext"><h3>1-комната, 38,8 м²</h3>
+          <p class="addr">улица Маршала Захарова, 12 к2</p></div>
+          <a class="go" href="https://spb.cian.ru/sale/flat/336527879/" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">9,49 млн ₽<span class="ppm">245 тыс. ₽/м²</span></div>
         <p class="meta">8 этаж · 8 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 59,0</span></div>
         <p class="why">Четырнадцатое место: самый близкий лот (449 м, 8 минут), но 38,8 м² за 9,49 млн — 245 тыс. ₽/м², самая высокая цена метра в подборке. Плюсы: локация, восьмой этаж, отделка есть. Минусы: маленькая площадь и переплата за метр почти вдвое против дальних вариантов.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336527879/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="15">
       <div class="photo"><img src="2979588931-1.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="2979588931-1.jpg" data-i="0" draggable="false" class="on"><img src="2979588945-1.jpg" data-i="1" draggable="false" class=""><img src="2979588954-1.jpg" data-i="2" draggable="false" class=""><img src="2979588968-1.jpg" data-i="3" draggable="false" class=""><img src="2979588978-1.jpg" data-i="4" draggable="false" class=""><img src="2979589012-1.jpg" data-i="5" draggable="false" class=""><img src="2979589035-1.jpg" data-i="6" draggable="false" class=""><img src="2979589055-1.jpg" data-i="7" draggable="false" class=""><img src="2979589062-1.jpg" data-i="8" draggable="false" class=""><img src="2979589087-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>3-комната, 58,6 м²</h3></div>
-        <p class="addr">проспект Ветеранов, 144 / улица Здоровцева, 21</p>
+        <div class="headrow">
+          <div class="headtext"><h3>3-комната, 58,6 м²</h3>
+          <p class="addr">проспект Ветеранов, 144 / улица Здоровцева, 21</p></div>
+          <a class="go" href="https://spb.cian.ru/sale/flat/334616057/" target="_blank" rel="noopener">ЦИАН→</a>
+        </div>
         <div class="price">10,0 млн ₽<span class="ppm">171 тыс. ₽/м²</span></div>
         <p class="meta">3 этаж · 48 мин пешком</p>
         <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 58,7</span></div>
         <p class="why">Пятнадцатое место: 58,6 м² ровно за 10 млн (171 тыс. ₽/м²). Плюсы: метраж, третий этаж, ремонт в описании. Минусы: 48 минут пешком — самое далёкое в топе, и бюджет исчерпан полностью.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/334616057/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
-    <div class="cmpblock"><h2 class="sec">Все квартиры — сравнение</h2><div class="cmpwrap"><table class="cmp cmp-t"><thead><tr><th>Параметр</th><th data-n="1">1</th><th data-n="2">2</th><th data-n="3">3</th><th data-n="4">4</th><th data-n="5">5</th><th data-n="6">6</th><th data-n="7">7</th><th data-n="8">8</th><th data-n="9">9</th><th data-n="10">10</th><th data-n="11">11</th><th data-n="12">12</th><th data-n="13">13</th><th data-n="14">14</th><th data-n="15">15</th></tr></thead><tbody><tr><th>Площадь, м²</th><td data-n="1" style="background:rgb(207,235,199)">62</td><td data-n="2" style="background:rgb(197,233,199)">64.2</td><td data-n="3" style="background:rgb(252,226,202)">45.7</td><td data-n="4" style="background:rgb(221,237,199)">59</td><td data-n="5" style="background:rgb(201,234,199)">63.3</td><td data-n="6" style="background:rgb(252,223,202)">44.8</td><td data-n="7" style="background:rgb(227,238,199)">57.6</td><td data-n="8" style="background:rgb(251,219,203)">43.5</td><td data-n="9" style="background:rgb(206,234,199)">62.3</td><td data-n="10" style="background:rgb(206,234,199)">62.3</td><td data-n="11" style="background:rgb(253,232,201)">47.9</td><td data-n="12" style="background:rgb(223,237,199)">58.5</td><td data-n="13" style="background:rgb(216,236,199)">60.1</td><td data-n="14" style="background:rgb(249,205,205)">38.8</td><td data-n="15" style="background:rgb(223,237,199)">58.6</td></tr><tr><th>Цена, млн ₽</th><td data-n="1" style="background:rgb(253,228,201)">9,6</td><td data-n="2" style="background:rgb(219,237,199)">8,95</td><td data-n="3" style="background:rgb(253,231,201)">9,55</td><td data-n="4" style="background:rgb(250,211,204)">9,9</td><td data-n="5" style="background:rgb(255,240,199)">9,4</td><td data-n="6" style="background:rgb(208,235,199)">8,82</td><td data-n="7" style="background:rgb(197,233,199)">8,7</td><td data-n="8" style="background:rgb(251,242,199)">9,3</td><td data-n="9" style="background:rgb(250,211,204)">9,9</td><td data-n="10" style="background:rgb(249,206,205)">9,99</td><td data-n="11" style="background:rgb(224,238,199)">9,0</td><td data-n="12" style="background:rgb(249,205,205)">10,0</td><td data-n="13" style="background:rgb(254,234,200)">9,5</td><td data-n="14" style="background:rgb(254,235,200)">9,49</td><td data-n="15" style="background:rgb(249,205,205)">10,0</td></tr><tr><th>₽ за м², тыс.</th><td data-n="1" style="background:rgb(214,236,199)">155</td><td data-n="2" style="background:rgb(197,233,199)">139</td><td data-n="3" style="background:rgb(253,231,201)">209</td><td data-n="4" style="background:rgb(228,238,199)">168</td><td data-n="5" style="background:rgb(207,235,199)">148</td><td data-n="6" style="background:rgb(254,239,200)">197</td><td data-n="7" style="background:rgb(210,235,199)">151</td><td data-n="8" style="background:rgb(253,227,201)">214</td><td data-n="9" style="background:rgb(219,237,199)">159</td><td data-n="10" style="background:rgb(220,237,199)">160</td><td data-n="11" style="background:rgb(250,242,199)">188</td><td data-n="12" style="background:rgb(232,239,199)">171</td><td data-n="13" style="background:rgb(218,237,199)">158</td><td data-n="14" style="background:rgb(249,205,205)">245</td><td data-n="15" style="background:rgb(231,239,199)">171</td></tr><tr><th>Пешком, мин</th><td data-n="1" style="background:rgb(253,228,201)">36</td><td data-n="2" style="background:rgb(255,241,199)">29</td><td data-n="3" style="background:rgb(206,234,199)">11</td><td data-n="4" style="background:rgb(251,220,203)">40</td><td data-n="5" style="background:rgb(252,224,202)">38</td><td data-n="6" style="background:rgb(197,233,199)">8</td><td data-n="7" style="background:rgb(250,211,204)">45</td><td data-n="8" style="background:rgb(217,236,199)">15</td><td data-n="9" style="background:rgb(253,228,201)">36</td><td data-n="10" style="background:rgb(253,228,201)">36</td><td data-n="11" style="background:rgb(255,243,199)">28</td><td data-n="12" style="background:rgb(250,214,204)">43</td><td data-n="13" style="background:rgb(251,220,203)">40</td><td data-n="14" style="background:rgb(197,233,199)">8</td><td data-n="15" style="background:rgb(249,205,205)">48</td></tr><tr><th>Оценка</th><td data-n="1" style="background:rgb(197,233,199)">75,7</td><td data-n="2" style="background:rgb(225,238,199)">71,6</td><td data-n="3" style="background:rgb(235,240,199)">70,1</td><td data-n="4" style="background:rgb(254,239,200)">66,3</td><td data-n="5" style="background:rgb(254,237,200)">65,9</td><td data-n="6" style="background:rgb(254,236,200)">65,7</td><td data-n="7" style="background:rgb(254,236,200)">65,6</td><td data-n="8" style="background:rgb(253,230,201)">64,4</td><td data-n="9" style="background:rgb(253,230,201)">64,4</td><td data-n="10" style="background:rgb(253,229,201)">64,0</td><td data-n="11" style="background:rgb(252,225,202)">63,2</td><td data-n="12" style="background:rgb(252,225,202)">63,2</td><td data-n="13" style="background:rgb(250,209,204)">59,6</td><td data-n="14" style="background:rgb(249,206,205)">59,0</td><td data-n="15" style="background:rgb(249,205,205)">58,7</td></tr><tr><th>Этаж</th><td data-n="1">9 этаж</td><td data-n="2">1 этаж</td><td data-n="3">2 этаж</td><td data-n="4">5 этаж</td><td data-n="5">5 этаж</td><td data-n="6">4 этаж</td><td data-n="7">2 этаж</td><td data-n="8">7 этаж</td><td data-n="9">6 этаж</td><td data-n="10">6 этаж</td><td data-n="11">7 этаж</td><td data-n="12">3 этаж</td><td data-n="13">2 этаж</td><td data-n="14">8 этаж</td><td data-n="15">3 этаж</td></tr><tr><th>Ремонт</th><td data-n="1" style="background:rgb(197,233,199)">да</td><td data-n="2" style="background:rgb(240,240,240)">—</td><td data-n="3" style="background:rgb(197,233,199)">да</td><td data-n="4" style="background:rgb(197,233,199)">да</td><td data-n="5" style="background:rgb(240,240,240)">—</td><td data-n="6" style="background:rgb(240,240,240)">—</td><td data-n="7" style="background:rgb(197,233,199)">да</td><td data-n="8" style="background:rgb(197,233,199)">да</td><td data-n="9" style="background:rgb(240,240,240)">—</td><td data-n="10" style="background:rgb(240,240,240)">—</td><td data-n="11" style="background:rgb(197,233,199)">да</td><td data-n="12" style="background:rgb(197,233,199)">да</td><td data-n="13" style="background:rgb(240,240,240)">—</td><td data-n="14" style="background:rgb(197,233,199)">да</td><td data-n="15" style="background:rgb(197,233,199)">да</td></tr></tbody></table></div></div>
-    <footer>Источник: 2ГИС.Недвижимость, фото — CDN ЦИАН, карта — © Яндекс.Карты. Цены обновляются раз в сутки.</footer>
-    <div class="nav"><button class="prev" aria-label="предыдущая квартира">‹</button><span class="pos"></span><button class="next" aria-label="следующая квартира">›</button></div>
+    <div class="cmpblock"><div class="cmpwrap"><div class="colhl" id="colhl"></div><div class="colhl cells" id="colhl2"></div><table class="cmp cmp-t"><thead><tr><th>Параметр</th><th data-n="1">1</th><th data-n="2">2</th><th data-n="3">3</th><th data-n="4">4</th><th data-n="5">5</th><th data-n="6">6</th><th data-n="7">7</th><th data-n="8">8</th><th data-n="9">9</th><th data-n="10">10</th><th data-n="11">11</th><th data-n="12">12</th><th data-n="13">13</th><th data-n="14">14</th><th data-n="15">15</th></tr></thead><tbody><tr><th>Площадь, м²</th><td data-n="1" style="background:rgb(207,235,199)">62</td><td data-n="2" style="background:rgb(197,233,199)">64.2</td><td data-n="3" style="background:rgb(252,226,202)">45.7</td><td data-n="4" style="background:rgb(221,237,199)">59</td><td data-n="5" style="background:rgb(201,234,199)">63.3</td><td data-n="6" style="background:rgb(252,223,202)">44.8</td><td data-n="7" style="background:rgb(227,238,199)">57.6</td><td data-n="8" style="background:rgb(251,219,203)">43.5</td><td data-n="9" style="background:rgb(206,234,199)">62.3</td><td data-n="10" style="background:rgb(206,234,199)">62.3</td><td data-n="11" style="background:rgb(253,232,201)">47.9</td><td data-n="12" style="background:rgb(223,237,199)">58.5</td><td data-n="13" style="background:rgb(216,236,199)">60.1</td><td data-n="14" style="background:rgb(249,205,205)">38.8</td><td data-n="15" style="background:rgb(223,237,199)">58.6</td></tr><tr><th>Цена, млн ₽</th><td data-n="1" style="background:rgb(253,228,201)">9,6</td><td data-n="2" style="background:rgb(219,237,199)">8,95</td><td data-n="3" style="background:rgb(253,231,201)">9,55</td><td data-n="4" style="background:rgb(250,211,204)">9,9</td><td data-n="5" style="background:rgb(255,240,199)">9,4</td><td data-n="6" style="background:rgb(208,235,199)">8,82</td><td data-n="7" style="background:rgb(197,233,199)">8,7</td><td data-n="8" style="background:rgb(251,242,199)">9,3</td><td data-n="9" style="background:rgb(250,211,204)">9,9</td><td data-n="10" style="background:rgb(249,206,205)">9,99</td><td data-n="11" style="background:rgb(224,238,199)">9,0</td><td data-n="12" style="background:rgb(249,205,205)">10,0</td><td data-n="13" style="background:rgb(254,234,200)">9,5</td><td data-n="14" style="background:rgb(254,235,200)">9,49</td><td data-n="15" style="background:rgb(249,205,205)">10,0</td></tr><tr><th>₽ за м², тыс.</th><td data-n="1" style="background:rgb(214,236,199)">155</td><td data-n="2" style="background:rgb(197,233,199)">139</td><td data-n="3" style="background:rgb(253,231,201)">209</td><td data-n="4" style="background:rgb(228,238,199)">168</td><td data-n="5" style="background:rgb(207,235,199)">148</td><td data-n="6" style="background:rgb(254,239,200)">197</td><td data-n="7" style="background:rgb(210,235,199)">151</td><td data-n="8" style="background:rgb(253,227,201)">214</td><td data-n="9" style="background:rgb(219,237,199)">159</td><td data-n="10" style="background:rgb(220,237,199)">160</td><td data-n="11" style="background:rgb(250,242,199)">188</td><td data-n="12" style="background:rgb(232,239,199)">171</td><td data-n="13" style="background:rgb(218,237,199)">158</td><td data-n="14" style="background:rgb(249,205,205)">245</td><td data-n="15" style="background:rgb(231,239,199)">171</td></tr><tr><th>Пешком, мин</th><td data-n="1" style="background:rgb(253,228,201)">36</td><td data-n="2" style="background:rgb(255,241,199)">29</td><td data-n="3" style="background:rgb(206,234,199)">11</td><td data-n="4" style="background:rgb(251,220,203)">40</td><td data-n="5" style="background:rgb(252,224,202)">38</td><td data-n="6" style="background:rgb(197,233,199)">8</td><td data-n="7" style="background:rgb(250,211,204)">45</td><td data-n="8" style="background:rgb(217,236,199)">15</td><td data-n="9" style="background:rgb(253,228,201)">36</td><td data-n="10" style="background:rgb(253,228,201)">36</td><td data-n="11" style="background:rgb(255,243,199)">28</td><td data-n="12" style="background:rgb(250,214,204)">43</td><td data-n="13" style="background:rgb(251,220,203)">40</td><td data-n="14" style="background:rgb(197,233,199)">8</td><td data-n="15" style="background:rgb(249,205,205)">48</td></tr><tr><th>Оценка</th><td data-n="1" style="background:rgb(197,233,199)">75,7</td><td data-n="2" style="background:rgb(225,238,199)">71,6</td><td data-n="3" style="background:rgb(235,240,199)">70,1</td><td data-n="4" style="background:rgb(254,239,200)">66,3</td><td data-n="5" style="background:rgb(254,237,200)">65,9</td><td data-n="6" style="background:rgb(254,236,200)">65,7</td><td data-n="7" style="background:rgb(254,236,200)">65,6</td><td data-n="8" style="background:rgb(253,230,201)">64,4</td><td data-n="9" style="background:rgb(253,230,201)">64,4</td><td data-n="10" style="background:rgb(253,229,201)">64,0</td><td data-n="11" style="background:rgb(252,225,202)">63,2</td><td data-n="12" style="background:rgb(252,225,202)">63,2</td><td data-n="13" style="background:rgb(250,209,204)">59,6</td><td data-n="14" style="background:rgb(249,206,205)">59,0</td><td data-n="15" style="background:rgb(249,205,205)">58,7</td></tr><tr><th>Этаж</th><td data-n="1">9-й</td><td data-n="2">1-й</td><td data-n="3">2-й</td><td data-n="4">5-й</td><td data-n="5">5-й</td><td data-n="6">4-й</td><td data-n="7">2-й</td><td data-n="8">7-й</td><td data-n="9">6-й</td><td data-n="10">6-й</td><td data-n="11">7-й</td><td data-n="12">3-й</td><td data-n="13">2-й</td><td data-n="14">8-й</td><td data-n="15">3-й</td></tr><tr><th>Ремонт</th><td data-n="1" style="background:rgb(197,233,199)">да</td><td data-n="2" style="background:rgb(240,240,240)">—</td><td data-n="3" style="background:rgb(197,233,199)">да</td><td data-n="4" style="background:rgb(197,233,199)">да</td><td data-n="5" style="background:rgb(240,240,240)">—</td><td data-n="6" style="background:rgb(240,240,240)">—</td><td data-n="7" style="background:rgb(197,233,199)">да</td><td data-n="8" style="background:rgb(197,233,199)">да</td><td data-n="9" style="background:rgb(240,240,240)">—</td><td data-n="10" style="background:rgb(240,240,240)">—</td><td data-n="11" style="background:rgb(197,233,199)">да</td><td data-n="12" style="background:rgb(197,233,199)">да</td><td data-n="13" style="background:rgb(240,240,240)">—</td><td data-n="14" style="background:rgb(197,233,199)">да</td><td data-n="15" style="background:rgb(197,233,199)">да</td></tr></tbody></table></div></div>
+
+    
   </div>
 </div>
 <div id="lb" class="lb"><div class="box"></div><div class="lbx">&times;</div><div class="lbnum"></div></div>
@@ -338,7 +382,7 @@ function fitView(W,H){
   pts.forEach(function(p){var q=merc(p.lat,p.lon,0);xs.push(q.x/256);ys.push(q.y/256);});
   var minX=Math.min.apply(null,xs),maxX=Math.max.apply(null,xs),
       minY=Math.min.apply(null,ys),maxY=Math.max.apply(null,ys);
-  var pad=70;
+  var pad=(window.matchMedia("(min-width:900px)").matches)?70:14;
   var zx=Math.log((W-2*pad)/((maxX-minX)*256))/Math.LN2;
   var zy=Math.log((H-2*pad)/((maxY-minY)*256))/Math.LN2;
   var z=Math.floor(Math.min(zx,zy)); z=Math.max(12,Math.min(17,z));
@@ -369,8 +413,7 @@ function select(n,addHistory){
   cur=n;
   cards.forEach(function(c,i){c.classList.toggle('on',i===cur);});
   markers.forEach(function(m,i){m.classList.toggle('on',i===cur);});
-  document.querySelectorAll('.nav .pos').forEach(function(p){p.textContent=(cur+1)+' / '+cards.length;});
-  document.querySelectorAll('.cmp-t [data-n]').forEach(function(el){el.classList.toggle('on',parseInt(el.dataset.n,10)-1===cur);});
+  hl();
   if(addHistory)setHash(cur+1);
 }
 markers.forEach(function(m,i){m.addEventListener('click',function(){select(i,true);});});
@@ -397,9 +440,29 @@ cards.forEach(function(card,ci){
   });
 });
 
-document.querySelectorAll('.cmp-t [data-n]').forEach(function(el){el.addEventListener('click',function(){select(parseInt(el.dataset.n,10)-1,true);window.scrollTo({top:0,behavior:'smooth'});});});
-document.querySelector('.nav .prev').addEventListener('click',function(){select(cur-1,true);});
-document.querySelector('.nav .next').addEventListener('click',function(){select(cur+1,true);});
+document.querySelectorAll('.cmp-t [data-n]').forEach(function(el){
+  var x0=0,y0=0,moved=false,down=false;
+  function pick(){select(parseInt(el.dataset.n,10)-1,true);}
+  el.addEventListener('pointerdown',function(e){down=true;moved=false;x0=e.clientX;y0=e.clientY;});
+  el.addEventListener('pointermove',function(e){if(down&&(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8))moved=true;});
+  el.addEventListener('pointerup',function(e){if(down&&!moved)pick();down=false;});
+  el.addEventListener('pointercancel',function(){down=false;});
+});
+
+function hl(){
+  var wrap=document.querySelector('.cmpwrap'),tbl=document.querySelector('.cmp-t'),
+      a=document.getElementById('colhl'),b=document.getElementById('colhl2');
+  if(!wrap||!tbl||!a||!b||cur<0){if(a){a.style.display='none';b.style.display='none';}return;}
+  var th=tbl.querySelector('thead th[data-n="'+(cur+1)+'"]');
+  if(!th){a.style.display='none';b.style.display='none';return;}
+  var r=th.getBoundingClientRect(),w=wrap.getBoundingClientRect();
+  var left=r.left-w.left+wrap.scrollLeft, top=0, h=tbl.offsetHeight;
+  a.style.display='block';b.style.display='block';
+  a.style.left=(left-8)+'px';a.style.width=(r.width+16)+'px';a.style.height=h+'px';a.style.top=top+'px';
+  b.style.left=left+'px';b.style.width=r.width+'px';b.style.height=h+'px';b.style.top=top+'px';
+}
+document.querySelectorAll('.cmpwrap').forEach(function(w){w.addEventListener('scroll',hl,{passive:true});});
+window.addEventListener('resize',hl);
 
 function fromHash(){var n=parseInt((location.hash||'').replace('#',''),10);return isNaN(n)?0:n-1;}
 select(fromHash(),false);
