@@ -16,9 +16,9 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#12202
 .map .tiles{position:absolute;inset:0;display:none;overflow:hidden}
 .map .tiles img{position:absolute;width:256px;height:256px;display:block;user-select:none}
 .ring{display:none}
-.m{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:#12202c;
+.m{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#fff;color:#12202c;
    font:700 13px/1 "Segoe UI",Arial;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);cursor:pointer;padding:0}
-.m.on{background:#12202c;color:#fff;transform:translate(-50%,-50%) scale(1.22);z-index:3}
+.m.on{background:#12202c;color:#fff;width:34px;height:34px;font-size:20px;transform:translate(-50%,-50%) scale(1.22);z-index:3}
 .target{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:#e34b4b;border:3px solid #fff;pointer-events:none}
 .badge{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.94);border-radius:999px;padding:5px 10px;
    font-size:11px;color:#43525f;box-shadow:0 1px 4px rgba(0,0,0,.15);z-index:4}
@@ -93,10 +93,10 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 <body>
 <div class="layout">
   <div class="map" id="map">
-    <img class="static" src="https://static-maps.yandex.ru/1.x/?ll=30.16080,59.85960&z=14&l=map&size=650,450&lang=ru_RU&pt=30.153292,59.858971,pm2rdm&pt=30.164777,59.860826,pm2blm&pt=30.170254,59.858910,pm2blm&pt=30.167148,59.862595,pm2blm&pt=30.171561,59.867156,pm2blm&pt=30.155099,59.852042,pm2blm&pt=30.142685,59.853127,pm2blm&pt=30.178791,59.859061,pm2blm&pt=30.161216,59.858282,pm2blm" alt="">
+    <img class="static" src="https://static-maps.yandex.ru/1.x/?ll=30.16080,59.85960&z=14&l=map&size=650,450&lang=ru_RU&pt=30.153292,59.858971,pm2rdm&pt=30.164777,59.860826,pm2blm&pt=30.167148,59.862595,pm2blm&pt=30.170254,59.858910,pm2blm" alt="">
     <div class="tiles" id="tiles"></div>
-    <div id="markers"><button class="m" data-n="1" style="left:57.13%;top:43.68%">1</button><button class="m" data-n="2" style="left:66.95%;top:53.56%">2</button><button class="m" data-n="3" style="left:61.38%;top:34.56%">3</button><button class="m" data-n="4" style="left:69.29%;top:11.03%">4</button><button class="m" data-n="5" style="left:39.78%;top:88.97%">5</button><button class="m" data-n="6" style="left:17.53%;top:83.37%">6</button><button class="m" data-n="7" style="left:82.25%;top:52.78%">7</button><button class="m" data-n="8" style="left:50.75%;top:56.80%">8</button><div class="target" style="left:36.54%;top:53.24%"></div></div>
-    <div class="badge">данные 28.11 08:30 МСК</div>
+    <div id="markers"><button class="m" data-n="1" style="left:57.13%;top:43.68%">1</button><button class="m" data-n="2" style="left:61.38%;top:34.56%">2</button><button class="m" data-n="3" style="left:66.95%;top:53.56%">3</button><div class="target" style="left:36.54%;top:53.24%"></div></div>
+    <div class="badge">данные 28.11 12:42 МСК</div>
     <div class="attr">© Яндекс.Карты</div>
   </div>
   <div class="panel">
@@ -115,19 +115,6 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
       </div>
     </article>
     <article class="card" data-n="2">
-      <div class="photo"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720095-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720095-2.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720092-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720094-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720121-2.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720101-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720112-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991718390-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991718399-2.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2993282606-2.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991718392-2.jpg" data-i="9" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991718406-2.jpg" data-i="10" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720113-2.jpg" data-i="11" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720118-2.jpg" data-i="12" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720623-2.jpg" data-i="13" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720419-2.jpg" data-i="14" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991936484-2.jpg" data-i="15" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720417-2.jpg" data-i="16" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991936486-2.jpg" data-i="17" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991936489-2.jpg" data-i="18" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991936491-2.jpg" data-i="19" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2992523068-2.jpg" data-i="20" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3010455737-2.jpg" data-i="21" draggable="false" class=""></div>
-      <div class="body">
-        <div class="row"><h3>1-комната, 39 м²</h3></div>
-        <p class="addr">улица Маршала Захарова, 18 к2</p>
-        <div class="price">8.70 млн ₽<span class="ppm">223 тыс. ₽/м²</span></div>
-        <p class="meta">2 из 10, 2010, панель · 16 мин пешком</p>
-        <div class="tags"><span class="tag">Косметический</span><span class="tag2">Новая кухня + техника + мебель</span></div>
-        <p class="why">Свежий ремонт, новый гарнитур и техника остаются. Тихий малонаселённый дом, окна во двор.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/335220908/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
-      </div>
-    </article>
-    <article class="card" data-n="3">
       <div class="photo"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336834-2.jpg" data-i="0" alt=""></div>
       <div class="thumbs"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336834-2.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336827-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336833-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336836-2.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336840-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336842-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336851-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336848-2.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336858-2.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336860-2.jpg" data-i="9" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336863-2.jpg" data-i="10" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336870-2.jpg" data-i="11" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336872-2.jpg" data-i="12" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336873-2.jpg" data-i="13" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024346594-2.jpg" data-i="14" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024346596-2.jpg" data-i="15" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024346603-2.jpg" data-i="16" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024342148-2.jpg" data-i="17" draggable="false" class=""></div>
       <div class="body">
@@ -140,69 +127,17 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
         <a class="go" href="https://spb.cian.ru/sale/flat/336696680/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
-    <article class="card" data-n="4">
-      <div class="photo"><img src="kvartira-sanktpeterburg-ulica-marshala-kazakova-2918357669-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="kvartira-sanktpeterburg-ulica-marshala-kazakova-2918357669-2.jpg" data-i="0" draggable="false" class="on"><img src="2918426819-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-kazakova-2918357683-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-kazakova-2918357672-2.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-kazakova-2918357760-1.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-kazakova-2918357756-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-kazakova-2918357755-1.jpg" data-i="6" draggable="false" class=""></div>
+    <article class="card" data-n="3">
+      <div class="photo"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720095-2.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720095-2.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720092-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720094-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720121-2.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720101-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720112-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991718390-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991718399-2.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2993282606-2.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991718392-2.jpg" data-i="9" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991718406-2.jpg" data-i="10" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720113-2.jpg" data-i="11" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720118-2.jpg" data-i="12" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720623-2.jpg" data-i="13" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720419-2.jpg" data-i="14" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991936484-2.jpg" data-i="15" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720417-2.jpg" data-i="16" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991936486-2.jpg" data-i="17" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991936489-2.jpg" data-i="18" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991936491-2.jpg" data-i="19" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2992523068-2.jpg" data-i="20" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3010455737-2.jpg" data-i="21" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 35,5 м²</h3></div>
-        <p class="addr">ул. Маршала Казакова, 72 к1 (ЖК «Прибалтийский»)</p>
-        <div class="price">9.60 млн ₽<span class="ppm">270 тыс. ₽/м²</span></div>
-        <p class="meta">4 из 21, 2019, монолит · 23 мин пешком</p>
-        <div class="tags"><span class="tag">Евроремонт</span><span class="tag2">Ремонт от собственника</span></div>
-        <p class="why">Самый новый дом в подборке, закрытая территория, паркинг. До метро «Доблести» обещают 5 минут.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/331808378/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
-      </div>
-    </article>
-    <article class="card" data-n="5">
-      <div class="photo"><img src="3024274943-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="3024274943-2.jpg" data-i="0" draggable="false" class="on"><img src="3024271643-2.jpg" data-i="1" draggable="false" class=""><img src="3024271637-2.jpg" data-i="2" draggable="false" class=""><img src="3024271646-2.jpg" data-i="3" draggable="false" class=""><img src="3024271648-2.jpg" data-i="4" draggable="false" class=""><img src="3024274942-2.jpg" data-i="5" draggable="false" class=""><img src="3024274940-2.jpg" data-i="6" draggable="false" class=""><img src="3024271640-2.jpg" data-i="7" draggable="false" class=""><img src="3024271651-2.jpg" data-i="8" draggable="false" class=""><img src="3024274939-2.jpg" data-i="9" draggable="false" class=""><img src="3024271647-2.jpg" data-i="10" draggable="false" class=""><img src="3024274955-2.jpg" data-i="11" draggable="false" class=""><img src="3024274911-2.jpg" data-i="12" draggable="false" class=""><img src="3024274918-2.jpg" data-i="13" draggable="false" class=""><img src="3024271650-2.jpg" data-i="14" draggable="false" class=""><img src="3024271639-2.jpg" data-i="15" draggable="false" class=""></div>
-      <div class="body">
-        <div class="row"><h3>Студия, 24,2 м²</h3></div>
-        <p class="addr">улица Катерников, 7 (ЖК More)</p>
-        <div class="price">8.15 млн ₽<span class="ppm">337 тыс. ₽/м²</span></div>
-        <p class="meta">13 из 20, 2016 · 13 мин пешком</p>
-        <div class="tags"><span class="tag">Хороший ремонт</span><span class="tag2">Полностью укомплектована</span></div>
-        <p class="why">Ухоженная студия с мебелью и техникой, сейчас сдана аккуратному арендатору.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336693897/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
-      </div>
-    </article>
-    <article class="card" data-n="6">
-      <div class="photo"><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959033951-1.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959033951-1.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034027-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034066-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034091-1.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034131-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034160-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034214-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034235-1.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034322-1.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034415-2.jpg" data-i="9" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034557-1.jpg" data-i="10" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034670-2.jpg" data-i="11" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034745-1.jpg" data-i="12" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034798-2.jpg" data-i="13" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034856-1.jpg" data-i="14" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959034949-1.jpg" data-i="15" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959035038-2.jpg" data-i="16" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959035083-1.jpg" data-i="17" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959035142-2.jpg" data-i="18" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959035194-2.jpg" data-i="19" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959035237-2.jpg" data-i="20" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959035288-1.jpg" data-i="21" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959035378-2.jpg" data-i="22" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959035477-2.jpg" data-i="23" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-admirala-cherokova-2959033881-2.jpg" data-i="24" draggable="false" class=""></div>
-      <div class="body">
-        <div class="row"><h3>Студия, 24 м²</h3></div>
-        <p class="addr">улица Адмирала Черокова, 18 к2 (ЖК More)</p>
-        <div class="price">7.38 млн ₽<span class="ppm">308 тыс. ₽/м²</span></div>
-        <p class="meta">4 из 19, 2014 · 15 мин пешком</p>
-        <div class="tags"><span class="tag">Косметический</span><span class="tag2">С мебелью</span></div>
-        <p class="why">Самая доступная студия с ремонтом. Лоджия, подземная парковка, подходит под ипотеку.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/333642026/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
-      </div>
-    </article>
-    <article class="card" data-n="7">
-      <div class="photo"><img src="2935950269-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="2935950269-2.jpg" data-i="0" draggable="false" class="on"><img src="2936017730-2.jpg" data-i="1" draggable="false" class=""><img src="2935950272-2.jpg" data-i="2" draggable="false" class=""><img src="2935950278-2.jpg" data-i="3" draggable="false" class=""><img src="2935950260-2.jpg" data-i="4" draggable="false" class=""><img src="2935950274-2.jpg" data-i="5" draggable="false" class=""><img src="2935941058-1.jpg" data-i="6" draggable="false" class=""><img src="2935946238-2.jpg" data-i="7" draggable="false" class=""><img src="2935950289-2.jpg" data-i="8" draggable="false" class=""><img src="2935950286-2.jpg" data-i="9" draggable="false" class=""><img src="2935950280-2.jpg" data-i="10" draggable="false" class=""><img src="2935950279-2.jpg" data-i="11" draggable="false" class=""><img src="2935950285-2.jpg" data-i="12" draggable="false" class=""><img src="2935941054-2.jpg" data-i="13" draggable="false" class=""><img src="2935950262-2.jpg" data-i="14" draggable="false" class=""><img src="2935950283-2.jpg" data-i="15" draggable="false" class=""><img src="2935941052-2.jpg" data-i="16" draggable="false" class=""><img src="2935950287-2.jpg" data-i="17" draggable="false" class=""><img src="2935950284-2.jpg" data-i="18" draggable="false" class=""><img src="2935950265-2.jpg" data-i="19" draggable="false" class=""></div>
-      <div class="body">
-        <div class="row"><h3>1-комната, 38,8 м²</h3></div>
-        <p class="addr">улица Доблести, 18 к1</p>
-        <div class="price">9.97 млн ₽<span class="ppm">257 тыс. ₽/м²</span></div>
-        <p class="meta">5 из 12, 137 серия · 24 мин пешком</p>
-        <div class="tags"><span class="tag">Евроремонт</span><span class="tag2">Ремонт 2025 года</span></div>
-        <p class="why">Свежий ремонт, продаётся с мебелью и техникой, застеклённая лоджия 6 м.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/332574610/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
-      </div>
-    </article>
-    <article class="card" data-n="8">
-      <div class="photo"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019739974-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019739974-2.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019743055-1.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019743368-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019744513-2.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019746279-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749732-1.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749659-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749660-1.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749658-2.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749664-1.jpg" data-i="9" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749722-2.jpg" data-i="10" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019751485-1.jpg" data-i="11" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019751484-1.jpg" data-i="12" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019751483-2.jpg" data-i="13" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019752200-2.jpg" data-i="14" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019753090-2.jpg" data-i="15" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019753092-2.jpg" data-i="16" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019753522-1.jpg" data-i="17" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019753520-2.jpg" data-i="18" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3020896764-2.jpg" data-i="19" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019755883-2.jpg" data-i="20" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019757635-1.jpg" data-i="21" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019740176-1.jpg" data-i="22" draggable="false" class=""></div>
-      <div class="body">
-        <div class="row"><h3>1-комната, 38,8 м²</h3></div>
-        <p class="addr">улица Маршала Захарова, 12 к2</p>
-        <div class="price">9.49 млн ₽<span class="ppm">245 тыс. ₽/м²</span></div>
-        <p class="meta">8 из 15, 2010, панель · 8 мин пешком</p>
-        <div class="tags"><span class="tag">Пустая, чистовая</span><span class="tag2">Самый близкий к цели</span></div>
-        <p class="why">449 м по прямой. Отделка чистовая, но квартира пустая: кухню и мебель делать самому.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336527879/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+        <div class="row"><h3>1-комната, 39 м²</h3></div>
+        <p class="addr">улица Маршала Захарова, 18 к2</p>
+        <div class="price">8.70 млн ₽<span class="ppm">223 тыс. ₽/м²</span></div>
+        <p class="meta">2 из 10, 2010, панель · 16 мин пешком</p>
+        <div class="tags"><span class="tag">Косметический</span><span class="tag2">Новая кухня + техника + мебель</span></div>
+        <p class="why">Свежий ремонт, новый гарнитур и техника остаются. Тихий малонаселённый дом, окна во двор.</p>
+        <a class="go" href="https://spb.cian.ru/sale/flat/335220908/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <footer>Источник: 2ГИС.Недвижимость, фото — CDN ЦИАН, карта — © Яндекс.Карты. Цены обновляются раз в сутки.</footer>
@@ -211,7 +146,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 </div>
 <div id="lb" class="lb"><div class="box"></div><div class="lbx">&times;</div><div class="lbnum"></div></div>
 <script>
-var GEO = {"clat": 59.8596, "clon": 30.1608, "z": 14, "dz": 15, "tlat": 59.8589707, "tlon": 30.1532921, "pts": [{"lat": 59.860826, "lon": 30.164777}, {"lat": 59.85891, "lon": 30.170254}, {"lat": 59.862595, "lon": 30.167148}, {"lat": 59.867156, "lon": 30.171561}, {"lat": 59.852042, "lon": 30.155099}, {"lat": 59.853127, "lon": 30.142685}, {"lat": 59.859061, "lon": 30.178791}, {"lat": 59.858282, "lon": 30.161216}]};
+var GEO = {"clat": 59.8596, "clon": 30.1608, "z": 14, "dz": 15, "tlat": 59.8589707, "tlon": 30.1532921, "pts": [{"lat": 59.860826, "lon": 30.164777}, {"lat": 59.862595, "lon": 30.167148}, {"lat": 59.85891, "lon": 30.170254}]};
 (function(){
 var map=document.getElementById('map'),tiles=document.getElementById('tiles'),
     markers=[].slice.call(document.querySelectorAll('.m')),
