@@ -44,6 +44,19 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#12202
 .nav button{width:44px;height:44px;border:0;border-radius:50%;background:#12202c;color:#fff;font-size:22px;line-height:1;cursor:pointer}
 .nav button:active{background:#24435a}
 .nav .pos{font-size:22px;font-weight:600;color:#12202c}
+.sec{margin:14px 4px 8px;font-size:16px}
+.cmpblock{margin:6px 10px 10px}
+.cmpwrap{overflow-x:auto;background:#fff;border:1px solid #e6ecf2;border-radius:12px}
+.cmp col.c1{width:7%}.cmp col.c2{width:30%}.cmp col.c3{width:9%}.cmp col.c4{width:11%}.cmp col.c5{width:13%}.cmp col.c6{width:11%}.cmp col.c7{width:8%}.cmp col.c8{width:9%}
+.cmp{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
+.cmp th,.cmp td{padding:6px 5px;border-bottom:1px solid #eef2f6;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp th{background:#f6f8fa;color:#5c6b7a;font-weight:600;position:sticky;top:0}
+.cmp th:nth-child(2),.cmp td.a{text-align:left;white-space:normal}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp td.r{text-align:center}
+.cmp tbody tr{cursor:pointer}
+.cmp tbody tr.on{background:#eaf6ef}
+.cmp tbody tr:hover{background:#f6f9fb}
 .panel{padding-bottom:76px}
 .cpos{margin:0 0 6px;font-size:11.5px;color:#8a98a6}
 .num{flex:0 0 24px;height:24px;border-radius:50%;background:#12202c;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
@@ -101,6 +114,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
   </div>
   <div class="panel">
     __CARDS__
+    <div class="cmpblock"><h2 class="sec">Все квартиры — сравнение</h2>__TABLE__</div>
     <footer>Источник: 2ГИС.Недвижимость, фото — CDN ЦИАН, карта — © Яндекс.Карты. Цены обновляются раз в сутки.</footer>
     <div class="nav"><button class="prev" aria-label="предыдущая квартира">‹</button><span class="pos"></span><button class="next" aria-label="следующая квартира">›</button></div>
   </div>
@@ -156,6 +170,7 @@ function select(n,addHistory){
   cards.forEach(function(c,i){c.classList.toggle('on',i===cur);});
   markers.forEach(function(m,i){m.classList.toggle('on',i===cur);});
   document.querySelectorAll('.nav .pos').forEach(function(p){p.textContent=(cur+1)+' / '+cards.length;});
+  document.querySelectorAll('.cmp tbody tr').forEach(function(tr){tr.classList.toggle('on',parseInt(tr.dataset.n,10)-1===cur);});
   if(addHistory)setHash(cur+1);
 }
 markers.forEach(function(m,i){m.addEventListener('click',function(){select(i,true);});});
@@ -182,6 +197,7 @@ cards.forEach(function(card,ci){
   });
 });
 
+document.querySelectorAll('.cmp tbody tr').forEach(function(tr){tr.addEventListener('click',function(){select(parseInt(tr.dataset.n,10)-1,true);window.scrollTo({top:0,behavior:'smooth'});});});
 document.querySelector('.nav .prev').addEventListener('click',function(){select(cur-1,true);});
 document.querySelector('.nav .next').addEventListener('click',function(){select(cur+1,true);});
 
