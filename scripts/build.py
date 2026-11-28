@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Собирает index.html: карта + карточка выбранной квартиры."""
 import json, math, os, re, sys, urllib.request, datetime
 
@@ -159,7 +159,7 @@ def main():
           <button class="prev" aria-label="предыдущая квартира">‹</button>
           <span class="num">{c['n']}</span>
           <h3>{c['title']}</h3>
-          <span class="cnt">{len(ph)} фото</span>
+          
           <button class="next" aria-label="следующая квартира">›</button>
         </div>
         <p class="addr">{c['addr']}</p>
