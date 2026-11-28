@@ -93,297 +93,207 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 <body>
 <div class="layout">
   <div class="map" id="map">
-    <img class="static" src="https://static-maps.yandex.ru/1.x/?ll=30.16080,59.85960&z=14&l=map&size=650,450&lang=ru_RU&pt=30.153292,59.858971,pm2rdm&pt=30.161216,59.858282,pm2blm&pt=30.164777,59.860826,pm2blm&pt=30.167148,59.862595,pm2blm&pt=30.170254,59.858910,pm2blm&pt=30.168720,59.866588,pm2blm&pt=30.161216,59.858282,pm2blm&pt=30.167148,59.862595,pm2blm&pt=30.167148,59.862595,pm2blm&pt=30.170254,59.858910,pm2blm&pt=30.168960,59.863282,pm2blm&pt=30.171538,59.861421,pm2blm&pt=30.171538,59.861421,pm2blm&pt=30.170801,59.864602,pm2blm&pt=30.173576,59.862202,pm2blm&pt=30.173576,59.862202,pm2blm&pt=30.168720,59.866588,pm2blm&pt=30.168720,59.866588,pm2blm&pt=30.175639,59.861830,pm2blm&pt=30.175639,59.861830,pm2blm&pt=30.159009,59.870361,pm2blm&pt=30.159009,59.870361,pm2blm&pt=30.178791,59.859061,pm2blm" alt="">
+    <img class="static" src="https://static-maps.yandex.ru/1.x/?ll=30.16080,59.85960&z=14&l=map&size=650,450&lang=ru_RU&pt=30.153292,59.858971,pm2rdm&pt=30.183083,59.847356,pm2blm&pt=30.146072,59.843815,pm2blm&pt=30.164777,59.860826,pm2blm&pt=30.170209,59.839362,pm2blm&pt=30.162083,59.839001,pm2blm&pt=30.161216,59.858282,pm2blm&pt=30.141991,59.835833,pm2blm&pt=30.167148,59.862595,pm2blm&pt=30.158288,59.839842,pm2blm&pt=30.158288,59.839842,pm2blm&pt=30.145545,59.844701,pm2blm&pt=30.136960,59.837922,pm2blm&pt=30.170209,59.839362,pm2blm&pt=30.161216,59.858282,pm2blm&pt=30.158478,59.833579,pm2blm" alt="">
     <div class="tiles" id="tiles"></div>
-    <div id="markers"><button class="m" data-n="1" style="left:50.75%;top:56.80%">1</button><button class="m" data-n="2" style="left:57.13%;top:43.68%">2</button><button class="m" data-n="3" style="left:61.38%;top:34.56%">3</button><button class="m" data-n="4" style="left:66.95%;top:53.56%">4</button><button class="m" data-n="5" style="left:64.20%;top:13.96%">5</button><button class="m" data-n="6" style="left:50.75%;top:56.80%">6</button><button class="m" data-n="7" style="left:61.38%;top:34.56%">7</button><button class="m" data-n="8" style="left:61.38%;top:34.56%">8</button><button class="m" data-n="9" style="left:66.95%;top:53.56%">9</button><button class="m" data-n="10" style="left:64.63%;top:31.01%">10</button><button class="m" data-n="11" style="left:69.25%;top:40.61%">11</button><button class="m" data-n="12" style="left:69.25%;top:40.61%">12</button><button class="m" data-n="13" style="left:67.93%;top:24.21%">13</button><button class="m" data-n="14" style="left:72.90%;top:36.58%">14</button><button class="m" data-n="15" style="left:72.90%;top:36.58%">15</button><button class="m" data-n="16" style="left:64.20%;top:13.96%">16</button><button class="m" data-n="17" style="left:64.20%;top:13.96%">17</button><button class="m" data-n="18" style="left:76.60%;top:38.50%">18</button><button class="m" data-n="19" style="left:76.60%;top:38.50%">19</button><button class="m" data-n="20" style="left:46.79%;top:-5.50%">20</button><button class="m" data-n="21" style="left:46.79%;top:-5.50%">21</button><button class="m" data-n="22" style="left:82.25%;top:52.78%">22</button><div class="target" style="left:36.54%;top:53.24%"></div></div>
+    <div id="markers"><button class="m" data-n="1" style="left:89.94%;top:113.12%">1</button><button class="m" data-n="2" style="left:23.60%;top:131.37%">2</button><button class="m" data-n="3" style="left:57.13%;top:43.68%">3</button><button class="m" data-n="4" style="left:66.87%;top:154.32%">4</button><button class="m" data-n="5" style="left:52.30%;top:156.18%">5</button><button class="m" data-n="6" style="left:50.75%;top:56.80%">6</button><button class="m" data-n="7" style="left:16.29%;top:172.51%">7</button><button class="m" data-n="8" style="left:61.38%;top:34.56%">8</button><button class="m" data-n="9" style="left:45.50%;top:151.85%">9</button><button class="m" data-n="10" style="left:45.50%;top:151.85%">10</button><button class="m" data-n="11" style="left:22.66%;top:126.81%">11</button><button class="m" data-n="12" style="left:7.27%;top:161.74%">12</button><button class="m" data-n="13" style="left:66.87%;top:154.32%">13</button><button class="m" data-n="14" style="left:50.75%;top:56.80%">14</button><button class="m" data-n="15" style="left:45.84%;top:184.12%">15</button><div class="target" style="left:36.54%;top:53.24%"></div></div>
     <div class="badge">данные 28.11 12:42 МСК</div>
     <div class="attr">© Яндекс.Карты</div>
   </div>
   <div class="panel">
     
     <article class="card" data-n="1">
-      <div class="photo"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019739974-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019739974-2.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019743055-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019743368-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019744513-2.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019746279-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749732-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749659-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749660-2.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749658-2.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749664-2.jpg" data-i="9" draggable="false" class=""></div>
+      <div class="photo"><img src="3022876890-1.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="3022876890-1.jpg" data-i="0" draggable="false" class="on"><img src="3022906684-1.jpg" data-i="1" draggable="false" class=""><img src="3022874636-1.jpg" data-i="2" draggable="false" class=""><img src="3022876887-1.jpg" data-i="3" draggable="false" class=""><img src="3022876885-1.jpg" data-i="4" draggable="false" class=""><img src="3022876879-1.jpg" data-i="5" draggable="false" class=""><img src="3022876888-1.jpg" data-i="6" draggable="false" class=""><img src="3022874635-1.jpg" data-i="7" draggable="false" class=""><img src="3022876886-1.jpg" data-i="8" draggable="false" class=""><img src="3022876878-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 38,8 м²</h3></div>
-        <p class="addr">улица Маршала Захарова, 12 к2</p>
-        <div class="price">9,49 млн ₽<span class="ppm">245 тыс. ₽/м²</span></div>
-        <p class="meta">8 этаж · 8 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">38.8 м², 245 тыс. ₽/м², 8-й этаж. 449 м от пр. Героев, 31 — примерно 8 мин пешком.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336527879/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+        <div class="row"><h3>3-комната, 62 м²</h3></div>
+        <p class="addr">Петергофское шоссе, 19/33 / проспект Кузнецова, 33</p>
+        <div class="price">9,6 млн ₽<span class="ppm">155 тыс. ₽/м²</span></div>
+        <p class="meta">9 этаж · 36 мин пешком</p>
+        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 75,7</span></div>
+        <p class="why">155 тыс. ₽/м² · 2106 м до пр. Героев, 31 · 62 м², ремонт по описанию.</p>
+        <a class="go" href="https://spb.cian.ru/sale/flat/336628716/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="2">
-      <div class="photo"><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373360-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373360-2.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373366-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373365-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373372-2.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373364-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373363-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373371-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950367427-2.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373359-2.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950367448-2.jpg" data-i="9" draggable="false" class=""></div>
+      <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/a4/49/a449c0d9214447278dae049eef68a303.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/a4/49/a449c0d9214447278dae049eef68a303.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/e1/be/e1be1d4cbc274e539ac69dfe8ebc5b9e.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/7c/40/7c401dc75f77435980d59c5f232d59d4.jpg" data-i="2" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/6f/22/6f2240f93462499bae100d4126419258.jpg" data-i="3" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/df/d5/dfd54114d50c4ee1bdc876ce8bda803b.jpg" data-i="4" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/e7/29/e729ae9b6e614583a036b9347858c7a9.jpg" data-i="5" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/50/b5/50b5dcae400c42f59f4722bec6f0b326.jpg" data-i="6" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/1c/95/1c95932150a24b3499f2476b7940152c.jpg" data-i="7" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/93/d0/93d0cae99e4d4a7caccd959ee0e5161b.jpg" data-i="8" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/1d/22/1d22468fb0db411b9d646f3d52e943ea.jpg" data-i="9" draggable="false" class=""></div>
+      <div class="body">
+        <div class="row"><h3>3-комната, 64,2 м²</h3></div>
+        <p class="addr">улица Пограничника Гарькавого, 3 к1</p>
+        <div class="price">8,95 млн ₽<span class="ppm">139 тыс. ₽/м²</span></div>
+        <p class="meta">1 этаж · 29 мин пешком</p>
+        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">оценка 71,6</span></div>
+        <p class="why">139 тыс. ₽/м² · 1733 м до пр. Героев, 31 · 64.2 м².</p>
+        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2078756346" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+      </div>
+    </article>
+    <article class="card" data-n="3">
+      <div class="photo"><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373360-1.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373360-1.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373366-1.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373365-1.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373372-1.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373364-1.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373363-1.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373371-1.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950367427-1.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950373359-1.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2950367448-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
         <div class="row"><h3>1-комната, 45,7 м²</h3></div>
         <p class="addr">проспект Героев, 26 к2 лит А</p>
         <div class="price">9,55 млн ₽<span class="ppm">209 тыс. ₽/м²</span></div>
         <p class="meta">2 этаж · 11 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">45.7 м², 209 тыс. ₽/м², 2-й этаж. 674 м от пр. Героев, 31 — примерно 11 мин пешком.</p>
+        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 70,1</span></div>
+        <p class="why">209 тыс. ₽/м² · 674 м до пр. Героев, 31 · 45.7 м², ремонт по описанию.</p>
         <a class="go" href="https://spb.cian.ru/sale/flat/333252149/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
-    <article class="card" data-n="3">
-      <div class="photo"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336834-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336834-2.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336827-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336833-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336836-2.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336840-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336842-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336851-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336848-2.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336858-2.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336860-2.jpg" data-i="9" draggable="false" class=""></div>
-      <div class="body">
-        <div class="row"><h3>1-комната, 43,5 м²</h3></div>
-        <p class="addr">Ленинский проспект, 51</p>
-        <div class="price">9,3 млн ₽<span class="ppm">214 тыс. ₽/м²</span></div>
-        <p class="meta">7 этаж · 15 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">43.5 м², 214 тыс. ₽/м², 7-й этаж. 872 м от пр. Героев, 31 — примерно 15 мин пешком.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336696680/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
-      </div>
-    </article>
     <article class="card" data-n="4">
-      <div class="photo"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720095-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720095-2.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720092-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720094-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720121-2.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720101-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991720112-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991718390-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991718399-2.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2993282606-2.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-2991718392-2.jpg" data-i="9" draggable="false" class=""></div>
+      <div class="photo"><img src="2967830891-1.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="2967830891-1.jpg" data-i="0" draggable="false" class="on"><img src="2967830897-1.jpg" data-i="1" draggable="false" class=""><img src="2967830906-1.jpg" data-i="2" draggable="false" class=""><img src="2967830916-1.jpg" data-i="3" draggable="false" class=""><img src="2967830927-1.jpg" data-i="4" draggable="false" class=""><img src="2967830941-1.jpg" data-i="5" draggable="false" class=""><img src="2967830946-1.jpg" data-i="6" draggable="false" class=""><img src="2967830960-1.jpg" data-i="7" draggable="false" class=""><img src="2967830968-1.jpg" data-i="8" draggable="false" class=""><img src="2967830978-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 39 м²</h3></div>
-        <p class="addr">улица Маршала Захарова, 18 к2 лит А</p>
-        <div class="price">8,7 млн ₽<span class="ppm">223 тыс. ₽/м²</span></div>
-        <p class="meta">2 этаж · 16 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">39 м², 223 тыс. ₽/м², 2-й этаж. 947 м от пр. Героев, 31 — примерно 16 мин пешком.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/335220908/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+        <div class="row"><h3>3-комната, 59 м²</h3></div>
+        <p class="addr">улица Добровольцев, 18</p>
+        <div class="price">9,9 млн ₽<span class="ppm">168 тыс. ₽/м²</span></div>
+        <p class="meta">5 этаж · 40 мин пешком</p>
+        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 66,3</span></div>
+        <p class="why">168 тыс. ₽/м² · 2376 м до пр. Героев, 31 · 59 м², ремонт по описанию.</p>
+        <a class="go" href="https://spb.cian.ru/sale/flat/334063852/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="5">
-      <div class="photo"><img src="kvartira-sanktpeterburg-geroev-prospekt-2920759119-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="kvartira-sanktpeterburg-geroev-prospekt-2920759119-2.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-geroev-prospekt-2920809996-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2920765352-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2920766081-2.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2920766435-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2920810009-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2920810008-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2920793143-2.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2920780899-2.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-geroev-prospekt-2920783027-2.jpg" data-i="9" draggable="false" class=""></div>
+      <div class="photo"><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582642-1.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582642-1.jpg" data-i="0" draggable="false" class="on"><img src="3018681828-1.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018593330-1.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582575-1.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582435-1.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582410-1.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018593329-1.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582616-1.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018587641-1.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-tambasova-3018582409-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 40,4 м²</h3></div>
-        <p class="addr">проспект Героев, 18</p>
-        <div class="price">9,5 млн ₽<span class="ppm">235 тыс. ₽/м²</span></div>
-        <p class="meta">2 этаж · 20 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">40.4 м², 235 тыс. ₽/м², 2-й этаж. 1208 м от пр. Героев, 31 — примерно 20 мин пешком.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/331916110/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+        <div class="row"><h3>3-комната, 63,3 м²</h3></div>
+        <p class="addr">улица Тамбасова, 10 к1</p>
+        <div class="price">9,4 млн ₽<span class="ppm">148 тыс. ₽/м²</span></div>
+        <p class="meta">5 этаж · 38 мин пешком</p>
+        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">оценка 65,9</span></div>
+        <p class="why">148 тыс. ₽/м² · 2274 м до пр. Героев, 31 · 63.3 м².</p>
+        <a class="go" href="https://spb.cian.ru/sale/flat/336410378/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="6">
       <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/9d/68/9d68adbfe2198b22685f23b74cf589292640479c.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/9d/68/9d68adbfe2198b22685f23b74cf589292640479c.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/88/4a/884aa3c1e90cad086c5cedc95ed05c3cd8492303.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/ea/3d/ea3d2c53bf1d81236a099e387a872dfaa0a245cd.jpg" data-i="2" draggable="false" class=""></div>
+      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/9d/68/9d68adbfe2198b22685f23b74cf589292640479c.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/88/4a/884aa3c1e90cad086c5cedc95ed05c3cd8492303.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/ea/3d/ea3d2c53bf1d81236a099e387a872dfaa0a245cd.jpg" data-i="2" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/6c/d5/6cd5fe8c7d84d1126bdedea282b198d57cc2ec89.jpg" data-i="3" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/2c/a0/2ca0438db590b6b40011e61616153ffa3fd9e5e4.jpg" data-i="4" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/89/dc/89dcd2c8bd98f7c0704b6214352794edd6ffdd90.jpg" data-i="5" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/9d/d1/9dd12dba2387ff23f11c1734f3f7a26380805245.jpg" data-i="6" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/ea/06/ea06fd0a37f9489c9a81f6c9f82e1e76feebc50a.jpg" data-i="7" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/8e/c6/8ec6de58cdb05a5f5ff26e72c42e95d6f2adcbc6.jpg" data-i="8" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/5f/d9/5fd9d82d22968ddf1aa2cc1e75a9dc8788b6df41.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
         <div class="row"><h3>1-комната, 44,8 м²</h3></div>
         <p class="addr">улица Маршала Захарова, 12 к2</p>
         <div class="price">8,82 млн ₽<span class="ppm">197 тыс. ₽/м²</span></div>
         <p class="meta">4 этаж · 8 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">44.8 м², 197 тыс. ₽/м², 4-й этаж. 449 м от пр. Героев, 31 — примерно 8 мин пешком.</p>
+        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">оценка 65,7</span></div>
+        <p class="why">197 тыс. ₽/м² · 449 м до пр. Героев, 31 · 44.8 м².</p>
         <a class="go" href="https://spb.domclick.ru/card/sale__flat__2079952659" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="7">
-      <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/4b/9c/4b9ce47a19d84f549027b5cf431cdd30.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/4b/9c/4b9ce47a19d84f549027b5cf431cdd30.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/ad/63/ad6393f3232e4207bc932c2b899afe7a.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/7c/1c/7c1c9109fc0f498dbe07caa8d29ad5a1.jpg" data-i="2" draggable="false" class=""></div>
+      <div class="photo"><img src="3009573980-1.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="3009573980-1.jpg" data-i="0" draggable="false" class="on"><img src="2991195419-1.jpg" data-i="1" draggable="false" class=""><img src="3009574066-1.jpg" data-i="2" draggable="false" class=""><img src="2991126811-1.jpg" data-i="3" draggable="false" class=""><img src="2991126819-1.jpg" data-i="4" draggable="false" class=""><img src="3009574110-1.jpg" data-i="5" draggable="false" class=""><img src="3009574323-1.jpg" data-i="6" draggable="false" class=""><img src="2991126878-1.jpg" data-i="7" draggable="false" class=""><img src="3009574351-1.jpg" data-i="8" draggable="false" class=""><img src="3009574381-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 44 м²</h3></div>
-        <p class="addr">Ленинский проспект, 51</p>
-        <div class="price">9,5 млн ₽<span class="ppm">216 тыс. ₽/м²</span></div>
-        <p class="meta">19 этаж · 15 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">44 м², 216 тыс. ₽/м², 19-й этаж. 872 м от пр. Героев, 31 — примерно 15 мин пешком.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2082324723" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+        <div class="row"><h3>3-комната, 57,6 м²</h3></div>
+        <p class="addr">проспект Ветеранов, 143 к1</p>
+        <div class="price">8,7 млн ₽<span class="ppm">151 тыс. ₽/м²</span></div>
+        <p class="meta">2 этаж · 45 мин пешком</p>
+        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 65,6</span></div>
+        <p class="why">151 тыс. ₽/м² · 2649 м до пр. Героев, 31 · 57.6 м², ремонт по описанию.</p>
+        <a class="go" href="https://spb.cian.ru/sale/flat/335193334/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="8">
-      <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/a4/32/a4324898213947f6822390a3fd3ff4ba.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/a4/32/a4324898213947f6822390a3fd3ff4ba.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/be/cc/becc38d07fd54c05b00137e21d14f868.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/fd/12/fd12e66bf3494a279cd45475c1906059.jpg" data-i="2" draggable="false" class=""></div>
+      <div class="photo"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336834-1.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336834-1.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336827-1.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336833-1.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336836-1.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336840-1.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336842-1.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336851-1.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336848-1.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336858-1.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3024336860-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 42,3 м²</h3></div>
+        <div class="row"><h3>1-комната, 43,5 м²</h3></div>
         <p class="addr">Ленинский проспект, 51</p>
-        <div class="price">9,1 млн ₽<span class="ppm">215 тыс. ₽/м²</span></div>
-        <p class="meta">18 этаж · 15 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">42.3 м², 215 тыс. ₽/м², 18-й этаж. 872 м от пр. Героев, 31 — примерно 15 мин пешком.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2080694552" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+        <div class="price">9,3 млн ₽<span class="ppm">214 тыс. ₽/м²</span></div>
+        <p class="meta">7 этаж · 15 мин пешком</p>
+        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 64,4</span></div>
+        <p class="why">214 тыс. ₽/м² · 872 м до пр. Героев, 31 · 43.5 м², ремонт по описанию.</p>
+        <a class="go" href="https://spb.cian.ru/sale/flat/336696680/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="9">
-      <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/ff/e3/ffe32439e7d2493a811392cd3828a8fa.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/ff/e3/ffe32439e7d2493a811392cd3828a8fa.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/17/ef/17ef61da47e34387b2299d86bfaebe8b.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/81/90/8190fc6d66b645efa6817428c64b08d5.jpg" data-i="2" draggable="false" class=""></div>
+      <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/94/42/944264d074e144eaa45f02bbcc6da602.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/94/42/944264d074e144eaa45f02bbcc6da602.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/79/12/7912eb896f32472bb2958714b196e4b3.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/bd/00/bd0049c45c644da28b960e2d2d5fb27f.jpg" data-i="2" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/ba/a1/baa1c469d4414f75902b85d272f05028.jpg" data-i="3" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/3b/dd/3bdd014574a94a25a02349bfdc51d8b6.jpg" data-i="4" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/c4/73/c47330817359439ab7bc68b12e3be959.jpg" data-i="5" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/75/cd/75cd97d736f74ea99570f894f0767e3d.jpg" data-i="6" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/0f/05/0f052499773741fba4d9c02f473b2cb7.jpg" data-i="7" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/dd/eb/ddeb2b577e5d463db176a6dc501766f0.jpg" data-i="8" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/a5/af/a5afe83548134b4faab9c2e603aae7c9.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 39,1 м²</h3></div>
-        <p class="addr">улица Маршала Захарова, 18 к2 лит А</p>
-        <div class="price">8,5 млн ₽<span class="ppm">217 тыс. ₽/м²</span></div>
-        <p class="meta">3 этаж · 16 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">39.1 м², 217 тыс. ₽/м², 3-й этаж. 947 м от пр. Героев, 31 — примерно 16 мин пешком.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2072092014" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+        <div class="row"><h3>3-комната, 62,3 м²</h3></div>
+        <p class="addr">улица Тамбасова, 8 к1</p>
+        <div class="price">9,9 млн ₽<span class="ppm">159 тыс. ₽/м²</span></div>
+        <p class="meta">6 этаж · 36 мин пешком</p>
+        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">оценка 64,4</span></div>
+        <p class="why">159 тыс. ₽/м² · 2145 м до пр. Героев, 31 · 62.3 м².</p>
+        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2082054777" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="10">
-      <div class="photo"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3023563574-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3023563574-2.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3023532182-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3023563577-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3023532186-2.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3023532188-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3023532190-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3023532310-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3023532306-2.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3023532307-2.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3023532309-2.jpg" data-i="9" draggable="false" class=""></div>
+      <div class="photo"><img src="3012731615-1.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="3012731615-1.jpg" data-i="0" draggable="false" class="on"><img src="3012731617-1.jpg" data-i="1" draggable="false" class=""><img src="3012731624-1.jpg" data-i="2" draggable="false" class=""><img src="3012731629-1.jpg" data-i="3" draggable="false" class=""><img src="3012731635-1.jpg" data-i="4" draggable="false" class=""><img src="3012731639-1.jpg" data-i="5" draggable="false" class=""><img src="3012731643-1.jpg" data-i="6" draggable="false" class=""><img src="3012731646-1.jpg" data-i="7" draggable="false" class=""><img src="3012731651-1.jpg" data-i="8" draggable="false" class=""><img src="3012731655-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 42 м²</h3></div>
-        <p class="addr">Ленинский проспект, 53 к1</p>
-        <div class="price">9,5 млн ₽<span class="ppm">226 тыс. ₽/м²</span></div>
-        <p class="meta">17 этаж · 17 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">42 м², 226 тыс. ₽/м², 17-й этаж. 998 м от пр. Героев, 31 — примерно 17 мин пешком.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336657587/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+        <div class="row"><h3>3-комната, 62,3 м²</h3></div>
+        <p class="addr">улица Тамбасова, 8 к1</p>
+        <div class="price">9,99 млн ₽<span class="ppm">160 тыс. ₽/м²</span></div>
+        <p class="meta">6 этаж · 36 мин пешком</p>
+        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">оценка 64,0</span></div>
+        <p class="why">160 тыс. ₽/м² · 2145 м до пр. Героев, 31 · 62.3 м².</p>
+        <a class="go" href="https://spb.cian.ru/sale/flat/336107661/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="11">
-      
+      <div class="photo"><img src="2998524858-1.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="2998524858-1.jpg" data-i="0" draggable="false" class="on"><img src="2998538429-1.jpg" data-i="1" draggable="false" class=""><img src="2998524860-1.jpg" data-i="2" draggable="false" class=""><img src="2998524865-1.jpg" data-i="3" draggable="false" class=""><img src="2998524859-1.jpg" data-i="4" draggable="false" class=""><img src="2998524863-1.jpg" data-i="5" draggable="false" class=""><img src="2998524866-1.jpg" data-i="6" draggable="false" class=""><img src="2998524869-1.jpg" data-i="7" draggable="false" class=""><img src="2998524868-1.jpg" data-i="8" draggable="false" class=""><img src="2998524883-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 41,9 м²</h3></div>
-        <p class="addr">Ленинский проспект, 55 к2 лит А</p>
-        <div class="price">8,5 млн ₽<span class="ppm">203 тыс. ₽/м²</span></div>
-        <p class="meta">9 этаж · 18 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">41.9 м², 203 тыс. ₽/м², 9-й этаж. 1055 м от пр. Героев, 31 — примерно 18 мин пешком.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2082476508" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+        <div class="row"><h3>2-комната, 47,9 м²</h3></div>
+        <p class="addr">улица Чекистов, 42 / 2-я Комсомольская улица, 2</p>
+        <div class="price">9,0 млн ₽<span class="ppm">188 тыс. ₽/м²</span></div>
+        <p class="meta">7 этаж · 28 мин пешком</p>
+        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 63,2</span></div>
+        <p class="why">188 тыс. ₽/м² · 1645 м до пр. Героев, 31 · 47.9 м², ремонт по описанию.</p>
+        <a class="go" href="https://spb.cian.ru/sale/flat/335422138/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="12">
-      <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/1e/b2/1eb2c6a4f883f83f83daa631905e431859b9b170.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/1e/b2/1eb2c6a4f883f83f83daa631905e431859b9b170.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/36/46/3646370252d8734272b29dc500c92a7de28bf822.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/d2/f5/d2f507e80fb2704f5e7b5903467be3bb193df736.jpg" data-i="2" draggable="false" class=""></div>
+      <div class="photo"><img src="3018198934-1.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="3018198934-1.jpg" data-i="0" draggable="false" class="on"><img src="3018198901-1.jpg" data-i="1" draggable="false" class=""><img src="3018198923-1.jpg" data-i="2" draggable="false" class=""><img src="3018198947-1.jpg" data-i="3" draggable="false" class=""><img src="3018198953-1.jpg" data-i="4" draggable="false" class=""><img src="3018198965-1.jpg" data-i="5" draggable="false" class=""><img src="3018198976-1.jpg" data-i="6" draggable="false" class=""><img src="3018198990-1.jpg" data-i="7" draggable="false" class=""><img src="3018199005-1.jpg" data-i="8" draggable="false" class=""><img src="3018199028-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 41,4 м²</h3></div>
-        <p class="addr">Ленинский проспект, 55 к2 лит А</p>
-        <div class="price">9,42 млн ₽<span class="ppm">228 тыс. ₽/м²</span></div>
-        <p class="meta">13 этаж · 18 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">41.4 м², 228 тыс. ₽/м², 13-й этаж. 1055 м от пр. Героев, 31 — примерно 18 мин пешком.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2082078282" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+        <div class="row"><h3>3-комната, 58,5 м²</h3></div>
+        <p class="addr">улица Лётчика Пилютова, 19</p>
+        <div class="price">10,0 млн ₽<span class="ppm">171 тыс. ₽/м²</span></div>
+        <p class="meta">3 этаж · 43 мин пешком</p>
+        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 63,2</span></div>
+        <p class="why">171 тыс. ₽/м² · 2512 м до пр. Героев, 31 · 58.5 м², ремонт по описанию.</p>
+        <a class="go" href="https://spb.cian.ru/sale/flat/336389452/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="13">
-      <div class="photo"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3014395000-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3014395000-2.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3010555304-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3010555303-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3014337305-2.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3014337310-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3010555289-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3010555290-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3014369457-2.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3014369450-2.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3014337320-2.jpg" data-i="9" draggable="false" class=""></div>
+      <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/1a/ca/1aca7eed54be414a97a43caf416069b2.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/1a/ca/1aca7eed54be414a97a43caf416069b2.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/60/f1/60f139451f9c4183bb30d780bd47fe05.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/a2/4e/a24e6be13e5c4ecaa537d4ced61deb47.jpg" data-i="2" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/11/02/11022eab96da41c1ab27b793ef9695cc.jpg" data-i="3" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/63/26/6326537aae9c415bbfc665919da9b136.jpg" data-i="4" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/dd/e4/dde42a9fb4424124832ff54e5c519caa.jpg" data-i="5" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/6d/53/6d53eadf640246b7ba66d622fc7112e9.jpg" data-i="6" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/4d/74/4d74396823914da7902cc33e3f118610.jpg" data-i="7" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/d1/48/d148afa6fb334d328329aec55549b65a.jpg" data-i="8" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/59/32/59322d41599e44dcba8f72406b3beb47.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 39,3 м²</h3></div>
-        <p class="addr">Ленинский проспект, 64 к1 лит А</p>
-        <div class="price">9,3 млн ₽<span class="ppm">237 тыс. ₽/м²</span></div>
-        <p class="meta">3 этаж · 20 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">39.3 м², 237 тыс. ₽/м², 3-й этаж. 1161 м от пр. Героев, 31 — примерно 20 мин пешком.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336010533/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+        <div class="row"><h3>3-комната, 60,1 м²</h3></div>
+        <p class="addr">улица Добровольцев, 18</p>
+        <div class="price">9,5 млн ₽<span class="ppm">158 тыс. ₽/м²</span></div>
+        <p class="meta">2 этаж · 40 мин пешком</p>
+        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">оценка 59,6</span></div>
+        <p class="why">158 тыс. ₽/м² · 2376 м до пр. Героев, 31 · 60.1 м².</p>
+        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2082010797" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="14">
-      <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/0c/f6/0cf6a8df2eda49619260ba3724e43823.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/0c/f6/0cf6a8df2eda49619260ba3724e43823.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/7b/63/7b63573c287f4e99918db73fd98df13a.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/57/96/579604100ee64b00bb709ebf97b614f9.jpg" data-i="2" draggable="false" class=""></div>
+      <div class="photo"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019739974-1.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019739974-1.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019743055-1.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019743368-1.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019744513-1.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019746279-1.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749732-1.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749659-1.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749660-1.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749658-1.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749664-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 38,1 м²</h3></div>
-        <p class="addr">Ленинский проспект, 55 к1</p>
-        <div class="price">8,9 млн ₽<span class="ppm">234 тыс. ₽/м²</span></div>
-        <p class="meta">17 этаж · 20 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">38.1 м², 234 тыс. ₽/м², 17-й этаж. 1188 м от пр. Героев, 31 — примерно 20 мин пешком.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2082253711" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+        <div class="row"><h3>1-комната, 38,8 м²</h3></div>
+        <p class="addr">улица Маршала Захарова, 12 к2</p>
+        <div class="price">9,49 млн ₽<span class="ppm">245 тыс. ₽/м²</span></div>
+        <p class="meta">8 этаж · 8 мин пешком</p>
+        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 59,0</span></div>
+        <p class="why">245 тыс. ₽/м² · 449 м до пр. Героев, 31 · 38.8 м², ремонт по описанию.</p>
+        <a class="go" href="https://spb.cian.ru/sale/flat/336527879/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <article class="card" data-n="15">
-      <div class="photo"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3019379002-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3019379002-2.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3019348659-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3019348678-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3019346836-1.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3019378972-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3019345027-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3019378741-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3019347260-1.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3019378779-2.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-3019344961-2.jpg" data-i="9" draggable="false" class=""></div>
+      <div class="photo"><img src="2979588931-1.jpg" data-i="0" alt=""></div>
+      <div class="thumbs"><img src="2979588931-1.jpg" data-i="0" draggable="false" class="on"><img src="2979588945-1.jpg" data-i="1" draggable="false" class=""><img src="2979588954-1.jpg" data-i="2" draggable="false" class=""><img src="2979588968-1.jpg" data-i="3" draggable="false" class=""><img src="2979588978-1.jpg" data-i="4" draggable="false" class=""><img src="2979589012-1.jpg" data-i="5" draggable="false" class=""><img src="2979589035-1.jpg" data-i="6" draggable="false" class=""><img src="2979589055-1.jpg" data-i="7" draggable="false" class=""><img src="2979589062-1.jpg" data-i="8" draggable="false" class=""><img src="2979589087-1.jpg" data-i="9" draggable="false" class=""></div>
       <div class="body">
-        <div class="row"><h3>1-комната, 38,1 м²</h3></div>
-        <p class="addr">Ленинский проспект, 55 к1</p>
-        <div class="price">8,7 млн ₽<span class="ppm">228 тыс. ₽/м²</span></div>
-        <p class="meta">17 этаж · 20 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">38.1 м², 228 тыс. ₽/м², 17-й этаж. 1188 м от пр. Героев, 31 — примерно 20 мин пешком.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336451150/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
-      </div>
-    </article>
-    <article class="card" data-n="16">
-      <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/40/f7/40f7d5dd706c48c887f4e063b266985b.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/40/f7/40f7d5dd706c48c887f4e063b266985b.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/af/76/af76c71798b1475c8f5d0c4cf9388115.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/cf/c3/cfc35144255746e59068e4543cd2604b.jpg" data-i="2" draggable="false" class=""></div>
-      <div class="body">
-        <div class="row"><h3>1-комната, 39 м²</h3></div>
-        <p class="addr">проспект Героев, 18</p>
-        <div class="price">10,0 млн ₽<span class="ppm">256 тыс. ₽/м²</span></div>
-        <p class="meta">4 этаж · 20 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">39 м², 256 тыс. ₽/м², 4-й этаж. 1208 м от пр. Героев, 31 — примерно 20 мин пешком.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2082078299" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
-      </div>
-    </article>
-    <article class="card" data-n="17">
-      <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/21/b3/21b3a1b4c54d4f419312d9276ced5766.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/21/b3/21b3a1b4c54d4f419312d9276ced5766.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/ae/1a/ae1a07386fe74f1f9f69295bc0c2b6fb.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/owner/de/58/de5821258d254c4aa57519c6ba691909.jpg" data-i="2" draggable="false" class=""></div>
-      <div class="body">
-        <div class="row"><h3>1-комната, 40 м²</h3></div>
-        <p class="addr">проспект Героев, 18</p>
-        <div class="price">9,8 млн ₽<span class="ppm">245 тыс. ₽/м²</span></div>
-        <p class="meta">15 этаж · 20 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">40 м², 245 тыс. ₽/м², 15-й этаж. 1208 м от пр. Героев, 31 — примерно 20 мин пешком.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2081980738" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
-      </div>
-    </article>
-    <article class="card" data-n="18">
-      <div class="photo"><img src="3012466526-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="3012466526-2.jpg" data-i="0" draggable="false" class="on"><img src="3012466419-2.jpg" data-i="1" draggable="false" class=""><img src="3012466501-2.jpg" data-i="2" draggable="false" class=""><img src="3012466537-2.jpg" data-i="3" draggable="false" class=""><img src="3012466571-2.jpg" data-i="4" draggable="false" class=""><img src="3012466608-2.jpg" data-i="5" draggable="false" class=""><img src="3012466587-2.jpg" data-i="6" draggable="false" class=""><img src="3012466628-2.jpg" data-i="7" draggable="false" class=""><img src="3012466652-2.jpg" data-i="8" draggable="false" class=""><img src="3012466692-2.jpg" data-i="9" draggable="false" class=""></div>
-      <div class="body">
-        <div class="row"><h3>1-комната, 42,4 м²</h3></div>
-        <p class="addr">Ленинский проспект, 57 к1 лит А</p>
-        <div class="price">7,99 млн ₽<span class="ppm">188 тыс. ₽/м²</span></div>
-        <p class="meta">1 этаж · 22 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">42.4 м², 188 тыс. ₽/м², 1-й этаж. 1288 м от пр. Героев, 31 — примерно 22 мин пешком.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/336094907/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
-      </div>
-    </article>
-    <article class="card" data-n="19">
-      <div class="photo"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-2909891913-2.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-2909891913-2.jpg" data-i="0" draggable="false" class="on"><img src="kvartira-sanktpeterburg-leninskiy-prospekt-2909891907-2.jpg" data-i="1" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-2909891940-2.jpg" data-i="2" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-2909903991-2.jpg" data-i="3" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-2909891921-2.jpg" data-i="4" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-2909891938-2.jpg" data-i="5" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-2909892274-2.jpg" data-i="6" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-2909892221-2.jpg" data-i="7" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-2909892220-2.jpg" data-i="8" draggable="false" class=""><img src="kvartira-sanktpeterburg-leninskiy-prospekt-2909892200-2.jpg" data-i="9" draggable="false" class=""></div>
-      <div class="body">
-        <div class="row"><h3>1-комната, 40,5 м²</h3></div>
-        <p class="addr">Ленинский проспект, 57 к1 лит А</p>
-        <div class="price">10,0 млн ₽<span class="ppm">247 тыс. ₽/м²</span></div>
-        <p class="meta">4 этаж · 22 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">40.5 м², 247 тыс. ₽/м², 4-й этаж. 1288 м от пр. Героев, 31 — примерно 22 мин пешком.</p>
-        <a class="go" href="https://spb.cian.ru/sale/flat/331426842/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
-      </div>
-    </article>
-    <article class="card" data-n="20">
-      <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/c2/b9/c2b9068e0c2bb1c2b5779db0bff798342b3ac50b.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/c2/b9/c2b9068e0c2bb1c2b5779db0bff798342b3ac50b.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/2f/38/2f38f5780a6deabfa794591f3b748bb9640804ee.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/a9/f5/a9f51f01a570f75bea4c9f252c59786bfbfb5c28.jpg" data-i="2" draggable="false" class=""></div>
-      <div class="body">
-        <div class="row"><h3>1-комната, 39 м²</h3></div>
-        <p class="addr">улица Маршала Казакова, 84 к1</p>
-        <div class="price">9,8 млн ₽<span class="ppm">251 тыс. ₽/м²</span></div>
-        <p class="meta">9 этаж · 22 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">39 м², 251 тыс. ₽/м², 9-й этаж. 1306 м от пр. Героев, 31 — примерно 22 мин пешком.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2082368938" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
-      </div>
-    </article>
-    <article class="card" data-n="21">
-      <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/09/e9/09e994ac541c1aeee559e3392cfec4783b0cc098.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/09/e9/09e994ac541c1aeee559e3392cfec4783b0cc098.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/4f/ed/4fedad932210468bf181feeed3ac2d85263dbb62.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/45/01/45014f4d82be99656010c4758429984f4b50fbdd.jpg" data-i="2" draggable="false" class=""></div>
-      <div class="body">
-        <div class="row"><h3>1-комната, 38,5 м²</h3></div>
-        <p class="addr">улица Маршала Казакова, 84 к1</p>
-        <div class="price">9,8 млн ₽<span class="ppm">255 тыс. ₽/м²</span></div>
-        <p class="meta">23 этаж · 22 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">38.5 м², 255 тыс. ₽/м², 23-й этаж. 1306 м от пр. Героев, 31 — примерно 22 мин пешком.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2082105837" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
-      </div>
-    </article>
-    <article class="card" data-n="22">
-      <div class="photo"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/f1/ee/f1ee507470ad333e39ce8d63c67c1497a8f9b93f.jpg" data-i="0" alt=""></div>
-      <div class="thumbs"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/f1/ee/f1ee507470ad333e39ce8d63c67c1497a8f9b93f.jpg" data-i="0" draggable="false" class="on"><img src="https://img.dmclk.ru/s1200x800q80/vitrina/fc/f6/fcf613f2a3a3f6b9bc0f5ca8a3f5be4f79769abe.jpg" data-i="1" draggable="false" class=""><img src="https://img.dmclk.ru/s1200x800q80/vitrina/c3/9e/c39eb379d2aaaa66a2dc1e263790a83bdbea114c.jpg" data-i="2" draggable="false" class=""></div>
-      <div class="body">
-        <div class="row"><h3>1-комната, 38,8 м²</h3></div>
-        <p class="addr">улица Доблести, 18 к1</p>
-        <div class="price">9,3 млн ₽<span class="ppm">240 тыс. ₽/м²</span></div>
-        <p class="meta">7 этаж · 24 мин пешком</p>
-        <div class="tags"><span class="tag">Ремонт не указан</span><span class="tag2">свежая выборка</span></div>
-        <p class="why">38.8 м², 240 тыс. ₽/м², 7-й этаж. 1424 м от пр. Героев, 31 — примерно 24 мин пешком.</p>
-        <a class="go" href="https://spb.domclick.ru/card/sale__flat__2078380127" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
+        <div class="row"><h3>3-комната, 58,6 м²</h3></div>
+        <p class="addr">проспект Ветеранов, 144 / улица Здоровцева, 21</p>
+        <div class="price">10,0 млн ₽<span class="ppm">171 тыс. ₽/м²</span></div>
+        <p class="meta">3 этаж · 48 мин пешком</p>
+        <div class="tags"><span class="tag">Ремонт по описанию</span><span class="tag2">оценка 58,7</span></div>
+        <p class="why">171 тыс. ₽/м² · 2838 м до пр. Героев, 31 · 58.6 м², ремонт по описанию.</p>
+        <a class="go" href="https://spb.cian.ru/sale/flat/334616057/" target="_blank" rel="noopener">Объявление на ЦИАН →</a>
       </div>
     </article>
     <footer>Источник: 2ГИС.Недвижимость, фото — CDN ЦИАН, карта — © Яндекс.Карты. Цены обновляются раз в сутки.</footer>
@@ -392,7 +302,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 </div>
 <div id="lb" class="lb"><div class="box"></div><div class="lbx">&times;</div><div class="lbnum"></div></div>
 <script>
-var GEO = {"clat": 59.8596, "clon": 30.1608, "z": 14, "dz": 15, "tlat": 59.8589707, "tlon": 30.1532921, "pts": [{"lat": 59.858282, "lon": 30.161216}, {"lat": 59.860826, "lon": 30.164777}, {"lat": 59.862595, "lon": 30.167148}, {"lat": 59.85891, "lon": 30.170254}, {"lat": 59.866588, "lon": 30.16872}, {"lat": 59.858282, "lon": 30.161216}, {"lat": 59.862595, "lon": 30.167148}, {"lat": 59.862595, "lon": 30.167148}, {"lat": 59.85891, "lon": 30.170254}, {"lat": 59.863282, "lon": 30.16896}, {"lat": 59.861421, "lon": 30.171538}, {"lat": 59.861421, "lon": 30.171538}, {"lat": 59.864602, "lon": 30.170801}, {"lat": 59.862202, "lon": 30.173576}, {"lat": 59.862202, "lon": 30.173576}, {"lat": 59.866588, "lon": 30.16872}, {"lat": 59.866588, "lon": 30.16872}, {"lat": 59.86183, "lon": 30.175639}, {"lat": 59.86183, "lon": 30.175639}, {"lat": 59.870361, "lon": 30.159009}, {"lat": 59.870361, "lon": 30.159009}, {"lat": 59.859061, "lon": 30.178791}]};
+var GEO = {"clat": 59.8596, "clon": 30.1608, "z": 14, "dz": 15, "tlat": 59.8589707, "tlon": 30.1532921, "pts": [{"lat": 59.847356, "lon": 30.183083}, {"lat": 59.843815, "lon": 30.146072}, {"lat": 59.860826, "lon": 30.164777}, {"lat": 59.839362, "lon": 30.170209}, {"lat": 59.839001, "lon": 30.162083}, {"lat": 59.858282, "lon": 30.161216}, {"lat": 59.835833, "lon": 30.141991}, {"lat": 59.862595, "lon": 30.167148}, {"lat": 59.839842, "lon": 30.158288}, {"lat": 59.839842, "lon": 30.158288}, {"lat": 59.844701, "lon": 30.145545}, {"lat": 59.837922, "lon": 30.13696}, {"lat": 59.839362, "lon": 30.170209}, {"lat": 59.858282, "lon": 30.161216}, {"lat": 59.833579, "lon": 30.158478}]};
 (function(){
 var map=document.getElementById('map'),tiles=document.getElementById('tiles'),
     markers=[].slice.call(document.querySelectorAll('.m')),
