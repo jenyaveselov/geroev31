@@ -182,13 +182,13 @@ def main():
         return f"background:rgb({c[0]},{c[1]},{c[2]})"
 
     metrics = [
-        ("Площадь, м²", [c["area"] for c in cards], True,
+        ("м²", [c["area"] for c in cards], True,
          lambda c: f'{c["area"]:g}'),
-        ("Цена, млн ₽", [c["price"] / 1e6 for c in cards], False,
+        ("млн ₽", [c["price"] / 1e6 for c in cards], False,
          lambda c: str(round(c["price"] / 1e6, 2)).replace(".", ",")),
         ("₽ за м², тыс.", [c["ppm"] / 1000 for c in cards], False,
          lambda c: str(round(c["ppm"] / 1000))),
-        ("Пешком, мин", [int(c["walk"].split()[0]) for c in cards], False,
+        ('<svg class="walkico" viewBox="0 0 12 20" width="9" height="15" aria-label="пешком"><g fill="none" stroke="#1f8a4c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.4" cy="2.5" r="1.5" fill="#1f8a4c" stroke="none"/><path d="M6.4 4.6v6.2"/><path d="M6.4 10.8L3.6 17"/><path d="M6.4 10.8l3 5.6"/><path d="M6.4 6.2L3.2 9.1"/><path d="M6.4 6.2l3.1 3.2"/></g></svg> мин', [int(c["walk"].split()[0]) for c in cards], False,
          lambda c: c["walk"].split()[0]),
         ("Оценка", [float(c["tag"].split()[-1].replace(",", ".")) for c in cards], True,
          lambda c: c["tag"].split()[-1]),
@@ -213,7 +213,7 @@ def main():
     rows.append(f'<tr><th>Ремонт</th>{repair}</tr>')
 
     table = (
-        '<div class="cmpwrap"><div class="colhl" id="colhl"></div><div class="colhl cells" id="colhl2"></div><table class="cmp cmp-t"><thead><tr><th>Параметр</th>'
+        '<div class="cmpwrap"><table class="cmp cmp-t"><thead><tr><th></th>'
         + head + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
     )
 
