@@ -338,6 +338,8 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 .mapbtn::after{content:'';position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:2px solid #12202c;box-sizing:border-box}
 .mapbtn::after{display:none}
 .mnum{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #12202c;display:flex;align-items:center;justify-content:center;font:700 12px "Segoe UI",Arial;color:#12202c;box-sizing:border-box}
+.mnum{position:absolute;left:50%;top:50%;width:26px;height:26px;background:#fff;border:2px solid #12202c;border-radius:50% 50% 50% 0;transform:translate(-50%,-62%) rotate(-45deg);box-sizing:border-box;z-index:3}
+.mnum b{display:flex;align-items:center;justify-content:center;width:100%;height:100%;transform:rotate(45deg);font:700 12px "Segoe UI",Arial;color:#12202c}
 </style>
 <div class="dbtop">
   <span id="dbtitle" data-stamp="28.11 12:42" hidden></span>
@@ -603,7 +605,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 
       html += '<div class="' + cls + '" data-id="' + i.id + '">' +
         '<span class="cnum"><button class="mapbtn' + (isPinned ? ' on' : '') + '" data-pin="' + i.id + '">' +
-        (isPinned ? MAP_ON : MAP_OFF) + '<span class="mnum">' + i._rank + '</span></button></span>' +
+        (isPinned ? MAP_ON : MAP_OFF) + '<span class="mnum"><b>' + i._rank + '</b></span></button></span>' +
         '<span class="caddr">' + headTxt + ' <span class="tdot">·</span> ' + i.addr + '</span>' +
         '<span class="cm2">' + num(i.area, 1) + '</span>' +
         '<span class="cmln">' + num(i.price / 1e6, 2) + '</span>' +
