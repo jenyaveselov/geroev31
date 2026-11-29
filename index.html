@@ -830,8 +830,18 @@ html{overflow-anchor:none}
 
   function select(i, noScroll) {
     if (!i) return;
+    var idS = String(i.id);
+    var before = table.querySelector('.trow[data-id="' + idS + '"]');
+    var top0 = before ? before.getBoundingClientRect().top : null;
     selected = i.id;
     render();
+    if (top0 !== null) {
+      var after = table.querySelector('.trow[data-id="' + idS + '"]');
+      if (after) {
+        var dy = after.getBoundingClientRect().top - top0;
+        if (Math.abs(dy) > 1) window.scrollBy(0, dy);
+      }
+    }
     syncPins();
   }
 
