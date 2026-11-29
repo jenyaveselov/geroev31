@@ -438,6 +438,20 @@ html{overflow-anchor:none}
 @media (max-width:899px){
   .dblist .thead{top:245px!important;z-index:6;box-shadow:0 6px 12px rgba(18,32,44,.08)}
 }
+
+.dblock{padding:6px 12px 10px}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dprice{font:700 19px "Segoe UI",Arial;color:#12202c;line-height:1.2}
+.dprice .ppm{font-size:12px;color:#5c6b7a}
+.dscore{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.dscore .sbl{font:600 10px "Segoe UI",Arial;color:#7b8894}
+.dscore .sbv{font:700 22px "Segoe UI",Arial;color:#12202c}
+.dblock .meta{margin:6px 0 2px;font-size:12px;color:#5c6b7a}
+.dblock .tag{display:inline-block;margin:4px 0 0;font:600 11px "Segoe UI",Arial;background:#eef3f7;color:#3b4b57;border-radius:7px;padding:3px 8px}
+.dtext{margin:6px 0 0}
+.dblock .why{margin:4px 0;font-size:13px;line-height:1.35}
+.dblock .go{margin-top:8px;font-size:12.5px;padding:7px 12px}
+.dthumbs{border-top:1px solid #eef2f6;margin-top:10px;padding-top:8px}
 </style>
 <span id="dbtitle" data-stamp="28.11 12:42" hidden></span>
 <button id="openSet" class="setbtn" aria-label="Настройки"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3v18M12 3v18M18 3v18"/></g><g fill="#12202c" stroke="currentColor" stroke-width="2"><circle cx="6" cy="16" r="2.4"/><circle cx="12" cy="7" r="2.4"/><circle cx="18" cy="13" r="2.4"/></g></svg></button>
@@ -784,17 +798,26 @@ html{overflow-anchor:none}
     var repair = typeof i.remont_level === "number"
       ? ["Без ремонта", "Косметический ремонт", "Евроремонт", "Дизайнерский ремонт"][i.remont_level]
       : "";
-    return '<div class="dblock">' +
-      '<div class="dhead"><div class="dprice">' + num(i.price / 1e6, 2) + ' млн ₽ <span class="ppm">' +
-      hl(Math.round(i.ppm / 1000) + " тыс. ₽/м²", pCls) + "</span></div>" +
-      '<div class="scorebox"><span class="sbl">Оценка</span><span class="sbv">' + num(i._score, 1) + "</span></div></div>" +
+    var ph = (i.photos || []).slice(0, 10);
+    var h = '<div class="dblock">' +
+      '<div class="dhead">' +
+        '<div class="dprice">' + num(i.price / 1e6, 2) + ' млн ₽ <span class="ppm">' +
+          hl(Math.round(i.ppm / 1000) + " тыс. ₽/м²", pCls) + "</span></div>" +
+        '<div class="dscore"><span class="sbl">Оценка</span><span class="sbv">' + num(i._score, 1) + "</span></div>" +
+      '</div>' +
       '<p class="meta">' + (i.floor ? i.floor + " этаж · " : "") + hl(i.walk + " мин пешком", dCls) +
-      " · " + hl(i.dist + " м", dCls) + (i.floors_total ? " · " + i.floors_total + " этажей" : "") + "</p>" +
-      (repair ? '<div class="tags"><span class="tag">' + repair + "</span></div>" : "") +
-      (pc.pros.length ? '<p class="why"><b>Плюсы:</b> ' + pc.pros.join(", ") + ".</p>" : "") +
-      (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(", ") + ".</p>" : "") +
+        " · " + hl(i.dist + " м", dCls) + (i.floors_total ? " · " + i.floors_total + " этажей" : "") + "</p>" +
+      (repair ? '<span class="tag">' + repair + "</span>" : "") +
+      '<div class="dtext">' +
+        (pc.pros.length ? '<p class="why"><b>Плюсы:</b> ' + pc.pros.join(", ") + ".</p>" : "") +
+        (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(", ") + ".</p>" : "") +
+      "</div>" +
       '<a class="go" href="' + (i.url || "#") + '" target="_blank" rel="noopener">ЦИАН→</a>' +
+      (ph.length ? '<div class="cthumbs dthumbs">' + ph.map(function (p, k) {
+        return '<img src="' + p + '" data-k="' + k + '" class="' + (k === 0 ? "on" : "") + '">';
+      }).join("") + "</div>" : "") +
       "</div>";
+    return h;
   }
 
   function select(i, noScroll) {
@@ -828,7 +851,6 @@ html{overflow-anchor:none}
       parts.push('<b class="tscore' + sc + '">' + num(i._score, 1) + '</b>');
       var headTxt = parts.join(' ');
 
-      if (selected === i.id) html += photosBlock(i);
       html += '<div class="' + cls + '" data-id="' + i.id + '">' +
         '<span class="cnum"><button class="mapbtn' + (isPinned ? ' on' : '') + '" data-pin="' + i.id + '">' +
         (isPinned ? MAP_ON : MAP_OFF) + '<span class="mnum"><b>' + i._rank + '</b></span></button></span>' +
