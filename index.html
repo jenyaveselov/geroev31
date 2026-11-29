@@ -393,6 +393,8 @@ html{overflow-anchor:none}
 .setbtn{position:fixed;left:10px;top:10px;z-index:250;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#12202c;color:#fff;border:0;border-radius:12px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 .setbtn svg{width:40px;height:40px}
 .sdrawer .dbfilters{margin:0 0 12px}
+#cardHost{box-shadow:0 8px 18px rgba(18,32,44,.14)}
+.dblist .hl{padding:0 4px;border-radius:7px}
 </style>
 <span id="dbtitle" data-stamp="28.11 12:42" hidden></span>
 <button id="openSet" class="setbtn" aria-label="Настройки"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3v18M12 3v18M18 3v18"/></g><g fill="#12202c" stroke="currentColor" stroke-width="2"><circle cx="6" cy="16" r="2.4"/><circle cx="12" cy="7" r="2.4"/><circle cx="18" cy="13" r="2.4"/></g></svg></button>
@@ -662,6 +664,10 @@ html{overflow-anchor:none}
       var cls = 'trow' + (selected === i.id ? ' sel' : '');
       var isPinned = !!pinned[String(i.id)];
       var sc = '';
+      var _mm = medianPpm();
+      var aCls = i.area >= 55 ? 'g' : (i.area < 42 ? 'y' : '');
+      var pCls = i.ppm < _mm * 0.9 ? 'g' : (i.ppm > _mm * 1.15 ? 'y' : '');
+      var wCls = i.walk <= 12 ? 'g' : (i.walk >= 30 ? 'y' : '');
       var parts = [];
       var bd = badges(i);
       if (bd) parts.push(bd);
@@ -672,10 +678,10 @@ html{overflow-anchor:none}
         '<span class="cnum"><button class="mapbtn' + (isPinned ? ' on' : '') + '" data-pin="' + i.id + '">' +
         (isPinned ? MAP_ON : MAP_OFF) + '<span class="mnum"><b>' + i._rank + '</b></span></button></span>' +
         '<span class="caddr">' + headTxt + ' <span class="tdot">·</span> ' + i.addr + '</span>' +
-        '<span class="cm2">' + num(i.area, 1) + '</span>' +
+        '<span class="cm2">' + hl(num(i.area, 1), aCls) + '</span>' +
         '<span class="cmln">' + num(i.price / 1e6, 2) + '</span>' +
-        '<span class="cppm">' + Math.round(i.ppm / 1000) + '</span>' +
-        '<span class="cwalk">' + i.walk + '</span></div>';
+        '<span class="cppm">' + hl(String(Math.round(i.ppm / 1000)), pCls) + '</span>' +
+        '<span class="cwalk">' + hl(String(i.walk), wCls) + '</span></div>';
     });
     return html + '</div>';
   }
