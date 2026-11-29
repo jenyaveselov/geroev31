@@ -172,12 +172,13 @@ function fitView(W,H){
   pts.forEach(function(p){var q=merc(p.lat,p.lon,0);xs.push(q.x/256);ys.push(q.y/256);});
   var minX=Math.min.apply(null,xs),maxX=Math.max.apply(null,xs),
       minY=Math.min.apply(null,ys),maxY=Math.max.apply(null,ys);
-  var pad=(window.matchMedia("(min-width:900px)").matches)?70:34;
-  var zx=Math.log((W-2*pad)/((maxX-minX)*256))/Math.LN2;
-  var zy=Math.log((H-2*pad)/((maxY-minY)*256))/Math.LN2;
+  var desk=window.matchMedia("(min-width:900px)").matches;
+  var padX=desk?70:14, padT=desk?70:34, padB=desk?70:14;
+  var zx=Math.log((W-2*padX)/((maxX-minX)*256))/Math.LN2;
+  var zy=Math.log((H-padT-padB)/((maxY-minY)*256))/Math.LN2;
   var z=Math.floor(Math.min(zx,zy)); z=Math.max(12,Math.min(17,z));
   var s=Math.pow(2,z)*256;
-  return {z:z,px:((minX+maxX)/2)*s-W/2,py:((minY+maxY)/2)*s-H/2};
+  return {z:z,px:((minX+maxX)/2)*s-W/2,py:((minY+maxY)/2)*s-(padT+(H-padT-padB)/2)};
 }
 window.__mapProject = function (lat, lon) {
   var W = map.clientWidth, H = map.clientHeight, fv = fitView(W, H), q = merc(lat, lon, fv.z);
