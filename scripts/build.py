@@ -284,6 +284,15 @@ def main():
     dbv = open(os.path.join(sc, "dbview.html"), encoding="utf-8").read()
     dbjs = open(os.path.join(sc, "dbview.js"), encoding="utf-8").read()
     dbjson = open(os.path.join(sc, "db.json"), encoding="utf-8").read()
+    _icdir = os.path.join(sc, "icons")
+    _icons = {}
+    if os.path.isdir(_icdir):
+        for _n in sorted(os.listdir(_icdir)):
+            if _n.endswith(".svg"):
+                _icons[_n[:-4]] = open(os.path.join(_icdir, _n), encoding="utf-8").read()
+    dbv = dbv.replace("__ICON_EQ__", _icons.get("equalizer", ""))
+    icons_js = "window.ICONS=" + json.dumps(_icons, ensure_ascii=False) + ";\n"
+    dbjs = icons_js + dbjs
     dbv = dbv.replace("__DBJSON__", dbjson)
     dbv = dbv.replace("__DBJS__", dbjs)
     _parts = dbv.split("<!--SPLIT-->")
@@ -304,6 +313,20 @@ def main():
             .replace("__GEO__", json.dumps(geo, ensure_ascii=False)))
 
     open(OUT, "w", encoding="utf-8").write(html)
+
+    _names = {"walker": "Пешеход", "minimap": "Миникарта", "minimap-on": "Миникарта (активна)", "equalizer": "Эквалайзер"}
+    _cells = ""
+    for _k in sorted(_icons):
+        _cells += ('<div class="c">' + _icons[_k] +
+                   '<div class="n">' + _names.get(_k, _k) + '</div>' +
+                   '<div class="f">icons/' + _k + '.svg</div></div>')
+    _gal = ('<!doctype html><meta charset="utf-8"><title>Иконки проекта</title>'
+            '<style>body{font:14px "Segoe UI",Arial;background:#f6f8fa;margin:0;padding:24px;color:#12202c}'
+            'h1{font-size:18px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}'
+            '.c{background:#fff;border:1px solid #e6ecf2;border-radius:14px;padding:16px;text-align:center}'
+            '.c svg{width:96px;height:96px}.n{margin-top:10px;font-weight:600}.f{color:#7b8894;font-size:12px;margin-top:4px}</style>'
+            '<h1>Иконки проекта</h1><div class="grid">' + _cells + '</div>')
+    open(os.path.join(os.path.dirname(OUT), "icons.html"), "w", encoding="utf-8").write(_gal)
     if not fast:
         json.dump(cards, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         json.dump({"ts": stamp, "prices": {c["pid"]: c["price"] for c in cards}}, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
