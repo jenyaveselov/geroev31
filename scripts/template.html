@@ -173,7 +173,7 @@ function fitView(W,H){
   var minX=Math.min.apply(null,xs),maxX=Math.max.apply(null,xs),
       minY=Math.min.apply(null,ys),maxY=Math.max.apply(null,ys);
   var desk=window.matchMedia("(min-width:900px)").matches;
-  var padX=desk?70:14, padT=desk?70:34, padB=desk?70:14;
+  var padX=desk?70:10, padT=desk?70:40, padB=desk?70:10;
   var zx=Math.log((W-2*padX)/((maxX-minX)*256))/Math.LN2;
   var zy=Math.log((H-padT-padB)/((maxY-minY)*256))/Math.LN2;
   var z=Math.floor(Math.min(zx,zy)); z=Math.max(12,Math.min(17,z));
