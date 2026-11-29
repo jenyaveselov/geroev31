@@ -379,6 +379,11 @@ html{overflow-anchor:none}
 .m.pin .pnum{color:#fff}
 .dblist .trow.sel .mnum{background:#4a90d9}
 .dblist .trow.sel .mnum b{color:#fff}
+
+.m.pin{background:#b6dfa0}
+.m.pin .pnum{color:#12202c}
+.m.pin.sel{background:#4a90d9}
+.m.pin.sel .pnum{color:#fff}
 </style>
 <div class="dbtop">
   <span id="dbtitle" data-stamp="28.11 12:42" hidden></span>
@@ -629,6 +634,9 @@ html{overflow-anchor:none}
     Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
       tr.classList.toggle('sel', tr.getAttribute('data-id') === String(i.id));
     });
+    Array.prototype.forEach.call(document.querySelectorAll('.m.pin'), function (p) {
+      p.classList.toggle('sel', p.getAttribute('data-id') === String(i.id));
+    });
 
   }
 
@@ -838,6 +846,9 @@ html{overflow-anchor:none}
           if (p) select(p);
         });
       }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.m.pin'), function (p) {
+      p.classList.toggle('sel', p.getAttribute('data-id') === String(selected));
     });
     if (window.__refitPins) window.__refitPins();
     render();
