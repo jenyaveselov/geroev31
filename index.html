@@ -781,9 +781,11 @@ html{overflow-anchor:none}
     if (hb) hb.addEventListener('click', function () {
       if (Object.keys(pinned).length) {
         pinned = {};
-        syncPins();
-        render();
+      } else {
+        ranked(db.items).slice(0, 5).forEach(function (i) { pinned[String(i.id)] = true; });
       }
+      syncPins();
+      render();
     });
 
     if (!selected && list.length) select(list[0], true);
