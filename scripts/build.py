@@ -160,9 +160,6 @@ def main():
                f"&z={Z}&l=map&size={W},{H}&lang=ru_RU&" + "&".join(pts))
 
     marks = []
-    for c in map_items:
-        l, t = pct(c["lat"], c["lon"])
-        marks.append(f'<button class="m" data-n="{c["n"]}" style="left:{l:.2f}%;top:{t:.2f}%">{c["n"]}</button>')
 
     body = []
     for c in cards:
@@ -277,7 +274,7 @@ def main():
     geo = {
         "clat": CLAT, "clon": CLON, "z": Z, "dz": 15,
         "tlat": TARGET[0], "tlon": TARGET[1],
-        "pts": [{"lat": c["lat"], "lon": c["lon"]} for c in map_items],
+        "pts": [{"lat": i["lat"], "lon": i["lon"]} for i in _act],
     }
 
     tpl = open(TPL, encoding="utf-8").read()
