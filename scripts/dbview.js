@@ -315,17 +315,26 @@
     var repair = typeof i.remont_level === "number"
       ? ["Без ремонта", "Косметический ремонт", "Евроремонт", "Дизайнерский ремонт"][i.remont_level]
       : "";
-    return '<div class="dblock">' +
-      '<div class="dhead"><div class="dprice">' + num(i.price / 1e6, 2) + ' млн ₽ <span class="ppm">' +
-      hl(Math.round(i.ppm / 1000) + " тыс. ₽/м²", pCls) + "</span></div>" +
-      '<div class="scorebox"><span class="sbl">Оценка</span><span class="sbv">' + num(i._score, 1) + "</span></div></div>" +
+    var ph = (i.photos || []).slice(0, 10);
+    var h = '<div class="dblock">' +
+      '<div class="dhead">' +
+        '<div class="dprice">' + num(i.price / 1e6, 2) + ' млн ₽ <span class="ppm">' +
+          hl(Math.round(i.ppm / 1000) + " тыс. ₽/м²", pCls) + "</span></div>" +
+        '<div class="dscore"><span class="sbl">Оценка</span><span class="sbv">' + num(i._score, 1) + "</span></div>" +
+      '</div>' +
       '<p class="meta">' + (i.floor ? i.floor + " этаж · " : "") + hl(i.walk + " мин пешком", dCls) +
-      " · " + hl(i.dist + " м", dCls) + (i.floors_total ? " · " + i.floors_total + " этажей" : "") + "</p>" +
-      (repair ? '<div class="tags"><span class="tag">' + repair + "</span></div>" : "") +
-      (pc.pros.length ? '<p class="why"><b>Плюсы:</b> ' + pc.pros.join(", ") + ".</p>" : "") +
-      (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(", ") + ".</p>" : "") +
+        " · " + hl(i.dist + " м", dCls) + (i.floors_total ? " · " + i.floors_total + " этажей" : "") + "</p>" +
+      (repair ? '<span class="tag">' + repair + "</span>" : "") +
+      '<div class="dtext">' +
+        (pc.pros.length ? '<p class="why"><b>Плюсы:</b> ' + pc.pros.join(", ") + ".</p>" : "") +
+        (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(", ") + ".</p>" : "") +
+      "</div>" +
       '<a class="go" href="' + (i.url || "#") + '" target="_blank" rel="noopener">ЦИАН→</a>' +
+      (ph.length ? '<div class="cthumbs dthumbs">' + ph.map(function (p, k) {
+        return '<img src="' + p + '" data-k="' + k + '" class="' + (k === 0 ? "on" : "") + '">';
+      }).join("") + "</div>" : "") +
       "</div>";
+    return h;
   }
 
   function select(i, noScroll) {
@@ -359,7 +368,6 @@
       parts.push('<b class="tscore' + sc + '">' + num(i._score, 1) + '</b>');
       var headTxt = parts.join(' ');
 
-      if (selected === i.id) html += photosBlock(i);
       html += '<div class="' + cls + '" data-id="' + i.id + '">' +
         '<span class="cnum"><button class="mapbtn' + (isPinned ? ' on' : '') + '" data-pin="' + i.id + '">' +
         (isPinned ? MAP_ON : MAP_OFF) + '<span class="mnum"><b>' + i._rank + '</b></span></button></span>' +
