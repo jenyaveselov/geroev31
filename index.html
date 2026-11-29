@@ -757,7 +757,8 @@ html{overflow-anchor:none}
       var n = cluster.length;
       for (j = 0; j < n; j++) {
         var o = cluster[j];
-        var tilt = n > 1 ? (j - (n - 1) / 2) * 6 : 0;
+        var step = n > 1 ? 20 / (n - 1) : 0;
+        var tilt = n > 1 ? (j - (n - 1) / 2) * step : 0;
         o.p.style.setProperty("--tilt", tilt + "deg");
         var _isSel = String(o.p.getAttribute("data-id")) === String(selected);
         o.p.style.zIndex = _isSel ? "9" : String(2 + j);
