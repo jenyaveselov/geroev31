@@ -279,22 +279,41 @@
     }
   }
 
+  function photosBlock(i) {
+    var ph = (i.photos || []).slice(0, 10);
+    if (!ph.length) return "";
+    var h = '<div class="phblock"><div class="cthumbs">';
+    ph.forEach(function (p, k) {
+      h += '<img src="' + p + '" data-k="' + k + '" class="' + (k === 0 ? "on" : "") + '">';
+    });
+    return h + "</div></div>";
+  }
+
+  function descBlock(i) {
+    var pc = prosCons(i);
+    var _m = medianPpm();
+    var pCls = i.ppm < _m * 0.9 ? "g" : (i.ppm > _m * 1.15 ? "y" : "");
+    var dCls = i.dist <= 800 ? "g" : (i.dist > 2000 ? "y" : "");
+    var repair = typeof i.remont_level === "number"
+      ? ["Без ремонта", "Косметический ремонт", "Евроремонт", "Дизайнерский ремонт"][i.remont_level]
+      : "";
+    return '<div class="dblock">' +
+      '<div class="dhead"><div class="dprice">' + num(i.price / 1e6, 2) + " млн ₽ <span class=\"ppm\">" +
+      hl(Math.round(i.ppm / 1000) + " тыс. ₽/м²", pCls) + "</span></div>" +
+      '<div class="scorebox"><span class="sbl">Оценка</span><span class="sbv">' + num(i._score, 1) + "</span></div></div>" +
+      '<p class="meta">' + (i.floor ? i.floor + " этаж · " : "") + hl(i.walk + " мин пешком", dCls) +
+      " · " + hl(i.dist + " м", dCls) + (i.floors_total ? " · " + i.floors_total + " этажей" : "") + "</p>" +
+      (repair ? '<div class="tags"><span class="tag">' + repair + "</span></div>" : "") +
+      (pc.pros.length ? '<p class="why"><b>Плюсы:</b> ' + pc.pros.join(", ") + ".</p>" : "") +
+      (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(", ") + ".</p>" : "") +
+      '<a class="go" href="' + (i.url || "#") + '" target="_blank" rel="noopener">ЦИАН→</a>' +
+      "</div>";
+  }
+
   function select(i, noScroll) {
     if (!i) return;
     selected = i.id;
-    host.innerHTML = cardHtml(i);
-    var thumbs = host.querySelectorAll('.cthumbs img');
-    if (thumbs.length) {
-      Array.prototype.forEach.call(thumbs, function (t) {
-        t.addEventListener('click', function () {
-          var list = Array.prototype.map.call(thumbs, function (x) { return x.getAttribute('src'); });
-          openPhoto(list, parseInt(t.getAttribute('data-k'), 10) || 0);
-        });
-      });
-    }
-    Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
-      tr.classList.toggle('sel', tr.getAttribute('data-id') === String(i.id));
-    });
+    render();
     syncPins();
   }
 
@@ -322,6 +341,7 @@
       parts.push('<b class="tscore' + sc + '">' + num(i._score, 1) + '</b>');
       var headTxt = parts.join(' ');
 
+      if (selected === i.id) html += photosBlock(i);
       html += '<div class="' + cls + '" data-id="' + i.id + '">' +
         '<span class="cnum"><button class="mapbtn' + (isPinned ? ' on' : '') + '" data-pin="' + i.id + '">' +
         (isPinned ? MAP_ON : MAP_OFF) + '<span class="mnum"><b>' + i._rank + '</b></span></button></span>' +
@@ -330,6 +350,7 @@
         '<span class="cmln">' + num(i.price / 1e6, 2) + '</span>' +
         '<span class="cppm">' + hl(String(Math.round(i.ppm / 1000)), pCls) + '</span>' +
         '<span class="cwalk">' + hl(String(i.walk), wCls) + '</span></div>';
+      if (selected === i.id) html += descBlock(i);
     });
     return html + '</div>';
   }
@@ -362,6 +383,7 @@
       }
     }
     list = list.filter(passes);
+    if (!selected && list.length) selected = list[0].id;
     table.innerHTML = buildRows(list);
 
     var active = db.items.filter(function (i) { return i.status !== 'gone' && !i.dup; }).length;
@@ -377,6 +399,13 @@
         if (it) select(it);
       });
     });
+    Array.prototype.forEach.call(table.querySelectorAll('.cthumbs img'), function (t) {
+      t.addEventListener('click', function () {
+        var all = Array.prototype.map.call(t.parentNode.querySelectorAll('img'), function (x) { return x.getAttribute('src'); });
+        openPhoto(all, parseInt(t.getAttribute('data-k'), 10) || 0);
+      });
+    });
+
     Array.prototype.forEach.call(table.querySelectorAll('.mapbtn'), function (b) {
       b.addEventListener('click', function (e) {
         e.stopPropagation();
@@ -403,8 +432,7 @@
       render();
     });
 
-    if (!selected && list.length) select(list[0], true);
-    else Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
+    Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
       tr.classList.toggle('sel', tr.getAttribute('data-id') === String(selected));
     });
   }
