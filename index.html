@@ -384,6 +384,11 @@ html{overflow-anchor:none}
 .m.pin .pnum{color:#12202c}
 .m.pin.sel{background:#4a90d9}
 .m.pin.sel .pnum{color:#fff}
+.setbtn{margin-left:auto;border:1px solid #dbe3ea;background:#fff;border-radius:9px;width:38px;height:32px;display:flex;align-items:center;justify-content:center;color:#12202c;cursor:pointer}
+.sdrawer{position:fixed;inset:0;z-index:300;background:rgba(18,32,44,.45);display:none;align-items:flex-end}
+.sdrawer.on{display:flex}
+.sdrawer-box{position:relative;width:100%;max-width:560px;margin:0 auto;max-height:84vh;overflow:auto;background:#fff;border-radius:16px 16px 0 0;padding:18px 14px 24px;box-sizing:border-box}
+.sdrawer-x{position:absolute;right:10px;top:8px;border:0;background:#eef3f7;color:#12202c;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
 </style>
 <div class="dbtop">
   <span id="dbtitle" data-stamp="28.11 12:42" hidden></span>
@@ -391,9 +396,13 @@ html{overflow-anchor:none}
     <button data-f="new">Новые</button>
     <button data-f="old">Долго висят</button>
     <button data-f="gone">Выбывшие</button>
+    <button id="openSet" class="setbtn" aria-label="Настройки"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3v18M12 3v18M18 3v18"/></g><g fill="#fff" stroke="currentColor" stroke-width="2"><circle cx="6" cy="16" r="2.6"/><circle cx="12" cy="7" r="2.6"/><circle cx="18" cy="13" r="2.6"/></g></svg></button>
   </div>
-  <div class="dbw" id="dbw"></div>
 </div>
+<div id="setDrawer" class="sdrawer"><div class="sdrawer-box">
+  <button class="sdrawer-x" id="closeSet">&times;</button>
+  <div class="dbw" id="dbw"></div>
+</div></div>
 
 
   <div class="map" id="map">
@@ -821,6 +830,13 @@ html{overflow-anchor:none}
       if (e.key === 'Escape') closePhoto();
     });
   }
+
+  var setBtn = document.getElementById('openSet');
+  var drawer = document.getElementById('setDrawer');
+  if (setBtn && drawer) setBtn.addEventListener('click', function () { drawer.classList.add('on'); });
+  var closeSet = document.getElementById('closeSet');
+  if (closeSet && drawer) closeSet.addEventListener('click', function () { drawer.classList.remove('on'); });
+  if (drawer) drawer.addEventListener('click', function (e) { if (e.target === drawer) drawer.classList.remove('on'); });
 
   var dBtn = document.getElementById('dback');
   if (dBtn) dBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
