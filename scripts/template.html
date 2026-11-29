@@ -147,7 +147,6 @@ __DBTOP__
     <div class="attr">© Яндекс.Карты</div>
   </div>
   <div class="panel">
-    <div id="cardHost" class="cardhost"></div>
     
     __DBBOTTOM__
 
@@ -238,6 +237,7 @@ function drawDesktopMap(){
 
 function setHash(n){try{if(location.hash!=='#'+n)history.pushState({n:n},'','#'+n);}catch(e){}}
 function select(n,addHistory){
+  if(!cards||!cards.length)return;
   n=Math.max(0,Math.min(cards.length-1,n));
   if(n===cur&&cards[n].classList.contains('on'))return;
   cur=n;
