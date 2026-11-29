@@ -20,7 +20,7 @@
       '<rect class="wf2" x="0" y="32" width="80" height="48"/>' +
       '<rect class="wf1" x="0" y="50" width="80" height="30"/>' +
     '</g>' +
-    '<path d="' + WALK_PATH + '" fill="none" stroke="#12202c" stroke-width="1.8"/>' +
+    '<path d="' + WALK_PATH + '" fill="none" stroke="#12202c" stroke-width="3.2"/>' +
     '</svg>';
   var MAP_ON = '<i class="on"></i>';
   var MAP_OFF = '<i class="off"></i>';
