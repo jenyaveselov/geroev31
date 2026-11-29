@@ -269,6 +269,13 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 .scorebox .sbv{font:700 26px "Segoe UI",Arial;line-height:1.05}
 .scorebox.green{background:#1f8a4c}
 .scorebox.green .sbv,.scorebox.green .sbl{color:#fff}
+
+.dblist .cnum{width:44px;gap:0;justify-content:flex-start}
+.tnum{font-weight:700;color:#12202c}
+.tdot{color:#a9b4c0}
+.tscore{font-weight:700}
+.tscore.green{color:#1f8a4c}
+.tscore.gold{color:#8a6a12}
 </style>
 <div class="dbtop">
   <div class="dbfilters">
@@ -478,12 +485,21 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
       '<span class="cwalk walkh">' + WALK_SVG + '</span></div>';
     var html = head + '<div class="tbody">';
     list.forEach(function (i, k) {
-      var cls = 'trow' + (k < 10 ? ' top10' : '') + (selected === i.id ? ' sel' : '');
+      var rank = parseInt(i._rank, 10) || 999;
+      var cls = 'trow' + (selected === i.id ? ' sel' : '');
       var isPinned = !!pinned[String(i.id)];
+      var sc = rank <= 3 ? ' gold' : (rank <= 10 ? ' green' : '');
+      var parts = [];
+      parts.push('<b class="tnum">' + i._rank + '</b>');
+      var bd = badges(i);
+      if (bd) parts.push(bd);
+      parts.push('<b class="tscore' + sc + '">' + num(i._score, 1) + '</b>');
+      var headTxt = parts.join(' <span class="tdot">·</span> ');
+
       html += '<div class="' + cls + '" data-id="' + i.id + '">' +
         '<span class="cnum"><button class="mapbtn' + (isPinned ? ' on' : '') + '" data-pin="' + i.id + '">' +
-        (isPinned ? MAP_ON : MAP_OFF) + '</button>' + i._rank + '</span>' +
-        '<span class="caddr">' + badges(i) + '<b class="scoreInl">' + num(i._score, 1) + '</b>' + i.addr + '</span>' +
+        (isPinned ? MAP_ON : MAP_OFF) + '</button></span>' +
+        '<span class="caddr">' + headTxt + ' <span class="tdot">·</span> ' + i.addr + '</span>' +
         '<span class="cm2">' + num(i.area, 1) + '</span>' +
         '<span class="cmln">' + num(i.price / 1e6, 2) + '</span>' +
         '<span class="cppm">' + Math.round(i.ppm / 1000) + '</span>' +
