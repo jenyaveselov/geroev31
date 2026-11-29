@@ -12,7 +12,14 @@
     { v: 3, name: 'Очень важно', w: 1 }
   ];
   var DEFAULTS = { dist: 3, ppm: 2, area: 1 };
-  var WALK_SVG = '<svg viewBox="0 0 12 18" width="11" height="17" aria-label="пешком"><g fill="none" stroke="#12202c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.9" cy="2.4" r="1.5" fill="#12202c" stroke="none"/><path d="M6.6 4.3 6.0 10.2"/><path d="M6.0 10.2 8.5 16.0"/><path d="M6.0 10.2 3.6 14.1"/><path d="M6.4 5.7 9.0 8.3"/><path d="M6.4 5.7 4.0 8.1"/></g></svg>';
+  var WALK_SVG = '<svg viewBox="0 0 18 22" aria-hidden="true">' +
+    '<g class="wl-head"><circle cx="9" cy="3.8" r="2.6"/></g>' +
+    '<g class="wl-body"><rect x="6.1" y="6.8" width="5.8" height="6.2" rx="1.4"/></g>' +
+    '<g class="wl-arms"><rect x="4.2" y="7.3" width="1.9" height="5.2" rx="0.95"/>' +
+    '<rect x="11.9" y="7.3" width="1.9" height="5.2" rx="0.95"/></g>' +
+    '<g class="wl-legs"><rect x="6.3" y="12.6" width="2.3" height="6.8" rx="1.1"/>' +
+    '<rect x="9.4" y="12.6" width="2.3" height="6.8" rx="1.1"/></g>' +
+    '</svg>';
   var MAP_ON = '<i class="on"></i>';
   var MAP_OFF = '<i class="off"></i>';
 
@@ -298,7 +305,7 @@
     var head = '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + (_any ? ' on' : '') + '">' + _hmap + '</button></span><span class="caddr"></span>' +
       '<span class="cm2">м²</span><span class="cmln">млн</span><span class="cppm">/м²</span>' +
-      '<span class="cwalk walkh">' + WALK_SVG + '</span></div>';
+      '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn l' + levels.dist + '" aria-label="важность близости">' + WALK_SVG + '</button></span></div>';
     var html = head + '<div class="tbody">';
     list.forEach(function (i, k) {
       var rank = parseInt(i._rank, 10) || 999;
@@ -375,6 +382,14 @@
         e.stopPropagation();
         togglePin(b.getAttribute('data-pin'));
       });
+    });
+
+    var wb = document.getElementById('walkBtn');
+    if (wb) wb.addEventListener('click', function () {
+      levels.dist = (levels.dist + 1) % 4;
+      saveL();
+      buildControls();
+      render();
     });
 
     var hb = document.getElementById('hmapBtn');
