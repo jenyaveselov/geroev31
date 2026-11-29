@@ -182,12 +182,31 @@ window.__addPin = function (id, n, lat, lon, onClick) {
   var b = document.createElement('button');
   b.className = 'm pin';
   b.setAttribute('data-id', id);
+  b.setAttribute('data-lat', lat);
+  b.setAttribute('data-lon', lon);
   b.style.left = p.x + '%';
   b.style.top = p.y + '%';
   b.textContent = n;
   b.addEventListener('click', function (e) { e.stopPropagation(); if (onClick) onClick(id); });
   document.getElementById('markers').appendChild(b);
   return b;
+};
+window.__refitPins = function () {
+  var pins = Array.prototype.slice.call(document.querySelectorAll('.m.pin'));
+  var pts = [];
+  pins.forEach(function (b) {
+    var la = parseFloat(b.getAttribute('data-lat')), lo = parseFloat(b.getAttribute('data-lon'));
+    if (!isNaN(la) && !isNaN(lo)) pts.push({ lat: la, lon: lo });
+  });
+  if (!pts.length) return;
+  pts.push({ lat: GEO.tlat, lon: GEO.tlon });
+  GEO.pts = pts;
+  drawDesktopMap();
+  pins.forEach(function (b) {
+    var p = window.__mapProject(parseFloat(b.getAttribute('data-lat')), parseFloat(b.getAttribute('data-lon')));
+    b.style.left = p.x + '%';
+    b.style.top = p.y + '%';
+  });
 };
 window.__removePin = function (id) {
   var el = document.querySelector('.m.pin[data-id="' + id + '"]');
