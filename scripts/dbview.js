@@ -1,0 +1,516 @@
+
+(function () {
+  var CRITS = [
+    { k: 'dist', name: 'Близость' },
+    { k: 'ppm', name: '₽/метр' },
+    { k: 'area', name: 'Площадь' }
+  ];
+  var LEVELS = [
+    { v: 0, name: 'Не важно', w: 0 },
+    { v: 1, name: 'Существенно', w: 0.35 },
+    { v: 2, name: 'Важно', w: 0.7 },
+    { v: 3, name: 'Очень важно', w: 1 }
+  ];
+  var DEFAULTS = { dist: 3, ppm: 2, area: 1 };
+  var WALK_SVG = '<svg viewBox="0 0 12 18" width="11" height="17" aria-label="пешком"><g fill="none" stroke="#12202c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.9" cy="2.4" r="1.5" fill="#12202c" stroke="none"/><path d="M6.6 4.3 6.0 10.2"/><path d="M6.0 10.2 8.5 16.0"/><path d="M6.0 10.2 3.6 14.1"/><path d="M6.4 5.7 9.0 8.3"/><path d="M6.4 5.7 4.0 8.1"/></g></svg>';
+  var MAP_ON = '<i class="on"></i>';
+  var MAP_OFF = '<i class="off"></i>';
+
+  var db = null, levels = loadL(), selected = null;
+  var flt = { noFirst: false, noLast: false, remont: { none: false, cosm: false, euro: false } };
+  var fstate = { new: false, old: false, gone: false };
+  var pinned = {};
+  var table = document.getElementById('dbtable');
+  var host = document.getElementById('cardHost');
+
+  function loadL() {
+    try {
+      var s = JSON.parse(localStorage.getItem('g31_levels2'));
+      if (s && typeof s.dist === 'number') return s;
+    } catch (e) {}
+    return Object.assign({}, DEFAULTS);
+  }
+  function saveL() { try { localStorage.setItem('g31_levels2', JSON.stringify(levels)); } catch (e) {} }
+  function wOf(k) { return LEVELS[levels[k]].w; }
+
+  function percentile(items, get, higher) {
+    var vals = items.map(get).slice().sort(function (a, b) { return a - b; });
+    var n = vals.length;
+    return function (v) {
+      var lo = 0, hi = n;
+      while (lo < hi) { var mid = (lo + hi) >> 1; if (vals[mid] < v) lo = mid + 1; else hi = mid; }
+      var p = n <= 1 ? 0.5 : lo / (n - 1);
+      return higher ? p : 1 - p;
+    };
+  }
+  function ageDays(i) {
+    if (!i.first_seen) return 0;
+    return Math.max(0, Math.round((Date.now() - Date.parse(i.first_seen)) / 86400000));
+  }
+  function dropOf(i) {
+    var h = i.price_history || [];
+    if (h.length < 2) return 0;
+    var prev = Math.max.apply(null, h.slice(0, -1).map(function (x) { return x.p; }));
+    return h[h.length - 1].p < prev ? prev - h[h.length - 1].p : 0;
+  }
+  function floorsTotal(i) { return parseInt(i.floors_total, 10) || 0; }
+  function floorNum(i) { return parseInt(i.floor, 10) || 0; }
+  function num(v, d) { return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toString().replace('.', ','); }
+  function fmtDate(s) { if (!s) return ''; var p = s.split('-'); return p[2] + '.' + p[1] + '.' + p[0].slice(2); }
+
+  function ranked(items) {
+    var act = items.filter(function (i) { return i.status !== 'gone' && !i.dup; });
+    if (!act.length) return [];
+    var pDist = percentile(act, function (i) { return i.dist; }, false);
+    var pPpm = percentile(act, function (i) { return i.ppm; }, false);
+    var pArea = percentile(act, function (i) { return i.area; }, true);
+    var sum = (wOf('dist') + wOf('ppm') + wOf('area')) || 1;
+    act.forEach(function (i) {
+      i._score = 100 * (wOf('dist') * pDist(i.dist) + wOf('ppm') * pPpm(i.ppm) + wOf('area') * pArea(i.area)) / sum;
+    });
+    act.sort(function (a, b) { return b._score - a._score; });
+    act.forEach(function (i, k) { i._rank = k + 1; });
+    return act;
+  }
+
+  function passes(i) {
+    if (flt.noFirst && floorNum(i) === 1) return false;
+    if (flt.noLast && floorsTotal(i) && floorNum(i) === floorsTotal(i)) return false;
+    var rl = i.remont_level;
+    var anyR = flt.remont.none || flt.remont.cosm || flt.remont.euro;
+    if (anyR) {
+      var ok = false;
+      if (flt.remont.none && rl === 0) ok = true;
+      if (flt.remont.cosm && rl === 1) ok = true;
+      if (flt.remont.euro && rl >= 2) ok = true;
+      if (!ok) return false;
+    }
+    return true;
+  }
+
+  function badges(i) {
+    if (i.status === 'gone') return '<span class="dbadge gone">снято ' + fmtDate(i.gone_at) + '</span>';
+    var out = '', age = ageDays(i);
+    if (age <= 7) out += '<span class="dbadge new">Новое</span>';
+    else if (age > 60) out += '<span class="dbadge old">висит ' + age + ' дн.</span>';
+    var d = dropOf(i);
+    if (d > 0) out += '<span class="dbadge drop">−' + Math.round(d / 1000) + '</span>';
+    return out;
+  }
+
+  function medianPpm() {
+    if (window.__medPpm) return window.__medPpm;
+    var v = db.items.filter(function (i) { return i.status !== 'gone' && !i.dup; }).map(function (i) { return i.ppm; }).sort(function (a, b) { return a - b; });
+    window.__medPpm = v[Math.floor(v.length / 2)] || 0;
+    return window.__medPpm;
+  }
+
+  function prosCons(i) {
+    var pros = [], cons = [], m = medianPpm();
+    if (i.dist <= 800) pros.push('рядом с пр. Героев, 31');
+    else if (i.dist <= 1500) pros.push('в пешей доступности');
+    else cons.push('далеко от цели');
+
+    if (i.ppm < m * 0.9) pros.push('метр дешевле среднего');
+    else if (i.ppm > m * 1.15) cons.push('метр дороже среднего');
+
+    if (i.area >= 55) pros.push('много места');
+    else if (i.area < 42) cons.push('площадь небольшая');
+
+    var f = floorNum(i), ft = floorsTotal(i);
+    if (f === 1) cons.push('первый этаж');
+    else if (ft && f === ft) cons.push('последний этаж');
+    else if (f > 1) pros.push(f + '-й этаж');
+
+    var rl = i.remont_level;
+    if (rl >= 2) pros.push('хорошая отделка');
+    else if (rl === 0) cons.push('нужен ремонт');
+
+    if (i.year && +i.year >= 2015) pros.push('новый дом');
+    else if (i.year && +i.year < 1980) cons.push('старый фонд');
+
+    var d = dropOf(i);
+    if (d > 0) pros.push('подешевело на ' + Math.round(d / 1000) + ' тыс.');
+
+    if (!i.photos || !i.photos.length) cons.push('нет фотографий');
+    return { pros: pros.slice(0, 4), cons: cons.slice(0, 3) };
+  }
+
+  function hl(text, cls) {
+    return cls ? '<span class="hl ' + cls + '">' + text + '</span>' : text;
+  }
+
+  function cardHtml(i) {
+    var title = (i.rooms ? i.rooms + '-комната, ' : 'Студия, ') + num(i.area, 1) + ' м²';
+    var photos = (i.photos || []).slice(0, 6);
+    var pc = prosCons(i);
+    var rank = parseInt(i._rank, 10) || 999;
+    var boxCls = '';
+
+    var _m = medianPpm();
+    var aCls = i.area >= 55 ? 'g' : (i.area < 42 ? 'y' : '');
+    var pCls = i.ppm < _m * 0.9 ? 'g' : (i.ppm > _m * 1.15 ? 'y' : '');
+    var dCls = i.dist <= 800 ? 'g' : (i.dist > 2000 ? 'y' : '');
+    var areaTxt = hl(num(i.area, 1) + ' м²', aCls);
+    var h = '<article class="card">';
+    if (photos.length) {
+      h += '<div class="cthumbs">';
+      photos.forEach(function (p, k) {
+        h += '<img src="' + p + '" data-k="' + k + '" class="' + (k === 0 ? 'on' : '') + '">';
+      });
+      h += '</div>';
+    }
+    h += '<div class="body">' +
+      '<div class="headrow"><div class="headtext">' +
+      '<h3>' + title.replace(num(i.area, 1) + ' м²', areaTxt) + '</h3>' +
+      '<p class="addr">' + i.addr + '</p>' +
+      '<div class="price">' + num(i.price / 1e6, 2) + ' млн ₽ <span class="ppm">' + hl(Math.round(i.ppm / 1000) + ' тыс. ₽/м²', pCls) + '</span></div>' +
+      '<p class="meta">' + (i.floor ? i.floor + ' этаж · ' : '') + hl(i.walk + ' мин пешком', dCls) + ' · ' + hl(i.dist + ' м', dCls) +
+      (i.floors_total ? ' · ' + i.floors_total + ' этажей в доме' : '') + '</p>' +
+      '</div>' +
+      '<div class="chead-right"><a class="go" href="' + (i.url || '#') + '" target="_blank" rel="noopener">ЦИАН→</a>' +
+      '<div class="scorebox' + boxCls + '"><span class="sbl">Оценка</span><span class="sbv">' + num(i._score || 0, 1) + '</span></div>' +
+      '</div></div>' +
+      (typeof i.remont_level === 'number'
+        ? '<div class="tags"><span class="tag">' + ['Без ремонта', 'Косметический ремонт', 'Евроремонт', 'Дизайнерский ремонт'][i.remont_level] + '</span></div>'
+        : '') +
+      (pc.pros.length ? '<p class="why"><b>Плюсы:</b> ' + pc.pros.join(', ') + '.</p>' : '') +
+      (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(', ') + '.</p>' : '') +
+      '</div></article>';
+    return h;
+  }
+
+  var pvList = [], pvIdx = 0;
+
+  function openPhoto(list, idx) {
+    var v = document.getElementById('pview');
+    var im = document.getElementById('pviewImg');
+    if (!v || !im) return;
+    pvList = list || [];
+    pvIdx = idx || 0;
+    im.src = pvList[pvIdx] || '';
+    v.classList.add('on');
+    try { history.pushState({ pv: 1 }, ''); } catch (e) {}
+  }
+
+  function closePhoto() {
+    var v = document.getElementById('pview');
+    if (v) v.classList.remove('on');
+  }
+
+  function shiftPhoto(d) {
+    if (!pvList.length) return;
+    pvIdx = (pvIdx + d + pvList.length) % pvList.length;
+    var im = document.getElementById('pviewImg');
+    if (im) im.src = pvList[pvIdx];
+  }
+
+  function syncPins() {
+    var want = {};
+    Object.keys(pinned).forEach(function (id) { want[id] = true; });
+    if (selected != null) want[String(selected)] = true;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.m.pin'), function (p) {
+      var id = p.getAttribute('data-id');
+      if (!want[id]) { p.parentNode.removeChild(p); return; }
+      p.classList.toggle('sel', id === String(selected));
+    });
+
+    Object.keys(want).forEach(function (id) {
+      if (document.querySelector('.m.pin[data-id="' + id + '"]')) return;
+      var it = db.items.filter(function (x) { return String(x.id) === id; })[0];
+      if (!it) return;
+      if (window.__addPin) {
+        window.__addPin(id, it._rank, it.lat, it.lon, function (pid) {
+          var p = db.items.filter(function (x) { return String(x.id) === String(pid); })[0];
+          if (p) select(p);
+        });
+      }
+      var el = document.querySelector('.m.pin[data-id="' + id + '"]');
+      if (el) el.classList.toggle('sel', id === String(selected));
+    });
+
+    if (window.__refitPins) window.__refitPins();
+    tiltPins();
+  }
+
+  function tiltPins() {
+    var wrap = document.getElementById("markers");
+    if (!wrap) return;
+    var w = wrap.clientWidth || 1, h = wrap.clientHeight || 1;
+    var pins = Array.prototype.slice.call(wrap.querySelectorAll(".m.pin"));
+    var pts = pins.map(function (p) {
+      return { p: p, x: parseFloat(p.style.left) / 100 * w, y: parseFloat(p.style.top) / 100 * h, seen: false };
+    });
+    pts.forEach(function (a) { a.near = []; });
+    var i, j;
+    for (i = 0; i < pts.length; i++) {
+      for (j = i + 1; j < pts.length; j++) {
+        if (Math.abs(pts[i].x - pts[j].x) < 18 && Math.abs(pts[i].y - pts[j].y) < 30) {
+          pts[i].near.push(j);
+          pts[j].near.push(i);
+        }
+      }
+    }
+    var tilts = [-14, -5, 5, 14, 22, -22];
+    for (i = 0; i < pts.length; i++) {
+      if (pts[i].seen) continue;
+      var stack = [i], cluster = [];
+      pts[i].seen = true;
+      while (stack.length) {
+        var cur = stack.pop();
+        cluster.push(pts[cur]);
+        for (j = 0; j < pts[cur].near.length; j++) {
+          var n = pts[cur].near[j];
+          if (!pts[n].seen) { pts[n].seen = true; stack.push(n); }
+        }
+      }
+      for (j = 0; j < cluster.length; j++) {
+        var o = cluster[j];
+        o.p.style.setProperty("--tilt", (cluster.length > 1 ? (tilts[j] || 0) : 0) + "deg");
+      }
+    }
+  }
+
+  function select(i, noScroll) {
+    if (!i) return;
+    selected = i.id;
+    host.innerHTML = cardHtml(i);
+    var thumbs = host.querySelectorAll('.cthumbs img');
+    if (thumbs.length) {
+      Array.prototype.forEach.call(thumbs, function (t) {
+        t.addEventListener('click', function () {
+          var list = Array.prototype.map.call(thumbs, function (x) { return x.getAttribute('src'); });
+          openPhoto(list, parseInt(t.getAttribute('data-k'), 10) || 0);
+        });
+      });
+    }
+    Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
+      tr.classList.toggle('sel', tr.getAttribute('data-id') === String(i.id));
+    });
+    syncPins();
+  }
+
+  function buildRows(list) {
+    var _any = Object.keys(pinned).length > 0;
+    var _hmap = '<svg viewBox="0 0 18 16" width="18" height="16" aria-hidden="true"><path d="M2 3.2 6.5 1.6l5 1.7L16 1.7v10.9l-4.5 1.6-5-1.7L2 14.1z" fill="none" stroke="#12202c" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.5 1.6v10.6M11.5 3.3v10.6" fill="none" stroke="#12202c" stroke-width="1.2"/></svg>';
+    if (_any) _hmap = '<svg viewBox="0 0 18 16" width="18" height="16" aria-hidden="true"><path d="M2 3.2 6.5 1.6l5 1.7L16 1.7v10.9l-4.5 1.6-5-1.7L2 14.1z" fill="#b6dfa0" stroke="#12202c" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.5 1.6v10.6M11.5 3.3v10.6" fill="none" stroke="#12202c" stroke-width="1.2"/></svg>';
+    var head = '<div class="thead">' +
+      '<span class="cnum"><button id="hmapBtn" class="hmap' + (_any ? ' on' : '') + '">' + _hmap + '</button></span><span class="caddr"></span>' +
+      '<span class="cm2">м²</span><span class="cmln">млн</span><span class="cppm">/м²</span>' +
+      '<span class="cwalk walkh">' + WALK_SVG + '</span></div>';
+    var html = head + '<div class="tbody">';
+    list.forEach(function (i, k) {
+      var rank = parseInt(i._rank, 10) || 999;
+      var cls = 'trow' + (selected === i.id ? ' sel' : '');
+      var isPinned = !!pinned[String(i.id)];
+      var sc = '';
+      var _mm = medianPpm();
+      var aCls = i.area >= 55 ? 'g' : (i.area < 42 ? 'y' : '');
+      var pCls = i.ppm < _mm * 0.9 ? 'g' : (i.ppm > _mm * 1.15 ? 'y' : '');
+      var wCls = i.walk <= 12 ? 'g' : (i.walk >= 30 ? 'y' : '');
+      var parts = [];
+      var bd = badges(i);
+      if (bd) parts.push(bd);
+      parts.push('<b class="tscore' + sc + '">' + num(i._score, 1) + '</b>');
+      var headTxt = parts.join(' ');
+
+      html += '<div class="' + cls + '" data-id="' + i.id + '">' +
+        '<span class="cnum"><button class="mapbtn' + (isPinned ? ' on' : '') + '" data-pin="' + i.id + '">' +
+        (isPinned ? MAP_ON : MAP_OFF) + '<span class="mnum"><b>' + i._rank + '</b></span></button></span>' +
+        '<span class="caddr">' + headTxt + ' <span class="tdot">·</span> ' + i.addr + '</span>' +
+        '<span class="cm2">' + hl(num(i.area, 1), aCls) + '</span>' +
+        '<span class="cmln">' + num(i.price / 1e6, 2) + '</span>' +
+        '<span class="cppm">' + hl(String(Math.round(i.ppm / 1000)), pCls) + '</span>' +
+        '<span class="cwalk">' + hl(String(i.walk), wCls) + '</span></div>';
+    });
+    return html + '</div>';
+  }
+
+  function togglePin(id) {
+    var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+    if (!it) return;
+    if (pinned[String(id)]) {
+      delete pinned[String(id)];
+    } else {
+      pinned[String(id)] = true;
+    }
+    syncPins();
+    render();
+  }
+
+  function render() {
+    var act = ranked(db.items), list;
+    if (fstate.gone) {
+      list = db.items.filter(function (i) { return i.status === 'gone'; });
+      list.sort(function (a, b) { return (b.gone_at || '').localeCompare(a.gone_at || ''); });
+      list.forEach(function (i) { i._rank = '—'; i._score = 0; });
+    } else {
+      list = act;
+      if (fstate.new || fstate.old) {
+        list = list.filter(function (i) {
+          var a = ageDays(i);
+          return (fstate.new && a <= 7) || (fstate.old && a > 60);
+        });
+      }
+    }
+    list = list.filter(passes);
+    table.innerHTML = buildRows(list);
+
+    var active = db.items.filter(function (i) { return i.status !== 'gone' && !i.dup; }).length;
+    var tEl = document.getElementById('dbtitle');
+    var stamp = tEl ? (tEl.getAttribute('data-stamp') || '') : '';
+    document.title = active + ' кв. на ' + stamp + ' МСК';
+
+    Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
+      tr.addEventListener('click', function (e) {
+        if (e.target.closest('.mapbtn')) return;
+        var id = tr.getAttribute('data-id');
+        var it = db.items.filter(function (x) { return String(x.id) === id; })[0];
+        if (it) select(it);
+      });
+    });
+    Array.prototype.forEach.call(table.querySelectorAll('.mapbtn'), function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        togglePin(b.getAttribute('data-pin'));
+      });
+    });
+
+    var hb = document.getElementById('hmapBtn');
+    if (hb) hb.addEventListener('click', function () {
+      if (Object.keys(pinned).length) {
+        pinned = {};
+      } else {
+        ranked(db.items).slice(0, 5).forEach(function (i) { pinned[String(i.id)] = true; });
+      }
+      syncPins();
+      render();
+    });
+
+    if (!selected && list.length) select(list[0], true);
+    else Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
+      tr.classList.toggle('sel', tr.getAttribute('data-id') === String(selected));
+    });
+  }
+
+  function segHtml(kind, key, items, current) {
+    var h = '<div class="seg">';
+    items.forEach(function (it) {
+      var on = String(it.v) === String(current) ? ' on' : '';
+      h += '<button type="button" class="' + on.trim() + '" data-kind="' + kind + '" data-key="' + key + '" data-v="' + it.v + '">' + it.name + '</button>';
+    });
+    return h + '</div>';
+  }
+
+  function buildControls() {
+    var box = document.getElementById('dbw');
+    var html = '';
+    CRITS.forEach(function (c) {
+      html += '<div class="dbline"><div class="dbname">' + c.name + '</div>' + segHtml('w', c.k, LEVELS, levels[c.k]) + '</div>';
+    });
+    html += '<div class="dbline"><div class="dbname">Этаж</div><div class="toggles">' +
+      '<button type="button" class="tgl' + (flt.noFirst ? ' on' : '') + '" data-t="noFirst">Не первый</button>' +
+      '<button type="button" class="tgl' + (flt.noLast ? ' on' : '') + '" data-t="noLast">Не последний</button></div></div>';
+    var rcount = (flt.remont.none ? 1 : 0) + (flt.remont.cosm ? 1 : 0) + (flt.remont.euro ? 1 : 0);
+    html += '<div class="dbline"><div class="dbname">Ремонт</div><div class="toggles">' +
+      '<button type="button" class="tgl' + (flt.remont.none ? ' on' : '') + '" data-r="none">Без ремонта</button>' +
+      '<button type="button" class="tgl' + (flt.remont.cosm ? ' on' : '') + '" data-r="cosm">Косметический</button>' +
+      '<button type="button" class="tgl' + (flt.remont.euro ? ' on' : '') + '" data-r="euro">Евро+</button></div></div>';
+    box.innerHTML = html;
+
+    var rst = box.querySelector('#dbrst');
+    if (rst) rst.addEventListener('click', function () {
+      levels = Object.assign({}, DEFAULTS);
+      flt = { noFirst: false, noLast: false, remont: { none: false, cosm: false, euro: false } };
+      saveL();
+      buildControls();
+      render();
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('.seg button'), function (b) {
+      b.addEventListener('click', function () {
+        var seg = b.parentNode;
+        Array.prototype.forEach.call(seg.querySelectorAll('button'), function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        levels[b.getAttribute('data-key')] = +b.getAttribute('data-v');
+        saveL();
+        render();
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('.tgl[data-t]'), function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-t');
+        flt[t] = !flt[t];
+        b.classList.toggle('on', flt[t]);
+        render();
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('.tgl[data-r]'), function (b) {
+      b.addEventListener('click', function () {
+        var r = b.getAttribute('data-r');
+        flt.remont[r] = !flt.remont[r];
+        buildControls();
+        render();
+      });
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.dbfilters button'), function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      fstate[f] = !fstate[f];
+      b.classList.toggle('on', fstate[f]);
+      render();
+    });
+  });
+
+  var pv = document.getElementById('pview');
+  if (pv) {
+    pv.addEventListener('click', function (e) { if (e.target.id !== 'pviewImg') closePhoto(); });
+    var px0 = 0, py0 = 0;
+    pv.addEventListener('touchstart', function (e) { px0 = e.touches[0].clientX; py0 = e.touches[0].clientY; }, { passive: true });
+    pv.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - px0, dy = e.changedTouches[0].clientY - py0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) shiftPhoto(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    window.addEventListener('popstate', function () {
+      if (pv.classList.contains('on')) closePhoto();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!pv.classList.contains('on')) return;
+      if (e.key === 'ArrowRight') shiftPhoto(1);
+      if (e.key === 'ArrowLeft') shiftPhoto(-1);
+      if (e.key === 'Escape') closePhoto();
+    });
+  }
+
+  var setBtn = document.getElementById('openSet');
+  var drawer = document.getElementById('setDrawer');
+  if (setBtn && drawer) setBtn.addEventListener('click', function () { drawer.classList.add('on'); });
+  var closeSet = document.getElementById('closeSet');
+  if (closeSet && drawer) closeSet.addEventListener('click', function () { drawer.classList.remove('on'); });
+  if (drawer) drawer.addEventListener('click', function (e) { if (e.target === drawer) drawer.classList.remove('on'); });
+
+  var dBtn = document.getElementById('dback');
+  if (dBtn) dBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var sBtn = document.getElementById('dshare');
+  if (sBtn) sBtn.addEventListener('click', function () {
+    var data = { title: document.title, url: location.href };
+    if (navigator.share) { navigator.share(data).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(location.href); }
+  });
+
+  var el = document.getElementById('g31db');
+  if (el) {
+    try { db = JSON.parse(el.textContent); } catch (e) { db = null; }
+  }
+  function autoPinTop() {
+    var act = ranked(db.items).slice(0, 5);
+    act.forEach(function (i) { pinned[String(i.id)] = true; });
+    syncPins();
+    render();
+  }
+
+  if (db) { buildControls(); render(); setTimeout(autoPinTop, 300); }
+})();
+
