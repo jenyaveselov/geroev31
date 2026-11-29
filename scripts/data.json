@@ -125,7 +125,7 @@
    "https://images.cdn-cian.ru/images/3022876886-1.jpg",
    "https://images.cdn-cian.ru/images/3022876878-1.jpg"
   ],
-  "sold": true
+  "sold": false
  },
  {
   "n": 5,
@@ -189,7 +189,7 @@
    "https://images.cdn-cian.ru/images/3012731651-1.jpg",
    "https://images.cdn-cian.ru/images/3012731655-1.jpg"
   ],
-  "sold": true
+  "sold": false
  },
  {
   "n": 7,
@@ -221,7 +221,7 @@
    "https://img.dmclk.ru/s1200x800q80/vitrina/owner/93/d0/93d0cae99e4d4a7caccd959ee0e5161b.jpg",
    "https://img.dmclk.ru/s1200x800q80/vitrina/owner/1d/22/1d22468fb0db411b9d646f3d52e943ea.jpg"
   ],
-  "sold": true
+  "sold": false
  },
  {
   "n": 8,
@@ -285,7 +285,7 @@
    "https://images.cdn-cian.ru/images/2998524868-1.jpg",
    "https://images.cdn-cian.ru/images/2998524883-1.jpg"
   ],
-  "sold": true
+  "sold": false
  },
  {
   "n": 10,
@@ -349,7 +349,7 @@
    "https://images.cdn-cian.ru/images/2967830968-1.jpg",
    "https://images.cdn-cian.ru/images/2967830978-1.jpg"
   ],
-  "sold": true
+  "sold": false
  },
  {
   "n": 12,
@@ -413,7 +413,7 @@
    "https://images.cdn-cian.ru/images/kvartira-sanktpeterburg-ulica-tambasova-3018587641-1.jpg",
    "https://images.cdn-cian.ru/images/kvartira-sanktpeterburg-ulica-tambasova-3018582409-1.jpg"
   ],
-  "sold": true
+  "sold": false
  },
  {
   "n": 14,
@@ -445,7 +445,7 @@
    "https://img.dmclk.ru/s1200x800q80/vitrina/owner/dd/eb/ddeb2b577e5d463db176a6dc501766f0.jpg",
    "https://img.dmclk.ru/s1200x800q80/vitrina/owner/a5/af/a5afe83548134b4faab9c2e603aae7c9.jpg"
   ],
-  "sold": true
+  "sold": false
  },
  {
   "n": 15,
