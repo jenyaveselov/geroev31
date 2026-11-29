@@ -400,6 +400,9 @@ html{overflow-anchor:none}
 #cardHost .meta{margin-bottom:3px}
 #cardHost .why{margin-bottom:5px}
 #cardHost .card .body{padding-bottom:5px}
+.dblist .trow.sel .mnum b{color:#12202c}
+.dblist .trow.sel .mapbtn .mnum{background:#4a90d9}
+.dblist .trow.sel .mapbtn .mnum{background:#4a90d9!important}
 </style>
 <span id="dbtitle" data-stamp="28.11 12:42" hidden></span>
 <button id="openSet" class="setbtn" aria-label="Настройки"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3v18M12 3v18M18 3v18"/></g><g fill="#12202c" stroke="currentColor" stroke-width="2"><circle cx="6" cy="16" r="2.4"/><circle cx="12" cy="7" r="2.4"/><circle cx="18" cy="13" r="2.4"/></g></svg></button>
@@ -636,6 +639,34 @@ html{overflow-anchor:none}
     if (im) im.src = pvList[pvIdx];
   }
 
+  function syncPins() {
+    var want = {};
+    Object.keys(pinned).forEach(function (id) { want[id] = true; });
+    if (selected != null) want[String(selected)] = true;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.m.pin'), function (p) {
+      var id = p.getAttribute('data-id');
+      if (!want[id]) { p.parentNode.removeChild(p); return; }
+      p.classList.toggle('sel', id === String(selected));
+    });
+
+    Object.keys(want).forEach(function (id) {
+      if (document.querySelector('.m.pin[data-id="' + id + '"]')) return;
+      var it = db.items.filter(function (x) { return String(x.id) === id; })[0];
+      if (!it) return;
+      if (window.__addPin) {
+        window.__addPin(id, it._rank, it.lat, it.lon, function (pid) {
+          var p = db.items.filter(function (x) { return String(x.id) === String(pid); })[0];
+          if (p) select(p);
+        });
+      }
+      var el = document.querySelector('.m.pin[data-id="' + id + '"]');
+      if (el) el.classList.toggle('sel', id === String(selected));
+    });
+
+    if (window.__refitPins) window.__refitPins();
+  }
+
   function select(i, noScroll) {
     if (!i) return;
     selected = i.id;
@@ -652,10 +683,7 @@ html{overflow-anchor:none}
     Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
       tr.classList.toggle('sel', tr.getAttribute('data-id') === String(i.id));
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.m.pin'), function (p) {
-      p.classList.toggle('sel', p.getAttribute('data-id') === String(i.id));
-    });
-
+    syncPins();
   }
 
   function buildRows(list) {
@@ -696,17 +724,10 @@ html{overflow-anchor:none}
     if (!it) return;
     if (pinned[String(id)]) {
       delete pinned[String(id)];
-      if (window.__removePin) window.__removePin(String(id));
     } else {
       pinned[String(id)] = true;
-      if (window.__addPin) {
-        window.__addPin(String(id), it._rank, it.lat, it.lon, function (pid) {
-          var p = db.items.filter(function (x) { return String(x.id) === String(pid); })[0];
-          if (p) select(p);
-        });
-      }
     }
-    if (window.__refitPins) window.__refitPins();
+    syncPins();
     render();
   }
 
@@ -866,20 +887,8 @@ html{overflow-anchor:none}
   }
   function autoPinTop() {
     var act = ranked(db.items).slice(0, 5);
-    act.forEach(function (i) {
-      if (pinned[String(i.id)]) return;
-      pinned[String(i.id)] = true;
-      if (window.__addPin) {
-        window.__addPin(String(i.id), i._rank, i.lat, i.lon, function (pid) {
-          var p = db.items.filter(function (x) { return String(x.id) === String(pid); })[0];
-          if (p) select(p);
-        });
-      }
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('.m.pin'), function (p) {
-      p.classList.toggle('sel', p.getAttribute('data-id') === String(selected));
-    });
-    if (window.__refitPins) window.__refitPins();
+    act.forEach(function (i) { pinned[String(i.id)] = true; });
+    syncPins();
     render();
   }
 
