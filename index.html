@@ -330,6 +330,9 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 .mapbtn{width:51px;height:51px}
 .mapbtn i{width:51px;height:51px}
 .dblist .cnum{width:61px}
+.scorebox{background:transparent!important}
+.scorebox .sbv,.scorebox .sbl{color:#12202c!important}
+.tscore{color:#12202c!important}
 </style>
 <div class="dbtop">
   <span id="dbtitle" data-stamp="28.11 12:42" hidden></span>
@@ -500,7 +503,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
     var photos = (i.photos || []).slice(0, 6);
     var pc = prosCons(i);
     var rank = parseInt(i._rank, 10) || 999;
-    var boxCls = rank <= 10 ? ' green' : '';
+    var boxCls = '';
 
     var h = '<article class="card">';
     if (photos.length) {
@@ -586,7 +589,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
       var rank = parseInt(i._rank, 10) || 999;
       var cls = 'trow' + (selected === i.id ? ' sel' : '');
       var isPinned = !!pinned[String(i.id)];
-      var sc = rank <= 10 ? ' green' : '';
+      var sc = '';
       var parts = [];
       parts.push('<b class="tnum">' + i._rank + '</b>');
       var bd = badges(i);
