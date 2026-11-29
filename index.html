@@ -323,11 +323,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 .dblist .cnum{width:78px}
 </style>
 <div class="dbtop">
-  <div class="dbtopbar">
-    <button class="dicon" id="dback" aria-label="наверх">&#8592;</button>
-    <span id="dbtitle" data-stamp="28.11 12:42" hidden></span>
-    <button class="dicon" id="dshare" aria-label="поделиться">&#8599;</button>
-  </div>
+  <span id="dbtitle" data-stamp="28.11 12:42" hidden></span>
   <div class="dbfilters">
     <button data-f="new">Новые</button>
     <button data-f="old">Долго висят</button>
@@ -687,7 +683,6 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
       '<button type="button" class="tgl' + (flt.remont.none ? ' on' : '') + '" data-r="none">Без ремонта</button>' +
       '<button type="button" class="tgl' + (flt.remont.cosm ? ' on' : '') + '" data-r="cosm">Косметический</button>' +
       '<button type="button" class="tgl' + (flt.remont.euro ? ' on' : '') + '" data-r="euro">Евро+</button></div></div>';
-    html += '<button id="dbrst" class="dbrst">Сбросить</button>';
     box.innerHTML = html;
 
     var rst = box.querySelector('#dbrst');
