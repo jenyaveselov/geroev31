@@ -93,7 +93,7 @@ def main():
     if os.path.exists(_dbp):
         _dbd = json.load(open(_dbp, encoding="utf-8"))
         _dbm = {str(i["id"]): i for i in _dbd.get("items", [])}
-    _act = [i for i in _dbm.values() if i.get("status") != "gone" and i.get("lat")]
+    _act = [i for i in _dbm.values() if i.get("status") != "gone" and not i.get("dup") and i.get("lat")]
     map_items = []
     if _act:
         def _nrm(vals):
@@ -277,7 +277,7 @@ def main():
         "pts": [{"lat": i["lat"], "lon": i["lon"]} for i in _act],
     }
 
-    _n_active = sum(1 for i in _dbm.values() if i.get("status") != "gone")
+    _n_active = sum(1 for i in _dbm.values() if i.get("status") != "gone" and not i.get("dup"))
     import re as _re
     tpl = open(TPL, encoding="utf-8").read()
     sc = os.path.dirname(TPL)
