@@ -363,7 +363,7 @@
     var head = '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + (_any ? ' on' : '') + '">' + _hmap + '</button></span><span class="caddr"></span>' +
       '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn l' + levels.dist + '" aria-label="важность близости">' + WALK_SVG + '</button></span>' +
-      '<span class="cm2">м²</span><span class="cmln">млн</span><span class="cppm">/м²</span></div>';
+      '<span class="cm2"><span class="m2m">м</span><sup class="m2s">2</sup></span><span class="cmln">млн</span><span class="cppm">/м²</span></div>';
     var html = head + '<div class="tbody">';
     list.forEach(function (i, k) {
       var rank = parseInt(i._rank, 10) || 999;
