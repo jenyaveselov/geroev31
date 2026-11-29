@@ -321,7 +321,6 @@
       '<div class="dhead">' +
         '<div class="dprice">' + num(i.price / 1e6, 2) + ' млн ₽ <span class="ppm">' +
           hl(Math.round(i.ppm / 1000) + " тыс. ₽/м²", pCls) + "</span></div>" +
-        '<div class="dscore"><span class="sbl">Оценка</span><span class="sbv">' + num(i._score, 1) + "</span></div>" +
       '</div>' +
       '<p class="meta">' + (i.floor ? i.floor + " этаж · " : "") + hl(i.walk + " мин пешком", dCls) +
         " · " + hl(i.dist + " м", dCls) + (i.floors_total ? " · " + i.floors_total + " этажей" : "") + "</p>" +
