@@ -317,8 +317,13 @@
       ? ["Без ремонта", "Косметический ремонт", "Евроремонт", "Дизайнерский ремонт"][i.remont_level]
       : "";
     var ph = (i.photos || []).slice(0, 10);
-    var h = '<div class="dblock">' +
-      '<div class="dhead">' +
+    var h = '<div class="dblock">';
+    if (ph.length) {
+      h += '<div class="cthumbs dthumbs">' + ph.map(function (p, k) {
+        return '<img src="' + p + '" data-k="' + k + '" class="' + (k === 0 ? "on" : "") + '">';
+      }).join("") + "</div>";
+    }
+    h += '<div class="dhead">' +
         '<div class="dprice">' + num(i.price / 1e6, 2) + ' млн ₽ <span class="ppm">' +
           hl(Math.round(i.ppm / 1000) + " тыс. ₽/м²", pCls) + "</span></div>" +
       '</div>' +
@@ -330,9 +335,6 @@
         (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(", ") + ".</p>" : "") +
       "</div>" +
       '<a class="go" href="' + (i.url || "#") + '" target="_blank" rel="noopener">ЦИАН→</a>' +
-      (ph.length ? '<div class="cthumbs dthumbs">' + ph.map(function (p, k) {
-        return '<img src="' + p + '" data-k="' + k + '" class="' + (k === 0 ? "on" : "") + '">';
-      }).join("") + "</div>" : "") +
       "</div>";
     return h;
   }
