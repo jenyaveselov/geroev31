@@ -537,7 +537,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
         ? '<div class="tags"><span class="tag">' + ['Без ремонта', 'Косметический ремонт', 'Евроремонт', 'Дизайнерский ремонт'][i.remont_level] + '</span></div>'
         : '') +
       (pc.pros.length ? '<p class="why"><b>Плюсы:</b> ' + pc.pros.join(', ') + '.</p>' : '') +
-      '<p class="why"><b>Минусы:</b> ' + (pc.cons.length ? pc.cons.join(', ') + '.' : 'не выявлены.') + '</p>' +
+      (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(', ') + '.</p>' : '') +
       '</div></article>';
     return h;
   }
