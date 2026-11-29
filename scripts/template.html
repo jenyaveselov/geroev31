@@ -18,6 +18,12 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#12202
 .ring{display:none}
 .m{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#fff;color:#12202c;
    font:700 13px/1 "Segoe UI",Arial;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);cursor:pointer;padding:0}
+
+.m.pin{width:34px;height:34px;background:#b6dfa0;border:2.5px solid #12202c;border-radius:50% 50% 50% 0;
+  transform:translate(-50%,-72%) rotate(-45deg);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.m.pin .pnum{display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+  transform:rotate(45deg);font:700 13px "Segoe UI",Arial;color:#fff}
+
 .m.on{background:#12202c;color:#fff;width:34px;height:34px;font-size:20px;transform:translate(-50%,-50%) scale(1.22);z-index:3}
 .target{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:#e34b4b;border:3px solid #fff;pointer-events:none}
 .badge{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.94);border-radius:999px;padding:5px 10px;
@@ -186,7 +192,7 @@ window.__addPin = function (id, n, lat, lon, onClick) {
   b.setAttribute('data-lon', lon);
   b.style.left = p.x + '%';
   b.style.top = p.y + '%';
-  b.textContent = n;
+  b.innerHTML = '<span class="pnum">' + n + '</span>';
   b.addEventListener('click', function (e) { e.stopPropagation(); if (onClick) onClick(id); });
   document.getElementById('markers').appendChild(b);
   return b;
