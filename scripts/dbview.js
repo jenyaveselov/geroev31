@@ -228,10 +228,7 @@
       var it = db.items.filter(function (x) { return String(x.id) === id; })[0];
       if (!it) return;
       if (window.__addPin) {
-        window.__addPin(id, it._rank, it.lat, it.lon, function (pid) {
-          var p = db.items.filter(function (x) { return String(x.id) === String(pid); })[0];
-          if (p) select(p);
-        });
+        window.__addPin(id, it._rank, it.lat, it.lon, onPinClick);
       }
       var el = document.querySelector('.m.pin[data-id="' + id + '"]');
       if (el) el.classList.toggle('sel', id === String(selected));
@@ -253,13 +250,12 @@
     var i, j;
     for (i = 0; i < pts.length; i++) {
       for (j = i + 1; j < pts.length; j++) {
-        if (Math.abs(pts[i].x - pts[j].x) < 18 && Math.abs(pts[i].y - pts[j].y) < 30) {
+        if (Math.abs(pts[i].x - pts[j].x) < 12 && Math.abs(pts[i].y - pts[j].y) < 22) {
           pts[i].near.push(j);
           pts[j].near.push(i);
         }
       }
     }
-    var tilts = [-14, -5, 5, 14, 22, -22];
     for (i = 0; i < pts.length; i++) {
       if (pts[i].seen) continue;
       var stack = [i], cluster = [];
@@ -272,11 +268,31 @@
           if (!pts[n].seen) { pts[n].seen = true; stack.push(n); }
         }
       }
-      for (j = 0; j < cluster.length; j++) {
+      cluster.sort(function (a, b) { return a.x - b.x; });
+      var n = cluster.length;
+      for (j = 0; j < n; j++) {
         var o = cluster[j];
-        o.p.style.setProperty("--tilt", (cluster.length > 1 ? (tilts[j] || 0) : 0) + "deg");
+        var tilt = n > 1 ? (j - (n - 1) / 2) * 6 : 0;
+        o.p.style.setProperty("--tilt", tilt + "deg");
+        var _isSel = String(o.p.getAttribute("data-id")) === String(selected);
+        o.p.style.zIndex = _isSel ? "9" : String(2 + j);
+        o.p.__cluster = cluster.map(function (z) { return z.p; });
       }
+      if (n === 1) cluster[0].p.__cluster = [cluster[0].p];
     }
+  }
+
+  function onPinClick(id) {
+    var pin = document.querySelector('.m.pin[data-id="' + id + '"]');
+    var cluster = (pin && pin.__cluster) ? pin.__cluster : (pin ? [pin] : []);
+    if (!cluster.length) return;
+    var idx = -1, k;
+    for (k = 0; k < cluster.length; k++) {
+      if (String(cluster[k].getAttribute("data-id")) === String(selected)) { idx = k; break; }
+    }
+    var next = idx >= 0 ? cluster[(idx + 1) % cluster.length] : cluster[cluster.length - 1];
+    var it = db.items.filter(function (x) { return String(x.id) === next.getAttribute("data-id"); })[0];
+    if (it) select(it);
   }
 
   function photosBlock(i) {
@@ -298,7 +314,7 @@
       ? ["Без ремонта", "Косметический ремонт", "Евроремонт", "Дизайнерский ремонт"][i.remont_level]
       : "";
     return '<div class="dblock">' +
-      '<div class="dhead"><div class="dprice">' + num(i.price / 1e6, 2) + " млн ₽ <span class=\"ppm\">" +
+      '<div class="dhead"><div class="dprice">' + num(i.price / 1e6, 2) + ' млн ₽ <span class="ppm">' +
       hl(Math.round(i.ppm / 1000) + " тыс. ₽/м²", pCls) + "</span></div>" +
       '<div class="scorebox"><span class="sbl">Оценка</span><span class="sbv">' + num(i._score, 1) + "</span></div></div>" +
       '<p class="meta">' + (i.floor ? i.floor + " этаж · " : "") + hl(i.walk + " мин пешком", dCls) +
