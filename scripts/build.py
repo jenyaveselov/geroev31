@@ -277,6 +277,8 @@ def main():
         "pts": [{"lat": i["lat"], "lon": i["lon"]} for i in _act],
     }
 
+    _n_active = sum(1 for i in _dbm.values() if i.get("status") != "gone")
+    import re as _re
     tpl = open(TPL, encoding="utf-8").read()
     sc = os.path.dirname(TPL)
     dbv = open(os.path.join(sc, "dbview.html"), encoding="utf-8").read()
@@ -287,6 +289,8 @@ def main():
     _parts = dbv.split("<!--SPLIT-->")
     tpl = tpl.replace("__DBTOP__", _parts[0])
     tpl = tpl.replace("__DBBOTTOM__", _parts[1] if len(_parts) > 1 else "")
+    _pretty = f"{_n_active} кв. на {stamp} МСК"
+    tpl = _re.sub(r"<title>.*?</title>", f"<title>{_pretty}</title>", tpl, flags=_re.S)
     html = (tpl
             .replace("__MAPURL__", map_url)
             .replace("__MARKERS__", "".join(marks))
