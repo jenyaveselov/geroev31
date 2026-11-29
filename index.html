@@ -364,6 +364,12 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 
 .mnum{width:28px;height:28px}
 .mapbtn.on .mnum b{color:#12202c}
+
+.hl{display:inline-block;border-radius:9px;padding:0 6px;line-height:1.35}
+.hl.g{background:#cdecc0}
+.hl.y{background:#fbe7a1}
+.chead-right .scorebox{position:relative;top:-10px}
+.m.pin .pnum{color:#12202c}
 </style>
 <div class="dbtop">
   <span id="dbtitle" data-stamp="28.11 12:42" hidden></span>
@@ -529,6 +535,10 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
     return { pros: pros.slice(0, 4), cons: cons.slice(0, 3) };
   }
 
+  function hl(text, cls) {
+    return cls ? '<span class="hl ' + cls + '">' + text + '</span>' : text;
+  }
+
   function cardHtml(i) {
     var title = (i.rooms ? i.rooms + '-комната, ' : 'Студия, ') + num(i.area, 1) + ' м²';
     var photos = (i.photos || []).slice(0, 6);
@@ -536,6 +546,11 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
     var rank = parseInt(i._rank, 10) || 999;
     var boxCls = '';
 
+    var _m = medianPpm();
+    var aCls = i.area >= 55 ? 'g' : (i.area < 42 ? 'y' : '');
+    var pCls = i.ppm < _m * 0.9 ? 'g' : (i.ppm > _m * 1.15 ? 'y' : '');
+    var dCls = i.dist <= 800 ? 'g' : (i.dist > 2000 ? 'y' : '');
+    var areaTxt = hl(num(i.area, 1) + ' м²', aCls);
     var h = '<article class="card">';
     if (photos.length) {
       h += '<div class="cthumbs">';
@@ -546,10 +561,10 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
     }
     h += '<div class="body">' +
       '<div class="headrow"><div class="headtext">' +
-      '<h3>' + title + '</h3>' +
+      '<h3>' + title.replace(num(i.area, 1) + ' м²', areaTxt) + '</h3>' +
       '<p class="addr">' + i.addr + '</p>' +
-      '<div class="price">' + num(i.price / 1e6, 2) + ' млн ₽ <span class="ppm">' + Math.round(i.ppm / 1000) + ' тыс. ₽/м²</span></div>' +
-      '<p class="meta">' + (i.floor ? i.floor + ' этаж · ' : '') + i.walk + ' мин пешком · ' + i.dist + ' м' +
+      '<div class="price">' + num(i.price / 1e6, 2) + ' млн ₽ <span class="ppm">' + hl(Math.round(i.ppm / 1000) + ' тыс. ₽/м²', pCls) + '</span></div>' +
+      '<p class="meta">' + (i.floor ? i.floor + ' этаж · ' : '') + hl(i.walk + ' мин пешком', dCls) + ' · ' + hl(i.dist + ' м', dCls) +
       (i.floors_total ? ' · ' + i.floors_total + ' этажей в доме' : '') + '</p>' +
       '</div>' +
       '<div class="chead-right"><a class="go" href="' + (i.url || '#') + '" target="_blank" rel="noopener">ЦИАН→</a>' +
