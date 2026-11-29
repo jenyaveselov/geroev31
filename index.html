@@ -371,6 +371,9 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 .chead-right .scorebox{position:relative;top:-10px}
 .m.pin .pnum{color:#12202c}
 .mnum{top:calc(50% + 2.5px)}
+
+html{overflow-anchor:none}
+#cardHost{min-height:330px}
 </style>
 <div class="dbtop">
   <span id="dbtitle" data-stamp="28.11 12:42" hidden></span>
@@ -621,9 +624,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
     Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
       tr.classList.toggle('sel', tr.getAttribute('data-id') === String(i.id));
     });
-    if (!noScroll) {
-      try { host.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { host.scrollIntoView(); }
-    }
+
   }
 
   function buildRows(list) {
