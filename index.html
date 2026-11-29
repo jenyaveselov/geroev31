@@ -484,6 +484,7 @@ html{overflow-anchor:none}
 .setbtn{background:transparent;border:0;box-shadow:none}
 .setbtn svg circle{fill:#fff!important}
 .dblist .trow.sel{border-bottom:0}
+.dblist .thead .ccur{font-size:20px;font-weight:700;color:#12202c;line-height:1}
 </style>
 <span id="dbtitle" data-stamp="28.11 12:42" hidden></span>
 <button id="openSet" class="setbtn" aria-label="Настройки"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5.5 3v18M12 3v18M18.5 3v18"/></g><g fill="#b6dfa0" stroke="currentColor" stroke-width="1.95"><circle cx="5.5" cy="16" r="2.6"/><circle cx="12" cy="7" r="2.6"/><circle cx="18.5" cy="13" r="2.6"/></g></svg></button>
@@ -870,7 +871,7 @@ window.ICONS={"equalizer": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\
     var head = '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + (_any ? ' on' : '') + '">' + _hmap + '</button></span><span class="caddr"></span>' +
       '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn l' + levels.dist + '" aria-label="важность близости">' + WALK_SVG + '</button></span>' +
-      '<span class="cm2"><span class="m2m">м</span><sup class="m2s">2</sup></span><span class="cmln">млн</span><span class="cppm">/м²</span></div>';
+      '<span class="cm2"><span class="m2m">м</span><sup class="m2s">2</sup></span><span class="cmln ccur">₽</span><span class="cppm">/м²</span></div>';
     var html = head + '<div class="tbody">';
     list.forEach(function (i, k) {
       var rank = parseInt(i._rank, 10) || 999;
