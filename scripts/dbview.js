@@ -18,7 +18,7 @@
 
   var db = null, levels = loadL(), selected = null;
   var flt = { noFirst: false, noLast: false, remont: { none: false, cosm: false, euro: false } };
-  var fstate = { new: false, old: false, gone: false };
+  var fstate = { new: false, old: false, gone: false, own: false };
   var pinned = {};
   var table = document.getElementById('dbtable');
   var host = document.getElementById('cardHost');
@@ -93,6 +93,8 @@
     var out = '', age = ageDays(i);
     if (age <= 7) out += '<span class="dbadge new">Новое</span>';
     else if (age > 60) out += '<span class="dbadge old">висит ' + age + ' дн.</span>';
+    if (i.src === 'avito') out += '<span class="dbadge own">Авито</span>';
+    else if (i.src === 'manual') out += '<span class="dbadge own">вручную</span>';
     var d = dropOf(i);
     if (d > 0) out += '<span class="dbadge drop">−' + Math.round(d / 1000) + '</span>';
     return out;
@@ -404,7 +406,10 @@
       list.forEach(function (i) { i._rank = '—'; i._score = 0; });
     } else {
       list = act;
-      if (fstate.new || fstate.old) {
+      if (fstate.own) {
+      list = list.filter(function (i) { return i.src === 'avito' || i.src === 'manual'; });
+    }
+    if (fstate.new || fstate.old) {
         list = list.filter(function (i) {
           var a = ageDays(i);
           return (fstate.new && a <= 7) || (fstate.old && a > 60);
