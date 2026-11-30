@@ -33,6 +33,7 @@ jobs:
             echo "no changes"
           else
             git commit -m "auto: обновление цен $(date -u +%F)"
+            git pull --rebase --autostash origin main || true
             git push
           fi
       - name: Telegram digest
