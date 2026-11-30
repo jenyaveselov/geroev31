@@ -85,6 +85,32 @@ def load_json(path, default):
         return default
 
 
+def _normalize_walker(svg):
+    """Если положили простой SVG без уровней заливки — оборачиваем в них сами."""
+    if "wf1" in svg:
+        return svg
+    m = re.search(r'd="([^"]+)"', svg)
+    vb = re.search(r'viewBox="([^"]+)"', svg)
+    if not m or not vb:
+        return svg
+    d = m.group(1)
+    try:
+        _, _, w, h = [float(x) for x in vb.group(1).replace(",", " ").split()]
+    except Exception:
+        return svg
+    mid = h * 0.40
+    low = h * 0.62
+    fills = ('<g clip-path="url(#wclip)">'
+             f'<rect class="wf3" x="0" y="0" width="{w:g}" height="{h:g}"/>'
+             f'<rect class="wf2" x="0" y="{mid:g}" width="{w:g}" height="{h-mid:g}"/>'
+             f'<rect class="wf1" x="0" y="{low:g}" width="{w:g}" height="{h-low:g}"/>'
+             '</g>')
+    return ('<svg viewBox="0 0 %g %g" aria-hidden="true">'
+            '<defs><clipPath id="wclip"><path d="%s"/></clipPath></defs>%s'
+            '<path d="%s" fill="none" stroke="#12202c" stroke-width="%g"/></svg>'
+            ) % (w, h, d, fills, d, max(2.0, h / 26.0))
+
+
 def main():
     fast = "--fast" in sys.argv[1:]
     cards = load_json(DATA, [])
@@ -292,6 +318,8 @@ def main():
         for _n in sorted(os.listdir(_icdir)):
             if _n.endswith(".svg"):
                 _icons[_n[:-4]] = open(os.path.join(_icdir, _n), encoding="utf-8").read()
+    if "walker" in _icons:
+        _icons["walker"] = _normalize_walker(_icons["walker"])
     dbv = dbv.replace("__ICON_EQ__", _icons.get("equalizer", ""))
     icons_js = "window.ICONS=" + json.dumps(_icons, ensure_ascii=False) + ";\n"
     dbjs = icons_js + dbjs
