@@ -32,5 +32,6 @@ jobs:
             echo "no changes"
           else
             git commit -m "icons: пересборка $(date -u +%F)"
+            git pull --rebase --autostash origin main || true
             git push
           fi
