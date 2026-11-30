@@ -284,7 +284,9 @@ def main():
     dbv = open(os.path.join(sc, "dbview.html"), encoding="utf-8").read()
     dbjs = open(os.path.join(sc, "dbview.js"), encoding="utf-8").read()
     dbjson = open(os.path.join(sc, "db.json"), encoding="utf-8").read()
-    _icdir = os.path.join(sc, "icons")
+    _icdir = os.path.join(os.path.dirname(sc), "icons")
+    if not os.path.isdir(_icdir):
+        _icdir = os.path.join(sc, "icons")
     _icons = {}
     if os.path.isdir(_icdir):
         for _n in sorted(os.listdir(_icdir)):
