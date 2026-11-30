@@ -320,8 +320,7 @@ def main():
         for _n in sorted(os.listdir(_icdir)):
             if _n.endswith(".svg"):
                 _icons[_n[:-4]] = open(os.path.join(_icdir, _n), encoding="utf-8").read()
-    if "walker" in _icons:
-        _icons["walker"] = _normalize_walker(_icons["walker"])
+    # пешеход вставляется как есть, без авто-обводки и уровней заливки
     dbv = dbv.replace("__ICON_EQ__", _icons.get("equalizer", ""))
     icons_js = "window.ICONS=" + json.dumps(_icons, ensure_ascii=False) + ";\n"
     dbjs = icons_js + dbjs
