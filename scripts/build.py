@@ -327,6 +327,16 @@ def main():
             '.c svg{width:96px;height:96px}.n{margin-top:10px;font-weight:600}.f{color:#7b8894;font-size:12px;margin-top:4px}</style>'
             '<h1>Иконки проекта</h1><div class="grid">' + _cells + '</div>')
     open(os.path.join(os.path.dirname(OUT), "icons.html"), "w", encoding="utf-8").write(_gal)
+
+    _man = {}
+    _mp = os.path.join(_icdir, "manifest.json")
+    if os.path.isfile(_mp):
+        with open(_mp, encoding="utf-8") as _f:
+            _man = json.load(_f)
+    _lt = open(os.path.join(sc, "lab_template.html"), encoding="utf-8").read()
+    _lab = (_lt.replace("__ICONS__", json.dumps(_icons, ensure_ascii=False))
+               .replace("__MANIFEST__", json.dumps(_man, ensure_ascii=False)))
+    open(os.path.join(os.path.dirname(OUT), "lab.html"), "w", encoding="utf-8").write(_lab)
     if not fast:
         json.dump(cards, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         json.dump({"ts": stamp, "prices": {c["pid"]: c["price"] for c in cards}}, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
