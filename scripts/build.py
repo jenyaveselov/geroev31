@@ -89,7 +89,9 @@ def _normalize_walker(svg):
     """Если положили простой SVG без уровней заливки — оборачиваем в них сами."""
     if "wf1" in svg:
         return svg
-    m = re.search(r'd="([^"]+)"', svg)
+    if "<path" not in svg:
+        return svg
+    m = re.search(r'<path\b[^>]*?\bd="([^"]+)"', svg)
     vb = re.search(r'viewBox="([^"]+)"', svg)
     if not m or not vb:
         return svg
