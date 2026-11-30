@@ -355,7 +355,7 @@
     if (_any) _hmap = '<svg viewBox="0 0 18 16" width="18" height="16" aria-hidden="true"><path d="M2 3.2 6.5 1.6l5 1.7L16 1.7v10.9l-4.5 1.6-5-1.7L2 14.1z" fill="#b6dfa0" stroke="#12202c" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5 1.6v10.6M11.5 3.3v10.6" fill="none" stroke="#12202c" stroke-width="1.2"/></svg>';
     var head = '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + (_any ? ' on' : '') + '">' + _hmap + '</button></span><span class="caddr"></span>' +
-      '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn l' + levels.dist + '" aria-label="важность близости">' + WALK_SVG + '</button></span>' +
+      '<span class="cwalk walkh">' + WALK_SVG + '</span>' +
       '<span class="cm2"><span class="m2m">м</span><sup class="m2s">2</sup></span><span class="cmln ccur">₽</span><span class="cppm">/м²</span></div>';
     var html = head + '<div class="tbody">';
     list.forEach(function (i, k) {
@@ -445,14 +445,6 @@
         e.stopPropagation();
         togglePin(b.getAttribute('data-pin'));
       });
-    });
-
-    var wb = document.getElementById('walkBtn');
-    if (wb) wb.addEventListener('click', function () {
-      levels.dist = (levels.dist + 1) % 4;
-      saveL();
-      buildControls();
-      render();
     });
 
     var hb = document.getElementById('hmapBtn');
