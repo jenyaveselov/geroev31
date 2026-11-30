@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Мастерская иконок</title>
+<style>
+:root{--ink:#12202c;--muted:#7b8894;--bg:#f6f8fa;--card:#fff;--line:#e6ecf2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",Arial,sans-serif;padding:22px}
+h1{font-size:19px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+code{background:#eef3f7;border-radius:5px;padding:1px 5px;font-size:12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.bar b{font-size:12px;color:var(--muted);font-weight:600}
+.bar button,.states button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 10px;font:600 12px "Segoe UI";cursor:pointer;color:var(--ink)}
+.bar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mock{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 18px}
+.mock .row{display:flex;align-items:center;gap:18px}
+.mock .sep{width:1px;height:28px;background:var(--line)}
+.mock .m2{font-size:20px;font-weight:500}
+.mock .m2 sup{font-size:12px;font-weight:900;vertical-align:8px}
+.mock .rub{font-size:20px;font-weight:700}
+.mock .cap{color:var(--muted);font-size:12px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 2px;font-size:15px}
+.card .f{color:var(--muted);font-size:12px;margin:0 0 8px}
+.card .d{margin:0 0 10px;color:#3b4b57;font-size:12.5px}
+.stage{display:flex;align-items:center;justify-content:center;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:14px;min-height:120px}
+.stage.dark{background:#12202c;border-color:#26323c}
+.stage.gray{background:#e6e9ec}
+.states{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.states button.on{background:#b6dfa0;border-color:#9fcb86}
+.copy{margin-top:10px;border:0;background:#eef3f7;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;color:var(--ink)}
+.stage svg{display:block}
+.stage.st.l1 .wf1{fill:#f6d365}
+.stage.st.l2 .wf2{fill:#b6dfa0}
+.stage.st.l3 .wf3{fill:#b6dfa0}
+.stage.st svg rect{stroke:none}
+</style>
+
+<h1>Мастерская иконок</h1>
+<p class="sub">Все иконки проекта: размеры, фоны, состояния и мокап шапки. Исходники — в <code>scripts/icons/*.svg</code>.</p>
+
+<div class="bar">
+  <b>Размер</b>
+  <button data-size="16">16</button>
+  <button data-size="24">24</button>
+  <button data-size="33" class="on">33</button>
+  <button data-size="48">48</button>
+  <button data-size="96">96</button>
+</div>
+<div class="bar">
+  <b>Фон</b>
+  <button data-bg="light" class="on">белый</button>
+  <button data-bg="gray">серый</button>
+  <button data-bg="dark">тёмный</button>
+</div>
+
+<div class="mock">
+  <div class="row" id="mockRow"></div>
+  <div class="cap">Так выглядит шапка таблицы: миникарта → эквалайзер → пешеход → м² → ₽ (1:1)</div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>window.LAB_ICONS = __ICONS__; window.LAB_MANIFEST = __MANIFEST__;</script>
+<script>
+var ICONS = window.LAB_ICONS || {};
+var MAN = window.LAB_MANIFEST || {};
+var SIZE = 33, BG = 'light';
+
+function el(html) {
+  var d = document.createElement('div');
+  d.innerHTML = html.trim();
+  return d.firstElementChild;
+}
+function sized(html, px) {
+  var box = el('<div>' + html + '</div>');
+  var s = box.querySelector('svg');
+  if (s) { s.style.width = px + 'px'; s.style.height = px + 'px'; }
+  return box;
+}
+
+function buildMock() {
+  var r = document.getElementById('mockRow');
+  r.innerHTML = '';
+  var items = [
+    sized(ICONS.minimap || '', 26),
+    sized(ICONS.equalizer || '', 28),
+    sized(ICONS.walker || '', 33),
+    el('<div class="m2">м<sup>2</sup></div>'),
+    el('<div class="rub">₽</div>')
+  ];
+  items.forEach(function (n, i) {
+    if (i) r.appendChild(el('<div class="sep"></div>'));
+    r.appendChild(n);
+  });
+}
+
+function buildCard(id) {
+  var m = MAN[id] || { title: id, desc: '', file: 'icons/' + id + '.svg', states: [], stateNames: [] };
+  var card = el('<div class="card"><h3>' + m.title + '</h3><p class="f">' + (m.file || '') +
+    '</p><p class="d">' + (m.desc || '') + '</p><div class="stage st"></div>' +
+    '<div class="states"></div><button class="copy">Скопировать SVG</button></div>');
+  var stage = card.querySelector('.stage');
+  var states = card.querySelector('.states');
+
+  function paint(state) {
+    stage.className = 'stage st' + (state && state !== 'off' ? ' ' + state : '') +
+      (BG === 'dark' ? ' dark' : BG === 'gray' ? ' gray' : '');
+    var svg = ICONS[id] || '';
+    if (id === 'minimap' && state === 'on') svg = ICONS['minimap-on'] || svg;
+    stage.innerHTML = svg;
+    var s = stage.querySelector('svg');
+    if (s) { s.style.width = SIZE + 'px'; s.style.height = SIZE + 'px'; }
+    card.dataset.state = state || '';
+  }
+
+  (m.states || []).forEach(function (st, i) {
+    var b = el('<button>' + ((m.stateNames && m.stateNames[i]) || st) + '</button>');
+    b.onclick = function () {
+      Array.prototype.forEach.call(states.querySelectorAll('button'), function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      paint(st);
+    };
+    states.appendChild(b);
+  });
+
+  card.querySelector('.copy').onclick = function () {
+    var svg = stage.querySelector('svg');
+    if (!svg) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(svg.outerHTML);
+    this.textContent = 'Скопировано';
+    var btn = this;
+    setTimeout(function () { btn.textContent = 'Скопировать SVG'; }, 1200);
+  };
+
+  paint((m.states && m.states[0]) || null);
+  if (states.firstElementChild) states.firstElementChild.classList.add('on');
+  return card;
+}
+
+function render() {
+  var g = document.getElementById('grid');
+  g.innerHTML = '';
+  Object.keys(MAN).forEach(function (id) {
+    if (ICONS[id]) g.appendChild(buildCard(id));
+  });
+  buildMock();
+}
+
+var sizeBtns = document.querySelectorAll('[data-size]');
+Array.prototype.forEach.call(sizeBtns, function (b) {
+  b.onclick = function () {
+    Array.prototype.forEach.call(sizeBtns, function (x) { x.classList.remove('on'); });
+    b.classList.add('on');
+    SIZE = parseInt(b.getAttribute('data-size'), 10);
+    render();
+  };
+});
+var bgBtns = document.querySelectorAll('[data-bg]');
+Array.prototype.forEach.call(bgBtns, function (b) {
+  b.onclick = function () {
+    Array.prototype.forEach.call(bgBtns, function (x) { x.classList.remove('on'); });
+    b.classList.add('on');
+    BG = b.getAttribute('data-bg');
+    render();
+  };
+});
+
+render();
+</script>
+</html>
