@@ -146,11 +146,19 @@ def main():
             it["status"] = "active"
             it["price_history"] = [{"d": today, "p": it["price"]}]
             it["gone_at"] = None
+        if prev and prev.get("src"):
+            it["src"] = prev["src"]
+        else:
+            _u = it.get("url") or ""
+            it["src"] = "cian" if "cian.ru" in _u else ("domclick" if "domclick.ru" in _u else "2gis")
         it["last_seen"] = today
         items.append(it)
 
     for pid, prev in was.items():
         if pid in found:
+            continue
+        if prev.get("src") in ("avito", "manual"):
+            items.append(dict(prev))
             continue
         prev = dict(prev)
         prev["miss"] = int(prev.get("miss") or 0) + 1
