@@ -17,6 +17,11 @@
     return (window.ICONS && (window.ICONS[k] || window.ICONS.walker)) || '';
   }
 
+  function areaIcon() {
+    var k = 'area-' + (levels.area + 1);
+    return (window.ICONS && (window.ICONS[k] || window.ICONS['area-1'])) || '';
+  }
+
   var MAP_ON = '<i class="on"></i>';
   var MAP_OFF = '<i class="off"></i>';
 
@@ -396,7 +401,7 @@
     var head = '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + (_any ? ' on' : '') + '">' + _hmap + '</button></span><span class="caddr"></span>' +
       '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button></span>' +
-      '<span class="cm2"><span class="m2m">м</span><sup class="m2s">2</sup></span><span class="cmln ccur">₽</span><span class="cppm">/м²</span></div>';
+      '<span class="cm2"><button id="areaBtn" class="areabtn" aria-label="важность площади">' + areaIcon() + '</button></span><span class="cmln ccur">₽</span><span class="cppm">/м²</span></div>';
     var html = head + '<div class="tbody">';
     list.forEach(function (i, k) {
       var rank = parseInt(i._rank, 10) || 999;
@@ -482,6 +487,14 @@
     var wb = document.getElementById('walkBtn');
     if (wb) wb.addEventListener('click', function () {
       levels.dist = (levels.dist + 1) % 3;
+      saveL();
+      buildControls();
+      repinTop();
+    });
+
+    var ab = document.getElementById('areaBtn');
+    if (ab) ab.addEventListener('click', function () {
+      levels.area = (levels.area + 1) % 3;
       saveL();
       buildControls();
       repinTop();
