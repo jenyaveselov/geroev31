@@ -56,5 +56,26 @@
     "file": "icons/equalizer.svg",
     "states": [],
     "stateNames": []
+  },
+  "area-1": {
+    "title": "Площадь 1",
+    "desc": "Приоритет площади: минимальный",
+    "file": "icons/area-1.svg",
+    "states": [],
+    "stateNames": []
+  },
+  "area-2": {
+    "title": "Площадь 2",
+    "desc": "Приоритет площади: средний",
+    "file": "icons/area-2.svg",
+    "states": [],
+    "stateNames": []
+  },
+  "area-3": {
+    "title": "Площадь 3",
+    "desc": "Приоритет площади: максимальный",
+    "file": "icons/area-3.svg",
+    "states": [],
+    "stateNames": []
   }
 }
