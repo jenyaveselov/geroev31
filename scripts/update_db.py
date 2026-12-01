@@ -6,7 +6,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(BASE, "db.json")
 TARGET = (59.8589707, 30.1532921)
 UA = {"User-Agent": "Mozilla/5.0 (compatible; flat-list-bot/1.0)"}
-LAT_D, LON_D = 0.027, 0.054
+LAT_D, LON_D = 0.045, 0.080
 P1 = f"{TARGET[1]-LON_D:.4f},{TARGET[0]+LAT_D:.4f}"
 P2 = f"{TARGET[1]+LON_D:.4f},{TARGET[0]-LAT_D:.4f}"
 GEO = (f"POLYGON(({TARGET[1]-LON_D}+{TARGET[0]+LAT_D},{TARGET[1]+LON_D}+{TARGET[0]+LAT_D},"
@@ -18,7 +18,8 @@ API = ("https://market-backend.api.2gis.ru/5.0/realty/items?platform_code=34"
        "&tip_pomeshcheniya=1067258717690367200&on_map=true&sort=price_asc")
 
 BANDS = [(0, 2_000_000), (2_000_000, 4_000_000), (4_000_000, 6_000_000),
-         (6_000_000, 7_500_000), (7_500_000, 9_000_000), (9_000_000, 10_000_000)]
+         (6_000_000, 7_500_000), (7_500_000, 9_000_000), (9_000_000, 10_500_000),
+         (10_500_000, 12_000_000), (12_000_000, 13_500_000), (13_500_000, 15_000_000)]
 
 PRESETS = [
     {"name": "Стандарт", "w": {"dist": 45, "ppm": 25, "area": 15, "remont": 10, "floor": 5}},
@@ -185,8 +186,8 @@ def main():
         "meta": {
             "updated_at": today,
             "target": {"lat": TARGET[0], "lon": TARGET[1], "name": "пр. Героев, 31"},
-            "radius_m": 3000,
-            "max_price": 10_000_000,
+            "radius_m": 6500,
+            "max_price": 15_000_000,
             "presets": PRESETS,
         },
         "items": items,
