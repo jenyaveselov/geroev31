@@ -370,7 +370,7 @@ def main():
     open(os.path.join(os.path.dirname(OUT), "lab.html"), "w", encoding="utf-8").write(_lab)
     if not fast:
         json.dump(cards, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        json.dump({"ts": stamp, "prices": {c["pid"]: c["price"] for c in cards}}, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump({"ts": stamp, "prices": {c["pid"]: c["price"] for c in cards if not c.get("sold")}}, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         json.dump(changes, open(CHANGES, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"saved {OUT} ({len(html.encode('utf-8'))} bytes), live={len(live) if live else 0}, total={total}, "
           f"sold={sum(1 for c in cards if c['sold'])}")
