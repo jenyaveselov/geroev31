@@ -38,6 +38,9 @@
   var flt = { noFirst: false, noLast: false, remont: { none: false, cosm: false, euro: false } };
   var fstate = { new: false, old: false, gone: false, own: false, owner: false };
   var pinned = {};
+  var pinLevels = [0, 5, 10, 15];
+  var pinLevel = 5;
+  try { var _pl = parseInt(localStorage.getItem('g31_pinlevel'), 10); if (!isNaN(_pl) && [0,5,10,15].indexOf(_pl) >= 0) pinLevel = _pl; } catch (e) {}
   var table = document.getElementById('dbtable');
   var host = document.getElementById('cardHost');
 
@@ -411,9 +414,9 @@
   function buildRows(list) {
     var _any = Object.keys(pinned).length > 0;
     var _hmap = (window.ICONS && window.ICONS.minimap) || '';
-    if (_any) _hmap = (window.ICONS && window.ICONS['minimap-on']) || _hmap;
+    var _lvlcls = (_any ? ' on' : '') + ' l' + pinLevel;
     var head = '<div class="thead">' +
-      '<span class="cnum"><button id="hmapBtn" class="hmap' + (_any ? ' on' : '') + '">' + _hmap + '</button></span><span class="caddr"></span>' +
+      '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span><span class="caddr"></span>' +
       '<span class="cmln ccur">' + priceIcon() + '</span>' +
       '<span class="cm2"><button id="areaBtn" class="areabtn" aria-label="важность площади">' + areaIcon() + '</button></span>' +
       '<span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' + fractionIcon() + '</button></span>' +
@@ -526,14 +529,16 @@
 
     var hb = document.getElementById('hmapBtn');
     if (hb) hb.addEventListener('click', function () {
-      if (Object.keys(pinned).length) {
-        pinned = {};
-      } else {
-        currentList().slice(0, 5).forEach(function (i) { pinned[String(i.id)] = true; });
+      var idx = pinLevels.indexOf(pinLevel);
+      pinLevel = pinLevels[(idx + 1) % pinLevels.length];
+      try { localStorage.setItem('g31_pinlevel', String(pinLevel)); } catch (e) {}
+      pinned = {};
+      if (pinLevel > 0) {
+        currentList().slice(0, pinLevel).forEach(function (i) { pinned[String(i.id)] = true; });
       }
       suppressAutoSelect = true;
-      syncPins();
       render();
+      syncPins();
     });
 
     Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
