@@ -312,6 +312,18 @@ def main():
     dbv = open(os.path.join(sc, "dbview.html"), encoding="utf-8").read()
     dbjs = open(os.path.join(sc, "dbview.js"), encoding="utf-8").read()
     dbjson = open(os.path.join(sc, "db.json"), encoding="utf-8").read()
+    _dbraw = json.loads(dbjson)
+    for _it in _dbraw.get("items", []):
+        _it.pop("desc", None)
+        _it.pop("kw", None)
+        _h = _it.get("price_history")
+        if _h and len(_h) > 2:
+            _it["price_history"] = _h[-2:]
+        _ph = _it.get("photos") or []
+        if len(_ph) > 2:
+            _it["photos"] = _ph[:2]
+    dbjson = json.dumps(_dbraw, ensure_ascii=False, separators=(",", ":"))
+
     _icdir = os.path.join(os.path.dirname(sc), "icons")
     if not os.path.isdir(_icdir):
         _icdir = os.path.join(sc, "icons")
@@ -324,7 +336,7 @@ def main():
     dbv = dbv.replace("__ICON_EQ__", _icons.get("equalizer", ""))
     icons_js = "window.ICONS=" + json.dumps(_icons, ensure_ascii=False) + ";\n"
     dbjs = icons_js + dbjs
-    dbv = dbv.replace("__DBJSON__", dbjson)
+    open(os.path.join(sc, "db.js"), "w", encoding="utf-8").write("window.G31DB=" + dbjson + ";")
     dbv = dbv.replace("__DBJS__", dbjs)
     _parts = dbv.split("<!--SPLIT-->")
     tpl = tpl.replace("__DBTOP__", _parts[0])
