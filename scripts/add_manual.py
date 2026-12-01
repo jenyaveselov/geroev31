@@ -59,6 +59,7 @@ def main():
     p.add_argument("--photos", default="")
     p.add_argument("--src", default="avito")
     p.add_argument("--note", default="")
+    p.add_argument("--owner", action="store_true")
     a = p.parse_args()
 
     db = json.load(open(DB, encoding="utf-8"))
@@ -105,10 +106,20 @@ def main():
         "miss": 0,
         "price_history": [{"p": int(a.price), "d": today}],
         "src": a.src,
+        "owner": bool(a.owner),
         "desc": a.note,
     }
     items.append(item)
     mark_dups(items)
+
+    extra = os.path.join(BASE, "avito_items.json")
+    try:
+        lst = json.load(open(extra, encoding="utf-8"))
+    except Exception:
+        lst = []
+    lst = [x for x in lst if x.get("id") != item["id"]]
+    lst.append(item)
+    json.dump(lst, open(extra, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     db.setdefault("meta", {})["updated_at"] = today
     json.dump(db, open(DB, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("Добавлено:", item["id"])
