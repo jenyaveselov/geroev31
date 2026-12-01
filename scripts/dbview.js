@@ -39,6 +39,7 @@
   var fstate = { new: false, old: false, gone: false, own: false, owner: false };
   var pinned = {};
   var priceCap = 12;
+  var shown = 60;
   try { var _pc = parseInt(localStorage.getItem('g31_pricecap'), 10); if (_pc >= 5 && _pc <= 15) priceCap = _pc; } catch (e) {}
   var pinLevels = [0, 5, 10, 15];
   var pinLevel = 5;
@@ -296,6 +297,7 @@
   }
 
   function repinTop() {
+    shown = 60;
     selected = null;
     suppressAutoSelect = true;
     setTopPins();
@@ -501,7 +503,11 @@
     var list = currentList();
     if (!selected && list.length && !suppressAutoSelect) selected = list[0].id;
     suppressAutoSelect = false;
-    table.innerHTML = buildRows(list);
+    var _rows = list.slice(0, shown);
+    var _more = list.length > shown ? '<div class="morewrap"><button id="moreBtn">Показать ещё ' + Math.min(60, list.length - shown) + '</button></div>' : '';
+    table.innerHTML = buildRows(_rows) + _more;
+    var mb = document.getElementById('moreBtn');
+    if (mb) mb.addEventListener('click', function () { shown += 60; render(); });
 
     var active = db.items.filter(function (i) { return i.status !== 'gone' && !i.dup; }).length;
     var tEl = document.getElementById('dbtitle');
