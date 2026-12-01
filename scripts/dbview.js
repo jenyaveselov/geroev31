@@ -18,13 +18,13 @@
   }
 
   function areaIcon() {
-    var k = 'area-' + (levels.area + 1);
-    return (window.ICONS && (window.ICONS[k] || window.ICONS['area-1'])) || '';
+    var k = 'slider-' + (levels.area + 1);
+    return (window.ICONS && (window.ICONS[k] || window.ICONS['slider-1'])) || '';
   }
 
   function fractionIcon() {
-    var k = 'fraction-' + (levels.ppm + 1);
-    return (window.ICONS && (window.ICONS[k] || window.ICONS['fraction-1'])) || '';
+    var k = 'slider-' + (levels.ppm + 1);
+    return (window.ICONS && (window.ICONS[k] || window.ICONS['slider-1'])) || '';
   }
 
   function priceIcon() {
