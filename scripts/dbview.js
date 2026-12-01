@@ -212,6 +212,12 @@
     if (im) im.src = pvList[pvIdx];
   }
 
+  function setTopPins() {
+    pinned = {};
+    ranked(db.items).slice(0, 5).forEach(function (i) { pinned[String(i.id)] = true; });
+  }
+  function repinTop() { setTopPins(); render(); syncPins(); }
+
   function syncPins() {
     var want = {};
     Object.keys(pinned).forEach(function (id) { want[id] = true; });
@@ -457,7 +463,7 @@
       levels.dist = (levels.dist + 1) % 4;
       saveL();
       buildControls();
-      render();
+      repinTop();
     });
 
     var hb = document.getElementById('hmapBtn');
@@ -507,7 +513,7 @@
       flt = { noFirst: false, noLast: false, remont: { none: false, cosm: false, euro: false } };
       saveL();
       buildControls();
-      render();
+      repinTop();
     });
     Array.prototype.forEach.call(box.querySelectorAll('.seg button'), function (b) {
       b.addEventListener('click', function () {
@@ -516,7 +522,7 @@
         b.classList.add('on');
         levels[b.getAttribute('data-key')] = +b.getAttribute('data-v');
         saveL();
-        render();
+        repinTop();
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll('.tgl[data-t]'), function (b) {
@@ -524,7 +530,9 @@
         var t = b.getAttribute('data-t');
         flt[t] = !flt[t];
         b.classList.toggle('on', flt[t]);
+        setTopPins();
         render();
+        syncPins();
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll('.tgl[data-r]'), function (b) {
@@ -532,7 +540,7 @@
         var r = b.getAttribute('data-r');
         flt.remont[r] = !flt.remont[r];
         buildControls();
-        render();
+        repinTop();
       });
     });
   }
@@ -542,7 +550,9 @@
       var f = b.getAttribute('data-f');
       fstate[f] = !fstate[f];
       b.classList.toggle('on', fstate[f]);
+      setTopPins();
       render();
+      syncPins();
     });
   });
 
