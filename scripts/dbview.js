@@ -453,8 +453,8 @@
     var head = '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span><span class="caddr"></span>' +
       '<span class="cmln ccur"><button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ <span class="pchev">▾</span></button></span>' +
-      '<span class="cm2"><button id="areaBtn" class="areabtn" aria-label="важность площади">' + areaIcon() + '</button></span>' +
-      '<span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' + fractionIcon() + '</button></span>' +
+      '<span class="cm2"><button id="areaBtn" class="areabtn" aria-label="важность площади">' + areaIcon() + '</button><span class="hlabel">м²</span></span>' +
+      '<span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' + fractionIcon() + '</button><span class="hlabel">₽/м²</span></span>' +
       '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button></span></div>';
     var html = head + '<div class="tbody">';
     list.forEach(function (i, k) {
@@ -474,7 +474,7 @@
 
       html += '<div class="' + cls + '" data-id="' + i.id + '">' +
         '<span class="cnum"><button class="mapbtn' + (isPinned ? ' on' : '') + '" data-pin="' + i.id + '">' +
-        (isPinned ? MAP_ON : MAP_OFF) + '<span class="mnum"><b>' + i._rank + '</b></span></button></span>' +
+        '<span class="mnum"><b>' + i._rank + '</b></span></button></span>' +
         '<span class="caddr">' + headTxt + ' <span class="tdot">·</span> ' + i.addr + '</span>' +
         '<span class="cmln">' + num(i.price / 1e6, 2) + '</span>' +
         '<span class="cm2">' + hl(num(i.area, 1), aCls) + '</span>' +
