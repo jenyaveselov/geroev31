@@ -27,6 +27,10 @@
     return (window.ICONS && (window.ICONS[k] || window.ICONS['fraction-1'])) || '';
   }
 
+  function priceIcon() {
+    return (window.ICONS && window.ICONS.price) || '₽';
+  }
+
   var MAP_ON = '<i class="on"></i>';
   var MAP_OFF = '<i class="off"></i>';
 
@@ -405,7 +409,7 @@
     if (_any) _hmap = (window.ICONS && window.ICONS['minimap-on']) || _hmap;
     var head = '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + (_any ? ' on' : '') + '">' + _hmap + '</button></span><span class="caddr"></span>' +
-      '<span class="cmln ccur">₽</span>' +
+      '<span class="cmln ccur">' + priceIcon() + '</span>' +
       '<span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' + fractionIcon() + '</button></span>' +
       '<span class="cm2"><button id="areaBtn" class="areabtn" aria-label="важность площади">' + areaIcon() + '</button></span>' +
       '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button></span></div>';
