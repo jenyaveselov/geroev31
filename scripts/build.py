@@ -362,6 +362,7 @@ def main():
             .replace("__TABLE__", table)
             .replace("__CARDS__", "".join(body))
             .replace("__STAMP__", stamp)
+            .replace("__DBVER__", stamp.replace(" ", "_").replace(":", "-"))
             .replace("__N__", str(len(cards)))
             .replace("__TOTAL__", str(total or "—"))
             .replace("__TX__", f"{tx:.2f}")
