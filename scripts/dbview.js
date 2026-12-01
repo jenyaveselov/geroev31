@@ -501,6 +501,7 @@
 
   function render() {
     var list = currentList();
+    list.forEach(function (it, k) { it._rank = k + 1; });
     if (!selected && list.length && !suppressAutoSelect) selected = list[0].id;
     suppressAutoSelect = false;
     var _rows = list.slice(0, shown);
