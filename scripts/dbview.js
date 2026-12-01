@@ -331,6 +331,17 @@
     syncPins();
   }
 
+  function updatePinNumbers() {
+    var byId = {};
+    db.items.forEach(function (x) { byId[String(x.id)] = x; });
+    Array.prototype.forEach.call(document.querySelectorAll('.m.pin'), function (p) {
+      var id = p.getAttribute('data-id');
+      var it = byId[id];
+      var b = p.querySelector('.pnum') || p.querySelector('.mnum b');
+      if (it && b && it._rank != null) b.textContent = it._rank;
+    });
+  }
+
   function spreadPins() {
     var wrap = document.getElementById('markers');
     if (!wrap) return;
@@ -392,6 +403,7 @@
 
     if (window.__refitPins) window.__refitPins();
     spreadPins();
+    updatePinNumbers();
     tiltPins();
   }
 
@@ -573,6 +585,7 @@
     table.innerHTML = buildRows(_rows) + _more;
     var mb = document.getElementById('moreBtn');
     if (mb) mb.addEventListener('click', function () { shown += 60; render(); });
+    updatePinNumbers();
 
     var active = db.items.filter(function (i) { return i.status !== 'gone' && !i.dup; }).length;
     var tEl = document.getElementById('dbtitle');
