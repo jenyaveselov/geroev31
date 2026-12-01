@@ -21,7 +21,7 @@
   var MAP_ON = '<i class="on"></i>';
   var MAP_OFF = '<i class="off"></i>';
 
-  var db = null, levels = loadL(), selected = null;
+  var db = null, levels = loadL(), selected = null, suppressAutoSelect = false;
   var flt = { noFirst: false, noLast: false, remont: { none: false, cosm: false, euro: false } };
   var fstate = { new: false, old: false, gone: false, own: false };
   var pinned = {};
@@ -237,7 +237,13 @@
     pinned = {};
     currentList().slice(0, 5).forEach(function (i) { pinned[String(i.id)] = true; });
   }
-  function repinTop() { setTopPins(); render(); syncPins(); }
+  function repinTop() {
+    selected = null;
+    suppressAutoSelect = true;
+    setTopPins();
+    render();
+    syncPins();
+  }
 
   function syncPins() {
     var want = {};
@@ -432,7 +438,8 @@
 
   function render() {
     var list = currentList();
-    if (!selected && list.length) selected = list[0].id;
+    if (!selected && list.length && !suppressAutoSelect) selected = list[0].id;
+    suppressAutoSelect = false;
     table.innerHTML = buildRows(list);
 
     var active = db.items.filter(function (i) { return i.status !== 'gone' && !i.dup; }).length;
@@ -534,6 +541,8 @@
         var t = b.getAttribute('data-t');
         flt[t] = !flt[t];
         b.classList.toggle('on', flt[t]);
+        selected = null;
+        suppressAutoSelect = true;
         setTopPins();
         render();
         syncPins();
@@ -554,6 +563,8 @@
       var f = b.getAttribute('data-f');
       fstate[f] = !fstate[f];
       b.classList.toggle('on', fstate[f]);
+      selected = null;
+      suppressAutoSelect = true;
       setTopPins();
       render();
       syncPins();
