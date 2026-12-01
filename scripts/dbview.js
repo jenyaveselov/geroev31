@@ -7,11 +7,10 @@
   ];
   var LEVELS = [
     { v: 0, name: 'Не важно', w: 0 },
-    { v: 1, name: 'Существенно', w: 0.35 },
-    { v: 2, name: 'Важно', w: 0.7 },
-    { v: 3, name: 'Очень важно', w: 1 }
+    { v: 1, name: 'Существенно', w: 0.5 },
+    { v: 2, name: 'Важно', w: 1 }
   ];
-  var DEFAULTS = { dist: 3, ppm: 2, area: 1 };
+  var DEFAULTS = { dist: 2, ppm: 2, area: 1 };
   var WALK_SVG = (window.ICONS && window.ICONS.walker) || '';
   function walkIcon() {
     var k = 'walker-' + (levels.dist + 1);
@@ -31,7 +30,10 @@
   function loadL() {
     try {
       var s = JSON.parse(localStorage.getItem('g31_levels2'));
-      if (s && typeof s.dist === 'number') return s;
+      if (s && typeof s.dist === 'number') {
+        var cl = function (v) { v = +v || 0; return v > 2 ? 2 : (v < 0 ? 0 : v); };
+        return { dist: cl(s.dist), ppm: cl(s.ppm), area: cl(s.area) };
+      }
     } catch (e) {}
     return Object.assign({}, DEFAULTS);
   }
@@ -471,7 +473,7 @@
 
     var wb = document.getElementById('walkBtn');
     if (wb) wb.addEventListener('click', function () {
-      levels.dist = (levels.dist + 1) % 4;
+      levels.dist = (levels.dist + 1) % 3;
       saveL();
       buildControls();
       repinTop();
