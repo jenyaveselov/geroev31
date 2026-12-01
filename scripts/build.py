@@ -120,6 +120,19 @@ def main():
     _dbm = {}
     if os.path.exists(_dbp):
         _dbd = json.load(open(_dbp, encoding="utf-8"))
+    _avp = os.path.join(os.path.dirname(_dbp), "avito_items.json")
+    if os.path.exists(_avp):
+        try:
+            _extra = json.load(open(_avp, encoding="utf-8"))
+        except Exception:
+            _extra = []
+        _have = {str(i.get("id")) for i in _dbd.get("items", [])}
+        for _e in _extra:
+            if str(_e.get("id")) not in _have:
+                _dbd.setdefault("items", []).append(_e)
+                _have.add(str(_e.get("id")))
+        json.dump(_dbd, open(_dbp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
         _dbm = {str(i["id"]): i for i in _dbd.get("items", [])}
     _act = [i for i in _dbm.values() if i.get("status") != "gone" and not i.get("dup") and i.get("lat")]
     map_items = []
