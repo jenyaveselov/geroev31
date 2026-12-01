@@ -496,6 +496,9 @@ html{overflow-anchor:none}
 .cwalk.walkh{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
 .cwalk.walkh .walkbtn{border:0;background:none;padding:0;width:32px;height:32px;cursor:pointer;display:block}
 .cwalk.walkh .walkbtn svg{width:32px;height:32px}
+.areabtn{border:0;background:none;padding:0;width:32px;height:32px;display:block;cursor:pointer}
+.areabtn svg{width:32px;height:32px}
+.dblist .cm2{width:40px}
 </style>
 <span id="dbtitle" data-stamp="01.12 04:02" hidden></span>
 <button id="openSet" class="setbtn" aria-label="Настройки"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5.5 3v18M12 3v18M18.5 3v18"/></g><g fill="#b6dfa0" stroke="currentColor" stroke-width="1.95"><circle cx="5.5" cy="16" r="2.6"/><circle cx="12" cy="7" r="2.6"/><circle cx="18.5" cy="13" r="2.6"/></g></svg></button>
@@ -544,6 +547,11 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
   function walkIcon() {
     var k = 'walker-' + (levels.dist + 1);
     return (window.ICONS && (window.ICONS[k] || window.ICONS.walker)) || '';
+  }
+
+  function areaIcon() {
+    var k = 'area-' + (levels.area + 1);
+    return (window.ICONS && (window.ICONS[k] || window.ICONS['area-1'])) || '';
   }
 
   var MAP_ON = '<i class="on"></i>';
@@ -925,7 +933,7 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
     var head = '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + (_any ? ' on' : '') + '">' + _hmap + '</button></span><span class="caddr"></span>' +
       '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button></span>' +
-      '<span class="cm2"><span class="m2m">м</span><sup class="m2s">2</sup></span><span class="cmln ccur">₽</span><span class="cppm">/м²</span></div>';
+      '<span class="cm2"><button id="areaBtn" class="areabtn" aria-label="важность площади">' + areaIcon() + '</button></span><span class="cmln ccur">₽</span><span class="cppm">/м²</span></div>';
     var html = head + '<div class="tbody">';
     list.forEach(function (i, k) {
       var rank = parseInt(i._rank, 10) || 999;
@@ -1011,6 +1019,14 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
     var wb = document.getElementById('walkBtn');
     if (wb) wb.addEventListener('click', function () {
       levels.dist = (levels.dist + 1) % 3;
+      saveL();
+      buildControls();
+      repinTop();
+    });
+
+    var ab = document.getElementById('areaBtn');
+    if (ab) ab.addEventListener('click', function () {
+      levels.area = (levels.area + 1) % 3;
       saveL();
       buildControls();
       repinTop();
