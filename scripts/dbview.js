@@ -38,7 +38,7 @@
   var flt = { noFirst: false, noLast: false, remont: { none: false, cosm: false, euro: false } };
   var fstate = { new: false, old: false, gone: false, own: false, owner: false };
   var pinned = {};
-  var priceCap = 15;
+  var priceCap = 12;
   try { var _pc = parseInt(localStorage.getItem('g31_pricecap'), 10); if (_pc >= 5 && _pc <= 15) priceCap = _pc; } catch (e) {}
   var pinLevels = [0, 5, 10, 15];
   var pinLevel = 5;
