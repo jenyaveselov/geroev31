@@ -1,4 +1,3 @@
-
 (function () {
   var CRITS = [
     { k: 'dist', name: 'Близость' },
@@ -10,7 +9,7 @@
     { v: 1, name: 'Существенно', w: 0.5 },
     { v: 2, name: 'Важно', w: 1 }
   ];
-  var DEFAULTS = { dist: 2, ppm: 2, area: 1 };
+  var DEFAULTS = { dist: 2, ppm: 0, area: 1 };
   var WALK_SVG = (window.ICONS && window.ICONS.walker) || '';
   function walkIcon() {
     var k = 'walker-' + (levels.dist + 1);
@@ -36,13 +35,14 @@
 
   var db = null, levels = loadL(), selected = null, suppressAutoSelect = false;
   var flt = { noFirst: false, noLast: false, remont: { none: false, cosm: false, euro: false } };
-  var fstate = { new: false, old: false, gone: false, own: false, owner: false };
+  var fstate = { new: false, old: false, owner: false };
+  var srcFilter = { avito: false, cian: false, domclick: false, '2gis': false };
   var pinned = {};
   var priceCap = 12;
   var shown = 60;
   try { var _pc = parseInt(localStorage.getItem('g31_pricecap'), 10); if (_pc >= 5 && _pc <= 15) priceCap = _pc; } catch (e) {}
   var pinLevels = [0, 5, 10, 15];
-  var pinLevel = 5;
+  var pinLevel = 15;
   try { var _pl = parseInt(localStorage.getItem('g31_pinlevel'), 10); if (!isNaN(_pl) && [0,5,10,15].indexOf(_pl) >= 0) pinLevel = _pl; } catch (e) {}
   var table = document.getElementById('dbtable');
   var host = document.getElementById('cardHost');
@@ -198,7 +198,7 @@
       '<p class="meta">' + (i.floor ? i.floor + ' этаж · ' : '') + hl(i.walk + ' мин пешком', dCls) + ' · ' + hl(i.dist + ' м', dCls) +
       (i.floors_total ? ' · ' + i.floors_total + ' этажей в доме' : '') + '</p>' +
       '</div>' +
-      '<div class="chead-right"><a class="go" href="' + (i.url || '#') + '" target="_blank" rel="noopener">ЦИАН→</a>' +
+      '<div class="chead-right">' + srcLinks(i) +
       '<div class="scorebox' + boxCls + '"><span class="sbl">Оценка</span><span class="sbv">' + num(i._score || 0, 1) + '</span></div>' +
       '</div></div>' +
       (typeof i.remont_level === 'number'
@@ -235,22 +235,48 @@
     if (im) im.src = pvList[pvIdx];
   }
 
+  function sourcesOf(i) {
+    var out = [{ src: i.src || '2gis', url: i.url || '' }];
+    var a1 = (i.addr || '').toLowerCase().replace(/\s+/g, '');
+    db.items.forEach(function (x) {
+      if (x === i || !x.url) return;
+      var sameDup = x.dup && String(x.dup) === String(i.id);
+      var a2 = (x.addr || '').toLowerCase().replace(/\s+/g, '');
+      var sameFlat = a1 && a2 === a1 && Math.abs((x.area || 0) - (i.area || 0)) < 0.3;
+      if (sameDup || sameFlat) out.push({ src: x.src || '2gis', url: x.url });
+    });
+    var seen = {};
+    return out.filter(function (s) {
+      var k = (s.src || '') + '|' + (s.url || '');
+      if (seen[k]) return false;
+      seen[k] = 1;
+      return true;
+    });
+  }
+
+  var SRC_NAMES = { '2gis': '2ГИС', cian: 'ЦИАН', domclick: 'Домклик', avito: 'Авито', manual: 'Вручную' };
+
+  function srcLinks(i) {
+    var out = '';
+    sourcesOf(i).forEach(function (s) {
+      out += '<a class="go" href="' + (s.url || '#') + '" target="_blank" rel="noopener">' +
+        (SRC_NAMES[s.src] || s.src) + '→</a>';
+    });
+    return out;
+  }
+
   function currentList() {
-    var list;
-    if (fstate.gone) {
-      list = db.items.filter(function (i) { return i.status === 'gone'; });
-      list.sort(function (a, b) { return (b.gone_at || '').localeCompare(a.gone_at || ''); });
-      list.forEach(function (i) { i._rank = '—'; i._score = 0; });
-      return list;
-    }
-    list = ranked(db.items);
-    if (fstate.own) {
-      list = list.filter(function (i) { return i.src === 'avito' || i.src === 'manual'; });
-    }
+    var list = ranked(db.items);
     if (fstate.owner) {
       list = list.filter(function (i) { return !!i.owner; });
     }
     list = list.filter(function (i) { return (i.price || 0) <= priceCap * 1e6; });
+    var anySrc = Object.keys(srcFilter).some(function (k) { return srcFilter[k]; });
+    if (anySrc) {
+      list = list.filter(function (i) {
+        return sourcesOf(i).some(function (s) { return srcFilter[s.src]; });
+      });
+    }
     if (fstate.new || fstate.old) {
       list = list.filter(function (i) {
         var a = ageDays(i);
@@ -262,7 +288,7 @@
 
   function setTopPins() {
     pinned = {};
-    currentList().slice(0, 5).forEach(function (i) { pinned[String(i.id)] = true; });
+    currentList().slice(0, pinLevel || 5).forEach(function (i) { pinned[String(i.id)] = true; });
   }
   function openPriceMenu(btn) {
     var old = document.querySelector('.pcmenu');
@@ -426,7 +452,7 @@
         (pc.pros.length ? '<p class="why"><b>Плюсы:</b> ' + pc.pros.join(", ") + ".</p>" : "") +
         (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(", ") + ".</p>" : "") +
       "</div>" +
-      '<a class="go" href="' + (i.url || "#") + '" target="_blank" rel="noopener">ЦИАН→</a>' +
+      srcLinks(i) +
       "</div>";
     return h;
   }
@@ -658,9 +684,15 @@
 
   Array.prototype.forEach.call(document.querySelectorAll('.dbfilters button'), function (b) {
     b.addEventListener('click', function () {
-      var f = b.getAttribute('data-f');
-      fstate[f] = !fstate[f];
-      b.classList.toggle('on', fstate[f]);
+      var f = b.getAttribute('data-f') || '';
+      if (f.indexOf('src:') === 0) {
+        var s = f.slice(4);
+        srcFilter[s] = !srcFilter[s];
+        b.classList.toggle('on', srcFilter[s]);
+      } else {
+        fstate[f] = !fstate[f];
+        b.classList.toggle('on', fstate[f]);
+      }
       selected = null;
       suppressAutoSelect = true;
       setTopPins();
@@ -736,8 +768,7 @@
     })();
   }
   function autoPinTop() {
-    var act = ranked(db.items).slice(0, 5);
-    act.forEach(function (i) { pinned[String(i.id)] = true; });
+    setTopPins();
     syncPins();
     render();
   }
