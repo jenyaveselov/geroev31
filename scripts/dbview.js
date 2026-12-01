@@ -405,8 +405,10 @@
     if (_any) _hmap = (window.ICONS && window.ICONS['minimap-on']) || _hmap;
     var head = '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + (_any ? ' on' : '') + '">' + _hmap + '</button></span><span class="caddr"></span>' +
-      '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button></span>' +
-      '<span class="cm2"><button id="areaBtn" class="areabtn" aria-label="важность площади">' + areaIcon() + '</button></span><span class="cmln ccur">₽</span><span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' + fractionIcon() + '</button></span></div>';
+      '<span class="cmln ccur">₽</span>' +
+      '<span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' + fractionIcon() + '</button></span>' +
+      '<span class="cm2"><button id="areaBtn" class="areabtn" aria-label="важность площади">' + areaIcon() + '</button></span>' +
+      '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button></span></div>';
     var html = head + '<div class="tbody">';
     list.forEach(function (i, k) {
       var rank = parseInt(i._rank, 10) || 999;
@@ -427,10 +429,10 @@
         '<span class="cnum"><button class="mapbtn' + (isPinned ? ' on' : '') + '" data-pin="' + i.id + '">' +
         (isPinned ? MAP_ON : MAP_OFF) + '<span class="mnum"><b>' + i._rank + '</b></span></button></span>' +
         '<span class="caddr">' + headTxt + ' <span class="tdot">·</span> ' + i.addr + '</span>' +
-        '<span class="cwalk">' + hl(String(i.walk), wCls) + '</span>' +
-        '<span class="cm2">' + hl(num(i.area, 1), aCls) + '</span>' +
         '<span class="cmln">' + num(i.price / 1e6, 2) + '</span>' +
-        '<span class="cppm">' + hl(String(Math.round(i.ppm / 1000)), pCls) + '</span></div>';
+        '<span class="cppm">' + hl(String(Math.round(i.ppm / 1000)), pCls) + '</span>' +
+        '<span class="cm2">' + hl(num(i.area, 1), aCls) + '</span>' +
+        '<span class="cwalk">' + hl(String(i.walk), wCls) + '</span></div>';
       if (selected === i.id) html += descBlock(i);
     });
     return html + '</div>';
