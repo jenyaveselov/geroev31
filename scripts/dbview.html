@@ -415,6 +415,12 @@ html{overflow-anchor:none}
 .dblist .cwalk{width:28px!important;flex:0 0 28px!important}
 .dblist .cnum,.dblist .cmln,.dblist .cm2,.dblist .cppm,.dblist .cwalk{width:48px!important;flex:0 0 48px!important}
 .areabtn svg{width:auto!important;height:auto!important}
+
+@media (max-width:560px){
+  .dblist .thead .cm2,.dblist .thead .cppm{flex-direction:column;justify-content:center;gap:0}
+  .dblist .thead .hlabel{margin-left:0;font-size:9px;line-height:1.05}
+  .dblist .thead{padding-top:4px;padding-bottom:4px}
+}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 <button id="openSet" class="setbtn" aria-label="Настройки">__ICON_EQ__</button>
