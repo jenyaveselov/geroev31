@@ -1090,6 +1090,7 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
 
   function render() {
     var list = currentList();
+    list.forEach(function (it, k) { it._rank = k + 1; });
     if (!selected && list.length && !suppressAutoSelect) selected = list[0].id;
     suppressAutoSelect = false;
     var _rows = list.slice(0, shown);
