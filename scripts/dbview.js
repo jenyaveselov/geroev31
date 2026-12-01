@@ -655,9 +655,24 @@
     else if (navigator.clipboard) { navigator.clipboard.writeText(location.href); }
   });
 
-  var el = document.getElementById('g31db');
-  if (el) {
-    try { db = JSON.parse(el.textContent); } catch (e) { db = null; }
+  if (window.G31DB) db = window.G31DB;
+  if (!db) {
+    var el = document.getElementById('g31db');
+    if (el) {
+      try { db = JSON.parse(el.textContent); } catch (e) { db = null; }
+    }
+  }
+  function startApp() {
+    buildControls();
+    render();
+    setTimeout(autoPinTop, 300);
+  }
+  if (!db) {
+    var _base = location.origin + location.pathname.replace(/[^\/]*$/, "");
+    fetch(_base + 'scripts/db.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { db = d; startApp(); })
+      .catch(function (e) { console.error('db load failed', e); });
   }
   function autoPinTop() {
     var act = ranked(db.items).slice(0, 5);
@@ -666,6 +681,6 @@
     render();
   }
 
-  if (db) { buildControls(); render(); setTimeout(autoPinTop, 300); }
+  if (db) startApp();
 })();
 
