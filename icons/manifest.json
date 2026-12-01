@@ -77,5 +77,26 @@
     "file": "icons/area-3.svg",
     "states": [],
     "stateNames": []
+  },
+  "fraction-1": {
+    "title": "Цена метра 1",
+    "desc": "Приоритет цены за метр: минимальный",
+    "file": "icons/fraction-1.svg",
+    "states": [],
+    "stateNames": []
+  },
+  "fraction-2": {
+    "title": "Цена метра 2",
+    "desc": "Приоритет цены за метр: средний",
+    "file": "icons/fraction-2.svg",
+    "states": [],
+    "stateNames": []
+  },
+  "fraction-3": {
+    "title": "Цена метра 3",
+    "desc": "Приоритет цены за метр: максимальный",
+    "file": "icons/fraction-3.svg",
+    "states": [],
+    "stateNames": []
   }
 }
