@@ -331,6 +331,43 @@
     syncPins();
   }
 
+  function spreadPins() {
+    var wrap = document.getElementById('markers');
+    if (!wrap) return;
+    var box = wrap.getBoundingClientRect();
+    if (!box.height && wrap.parentElement) box = wrap.parentElement.getBoundingClientRect();
+    var w = Math.round(box.width) || 0, h = Math.round(box.height) || 0;
+    if (w < 50 || h < 50) return;
+    var pins = Array.prototype.slice.call(wrap.querySelectorAll('.m.pin'));
+    var groups = {};
+    pins.forEach(function (p) {
+      if (p.dataset.bx === undefined) {
+        p.dataset.bx = p.style.left;
+        p.dataset.by = p.style.top;
+      }
+      var key = p.dataset.bx + '|' + p.dataset.by;
+      (groups[key] = groups[key] || []).push(p);
+    });
+    Object.keys(groups).forEach(function (k) {
+      var arr = groups[k];
+      var bx = parseFloat(k.split('|')[0]) || 0;
+      var by = parseFloat(k.split('|')[1]) || 0;
+      if (arr.length < 2) {
+        arr[0].style.left = bx + '%';
+        arr[0].style.top = by + '%';
+        arr[0].style.zIndex = '';
+        return;
+      }
+      var r = Math.min(26, 10 + arr.length * 3);
+      arr.forEach(function (p, i) {
+        var ang = (2 * Math.PI * i) / arr.length - Math.PI / 2;
+        p.style.left = (bx + (Math.cos(ang) * r) / w * 100) + '%';
+        p.style.top = (by + (Math.sin(ang) * r) / h * 100) + '%';
+        p.style.zIndex = String(10 + i);
+      });
+    });
+  }
+
   function syncPins() {
     var want = {};
     Object.keys(pinned).forEach(function (id) { want[id] = true; });
@@ -354,6 +391,7 @@
     });
 
     if (window.__refitPins) window.__refitPins();
+    spreadPins();
     tiltPins();
   }
 
@@ -748,6 +786,8 @@
     buildControls();
     render();
     setTimeout(autoPinTop, 300);
+    setTimeout(spreadPins, 1200);
+    window.addEventListener('resize', spreadPins);
   }
   if (!db) {
     var _base = location.origin + location.pathname.replace(/[^\/]*$/, "");
