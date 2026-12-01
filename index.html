@@ -741,9 +741,30 @@ window.ICONS={"equalizer": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\
     if (im) im.src = pvList[pvIdx];
   }
 
+  function currentList() {
+    var list;
+    if (fstate.gone) {
+      list = db.items.filter(function (i) { return i.status === 'gone'; });
+      list.sort(function (a, b) { return (b.gone_at || '').localeCompare(a.gone_at || ''); });
+      list.forEach(function (i) { i._rank = '—'; i._score = 0; });
+      return list;
+    }
+    list = ranked(db.items);
+    if (fstate.own) {
+      list = list.filter(function (i) { return i.src === 'avito' || i.src === 'manual'; });
+    }
+    if (fstate.new || fstate.old) {
+      list = list.filter(function (i) {
+        var a = ageDays(i);
+        return (fstate.new && a <= 7) || (fstate.old && a > 60);
+      });
+    }
+    return list.filter(passes);
+  }
+
   function setTopPins() {
     pinned = {};
-    ranked(db.items).slice(0, 5).forEach(function (i) { pinned[String(i.id)] = true; });
+    currentList().slice(0, 5).forEach(function (i) { pinned[String(i.id)] = true; });
   }
   function repinTop() { setTopPins(); render(); syncPins(); }
 
@@ -939,24 +960,7 @@ window.ICONS={"equalizer": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\
   }
 
   function render() {
-    var act = ranked(db.items), list;
-    if (fstate.gone) {
-      list = db.items.filter(function (i) { return i.status === 'gone'; });
-      list.sort(function (a, b) { return (b.gone_at || '').localeCompare(a.gone_at || ''); });
-      list.forEach(function (i) { i._rank = '—'; i._score = 0; });
-    } else {
-      list = act;
-      if (fstate.own) {
-      list = list.filter(function (i) { return i.src === 'avito' || i.src === 'manual'; });
-    }
-    if (fstate.new || fstate.old) {
-        list = list.filter(function (i) {
-          var a = ageDays(i);
-          return (fstate.new && a <= 7) || (fstate.old && a > 60);
-        });
-      }
-    }
-    list = list.filter(passes);
+    var list = currentList();
     if (!selected && list.length) selected = list[0].id;
     table.innerHTML = buildRows(list);
 
@@ -1000,7 +1004,7 @@ window.ICONS={"equalizer": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\
       if (Object.keys(pinned).length) {
         pinned = {};
       } else {
-        ranked(db.items).slice(0, 5).forEach(function (i) { pinned[String(i.id)] = true; });
+        currentList().slice(0, 5).forEach(function (i) { pinned[String(i.id)] = true; });
       }
       syncPins();
       render();
