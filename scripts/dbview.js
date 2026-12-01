@@ -38,6 +38,8 @@
   var flt = { noFirst: false, noLast: false, remont: { none: false, cosm: false, euro: false } };
   var fstate = { new: false, old: false, gone: false, own: false, owner: false };
   var pinned = {};
+  var priceCap = 15;
+  try { var _pc = parseInt(localStorage.getItem('g31_pricecap'), 10); if (_pc >= 5 && _pc <= 15) priceCap = _pc; } catch (e) {}
   var pinLevels = [0, 5, 10, 15];
   var pinLevel = 5;
   try { var _pl = parseInt(localStorage.getItem('g31_pinlevel'), 10); if (!isNaN(_pl) && [0,5,10,15].indexOf(_pl) >= 0) pinLevel = _pl; } catch (e) {}
@@ -247,6 +249,7 @@
     if (fstate.owner) {
       list = list.filter(function (i) { return !!i.owner; });
     }
+    list = list.filter(function (i) { return (i.price || 0) <= priceCap * 1e6; });
     if (fstate.new || fstate.old) {
       list = list.filter(function (i) {
         var a = ageDays(i);
@@ -260,6 +263,38 @@
     pinned = {};
     currentList().slice(0, 5).forEach(function (i) { pinned[String(i.id)] = true; });
   }
+  function openPriceMenu(btn) {
+    var old = document.querySelector('.pcmenu');
+    if (old) { old.remove(); if (old.__for === btn) return; }
+    var menu = document.createElement('div');
+    menu.className = 'pcmenu';
+    menu.__for = btn;
+    for (var v = 5; v <= 15; v++) {
+      (function (val) {
+        var b = document.createElement('button');
+        b.textContent = val + ' млн ₽';
+        if (val === priceCap) b.className = 'on';
+        b.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          priceCap = val;
+          try { localStorage.setItem('g31_pricecap', String(val)); } catch (e) {}
+          menu.remove();
+          repinTop();
+        });
+        menu.appendChild(b);
+      })(v);
+    }
+    document.body.appendChild(menu);
+    var r = btn.getBoundingClientRect();
+    menu.style.top = Math.round(r.bottom + 6) + 'px';
+    menu.style.left = Math.max(8, Math.round(r.left - 40)) + 'px';
+    setTimeout(function () {
+      document.addEventListener('click', function close(ev) {
+        if (!menu.contains(ev.target)) { menu.remove(); document.removeEventListener('click', close); }
+      });
+    }, 0);
+  }
+
   function repinTop() {
     selected = null;
     suppressAutoSelect = true;
@@ -417,7 +452,7 @@
     var _lvlcls = (_any ? ' on' : '') + ' l' + pinLevel;
     var head = '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span><span class="caddr"></span>' +
-      '<span class="cmln ccur">' + priceIcon() + '</span>' +
+      '<span class="cmln ccur"><button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ <span class="pchev">▾</span></button></span>' +
       '<span class="cm2"><button id="areaBtn" class="areabtn" aria-label="важность площади">' + areaIcon() + '</button></span>' +
       '<span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' + fractionIcon() + '</button></span>' +
       '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button></span></div>';
@@ -526,6 +561,9 @@
       buildControls();
       repinTop();
     });
+
+    var pb = document.getElementById('priceBtn');
+    if (pb) pb.addEventListener('click', function (ev) { ev.stopPropagation(); openPriceMenu(pb); });
 
     var hb = document.getElementById('hmapBtn');
     if (hb) hb.addEventListener('click', function () {
