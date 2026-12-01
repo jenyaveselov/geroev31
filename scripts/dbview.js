@@ -715,7 +715,7 @@
     var _tries = 0;
     (function loadDb() {
       _tries++;
-      fetch(_base + 'scripts/db.json')
+      fetch(_base + 'scripts/db.json?v=' + ((document.querySelector('meta[name="dbver"]') || {}).content || Date.now()))
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (d) { db = d; startApp(); })
         .catch(function (e) {
