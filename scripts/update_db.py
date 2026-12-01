@@ -168,6 +168,18 @@ def main():
             prev["gone_at"] = today
         items.append(prev)
 
+    _avp = os.path.join(BASE, "avito_items.json")
+    if os.path.exists(_avp):
+        try:
+            _extra = json.load(open(_avp, encoding="utf-8"))
+        except Exception:
+            _extra = []
+        _have = {str(i.get("id")) for i in items}
+        for _e in _extra:
+            if str(_e.get("id")) not in _have:
+                items.append(_e)
+                _have.add(str(_e.get("id")))
+
     _groups = {}
     for it in items:
         if it.get("status") == "gone":
