@@ -3,15 +3,59 @@
     "title": "Пешеход",
     "desc": "Важность близости: уровень 0–3. Стоит в шапке таблицы, кликом переключает вес.",
     "file": "icons/walker.svg",
-    "states": ["l0", "l1", "l2", "l3"],
-    "stateNames": ["контур", "ноги жёлтые", "до середины", "всё зелёное"]
+    "states": [
+      "l0",
+      "l1",
+      "l2",
+      "l3"
+    ],
+    "stateNames": [
+      "контур",
+      "ноги жёлтые",
+      "до середины",
+      "всё зелёное"
+    ]
+  },
+  "walker-1": {
+    "title": "Пешеход 1",
+    "desc": "Приоритет близости: минимальный",
+    "file": "icons/walker-1.svg",
+    "states": [],
+    "stateNames": []
+  },
+  "walker-2": {
+    "title": "Пешеход 2",
+    "desc": "Приоритет близости: ниже среднего",
+    "file": "icons/walker-2.svg",
+    "states": [],
+    "stateNames": []
+  },
+  "walker-3": {
+    "title": "Пешеход 3",
+    "desc": "Приоритет близости: выше среднего",
+    "file": "icons/walker-3.svg",
+    "states": [],
+    "stateNames": []
+  },
+  "walker-4": {
+    "title": "Пешеход 4",
+    "desc": "Приоритет близости: максимальный",
+    "file": "icons/walker-4.svg",
+    "states": [],
+    "stateNames": []
   },
   "minimap": {
     "title": "Миникарта",
     "desc": "Кнопка в шапке: снимает или возвращает топ-5 булавок.",
     "file": "icons/minimap.svg",
-    "states": ["off", "on"],
-    "stateNames": ["контур", "зелёная"]
+    "states": [
+      "off",
+      "on"
+    ],
+    "stateNames": [
+      "контур",
+      "зелёная"
+    ]
   },
   "equalizer": {
     "title": "Эквалайзер",
