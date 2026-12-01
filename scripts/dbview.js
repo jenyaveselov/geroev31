@@ -454,7 +454,15 @@
         if (e.target.closest('.mapbtn')) return;
         var id = tr.getAttribute('data-id');
         var it = db.items.filter(function (x) { return String(x.id) === id; })[0];
-        if (it) select(it);
+        if (!it) return;
+        if (String(selected) === String(it.id)) {
+          selected = null;
+          suppressAutoSelect = true;
+          render();
+          syncPins();
+          return;
+        }
+        select(it);
       });
     });
     Array.prototype.forEach.call(table.querySelectorAll('.cthumbs img'), function (t) {
