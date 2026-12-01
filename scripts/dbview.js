@@ -36,7 +36,7 @@
 
   var db = null, levels = loadL(), selected = null, suppressAutoSelect = false;
   var flt = { noFirst: false, noLast: false, remont: { none: false, cosm: false, euro: false } };
-  var fstate = { new: false, old: false, gone: false, own: false };
+  var fstate = { new: false, old: false, gone: false, own: false, owner: false };
   var pinned = {};
   var table = document.getElementById('dbtable');
   var host = document.getElementById('cardHost');
@@ -114,6 +114,7 @@
     var out = '', age = ageDays(i);
     if (age <= 7) out += '<span class="dbadge new">Новое</span>';
     else if (age > 60) out += '<span class="dbadge old">висит ' + age + ' дн.</span>';
+    if (i.owner) out += '<span class="dbadge ownflag">Собственник</span>';
     if (i.src === 'avito') out += '<span class="dbadge own">Авито</span>';
     else if (i.src === 'manual') out += '<span class="dbadge own">вручную</span>';
     var d = dropOf(i);
@@ -239,6 +240,9 @@
     list = ranked(db.items);
     if (fstate.own) {
       list = list.filter(function (i) { return i.src === 'avito' || i.src === 'manual'; });
+    }
+    if (fstate.owner) {
+      list = list.filter(function (i) { return !!i.owner; });
     }
     if (fstate.new || fstate.old) {
       list = list.filter(function (i) {
@@ -376,6 +380,7 @@
       '</div>' +
       '<p class="meta">' + (i.floor ? (i.floors_total ? i.floor + " этаж из " + i.floors_total + " · " : i.floor + " этаж · ") : "") +
         hl(i.walk + " мин пешком", dCls) + " · " + hl(i.dist + " м", dCls) + "</p>" +
+      (i.owner ? '<span class="tag ownertag">Собственник</span> ' : "") +
       (repair ? '<span class="tag">' + repair + "</span>" : "") +
       '<div class="dtext">' +
         (pc.pros.length ? '<p class="why"><b>Плюсы:</b> ' + pc.pros.join(", ") + ".</p>" : "") +
