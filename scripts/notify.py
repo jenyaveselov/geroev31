@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Отправляет в Telegram отчёт об изменениях (если есть что отправлять)."""
-import json, os, sys, urllib.request, urllib.parse
+import hashlib, json, os, sys, urllib.request, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHANGES = os.path.join(ROOT, "scripts", "changes.json")
@@ -35,6 +35,16 @@ if not lines:
     print("telegram: изменений нет — не шлю")
     sys.exit(0)
 
+LAST = os.path.join(ROOT, "scripts", "tg_last.json")
+digest = hashlib.sha1(("\n".join(lines)).encode("utf-8")).hexdigest()
+try:
+    prev = json.load(open(LAST, encoding="utf-8"))
+except Exception:
+    prev = {}
+if prev.get("hash") == digest:
+    print("telegram: такой дайджест уже отправляли — пропускаю")
+    sys.exit(0)
+
 text = "🏠 <b>Подборка у пр. Героев 31 обновилась</b>\n" + "\n".join(lines[:15])
 text += f'\n<a href="{BASE}">Открыть страницу</a>'
 
@@ -49,5 +59,6 @@ req = urllib.request.Request(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
 try:
     with urllib.request.urlopen(req, timeout=20) as r:
         print("telegram ok:", json.loads(r.read().decode()).get("ok"))
+    json.dump({"hash": digest, "ts": ch.get("ts", "")}, open(LAST, "w", encoding="utf-8"))
 except Exception as e:
     print("telegram error:", e, file=sys.stderr)
