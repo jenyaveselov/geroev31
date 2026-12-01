@@ -98,5 +98,12 @@
     "file": "icons/fraction-3.svg",
     "states": [],
     "stateNames": []
+  },
+  "price": {
+    "title": "Цена квартиры",
+    "desc": "Обозначение столбца стоимости",
+    "file": "icons/price.svg",
+    "states": [],
+    "stateNames": []
   }
 }
