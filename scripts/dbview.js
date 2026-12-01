@@ -486,6 +486,7 @@
       } else {
         currentList().slice(0, 5).forEach(function (i) { pinned[String(i.id)] = true; });
       }
+      suppressAutoSelect = true;
       syncPins();
       render();
     });
