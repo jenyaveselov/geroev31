@@ -25,22 +25,15 @@
   },
   "walker-2": {
     "title": "Пешеход 2",
-    "desc": "Приоритет близости: ниже среднего",
+    "desc": "Приоритет близости: средний",
     "file": "icons/walker-2.svg",
     "states": [],
     "stateNames": []
   },
   "walker-3": {
     "title": "Пешеход 3",
-    "desc": "Приоритет близости: выше среднего",
-    "file": "icons/walker-3.svg",
-    "states": [],
-    "stateNames": []
-  },
-  "walker-4": {
-    "title": "Пешеход 4",
     "desc": "Приоритет близости: максимальный",
-    "file": "icons/walker-4.svg",
+    "file": "icons/walker-3.svg",
     "states": [],
     "stateNames": []
   },
