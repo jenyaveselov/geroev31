@@ -413,6 +413,8 @@ html{overflow-anchor:none}
 .dblist .cm2{width:50px!important;flex:0 0 50px!important}
 .dblist .cppm{width:60px!important;flex:0 0 60px!important}
 .dblist .cwalk{width:28px!important;flex:0 0 28px!important}
+.dblist .cnum,.dblist .cmln,.dblist .cm2,.dblist .cppm,.dblist .cwalk{width:48px!important;flex:0 0 48px!important}
+.areabtn svg{width:auto!important;height:auto!important}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 <button id="openSet" class="setbtn" aria-label="Настройки">__ICON_EQ__</button>
@@ -421,9 +423,11 @@ html{overflow-anchor:none}
   <div class="dbfilters">
     <button data-f="new">Новые</button>
     <button data-f="old">Долго висят</button>
-    <button data-f="gone">Выбывшие</button>
-    <button data-f="own">Свои</button>
     <button data-f="owner">От собственника</button>
+    <button data-f="src:avito">Авито</button>
+    <button data-f="src:cian">ЦИАН</button>
+    <button data-f="src:domclick">Домклик</button>
+    <button data-f="src:2gis">2ГИС</button>
   </div>
   <div class="dbw" id="dbw"></div>
 </div></div>
