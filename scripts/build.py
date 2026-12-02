@@ -325,6 +325,52 @@ def main():
     dbv = open(os.path.join(sc, "dbview.html"), encoding="utf-8").read()
     dbjs = open(os.path.join(sc, "dbview.js"), encoding="utf-8").read()
     _dbraw = json.loads(open(os.path.join(sc, "db.json"), encoding="utf-8").read())
+
+    # --- ремонт: разметка по тексту объявления ---
+    _NEG = ["без ремонта", "требует ремонта", "требуется ремонт", "нужен ремонт",
+            "под отделку", "под ремонт", "черновая", "предчистовая", "без отделки",
+            "голые стены", "не пригодна для проживания"]
+    _COSM = ["косметический ремонт", "косметический", "жилое состояние", "требует косметического"]
+    _EURO = ["евроремонт", "евро-ремонт", "дизайнерский", "дорогой ремонт", "свежий ремонт",
+             "качественный ремонт", "ремонт от застройщика", "под ключ", "заезжай",
+             "готова к заселению", "готовы к заселению", "в отличном состоянии",
+             "современный ремонт", "стильный ремонт"]
+
+    def _remont(it):
+        t = " ".join(str(v) for v in (it.get("desc"), it.get("text")) if isinstance(v, str)).lower()
+        if not t:
+            return None
+        neg = sum(1 for p in _NEG if p in t)
+        cosm = sum(1 for p in _COSM if p in t)
+        euro = sum(1 for p in _EURO if p in t)
+        if neg and euro:
+            euro = max(0, euro - 1)
+        if euro > neg and euro >= cosm:
+            return 3 if "дизайнер" in t else 2
+        if neg > euro and neg >= cosm:
+            return 0
+        if cosm:
+            return 1
+        return None
+
+    _manual = {}
+    _mpath = os.path.join(sc, "remont_manual.json")
+    if os.path.exists(_mpath):
+        try:
+            _manual = json.load(open(_mpath, encoding="utf-8"))
+        except Exception:
+            _manual = {}
+
+    for _it in _dbraw.get("items", []):
+        _lv = _remont(_it)
+        _src = "text"
+        if _manual.get(str(_it.get("id"))) is not None:
+            _lv = int(_manual[str(_it.get("id"))])
+            _src = "manual"
+        if _lv is not None:
+            _it["remont_level"] = _lv
+            _it["remont_src"] = _src
+
     for _it in _dbraw.get("items", []):
         _it.pop("desc", None)
         _it.pop("kw", None)
