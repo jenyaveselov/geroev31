@@ -489,12 +489,32 @@ html{overflow-anchor:none}
 .ymcl{color:#fff;font:700 12px "Segoe UI",Arial}
 
 .sblock{margin-top:14px;padding-top:4px}
-.slegend{display:flex;justify-content:space-between;margin-left:96px;margin-bottom:6px;
+.slegend{display:flex;margin-left:96px;margin-bottom:6px;
   font:10px "Segoe UI",Arial;color:#8b98a5;text-align:center}
-.slegend span{flex:1 1 0;padding:0 2px;line-height:1.1}
+.slegend span{flex:1 1 0;padding:0 2px;line-height:1.1;white-space:nowrap}
+.slegend span:nth-child(1){text-align:left}
+.slegend span:nth-child(5){text-align:right}
 .srow{display:flex;align-items:center;gap:8px;margin:7px 0}
 .sname{flex:0 0 88px;min-width:88px;font:600 12px "Segoe UI",Arial;color:#12202c}
 .srng{flex:1 1 auto;width:100%;height:22px;accent-color:#1f8a4c;cursor:pointer}
+
+.fsbtn{position:absolute;top:8px;right:8px;z-index:60;width:34px;height:34px;border-radius:8px;
+  border:1px solid #cfd8e0;background:rgba(255,255,255,.95);font-size:18px;line-height:1;cursor:pointer;color:#12202c}
+body.mapfs .panel{display:none}
+body.mapfs #map{height:100vh}
+body.mapfs .fsbtn{top:12px;right:12px}
+.pinsheet{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;border-radius:16px 16px 0 0;
+  box-shadow:0 -8px 24px rgba(18,32,44,.25);transform:translateY(110%);transition:transform .25s ease;
+  max-height:62vh;overflow:auto;padding:10px 12px 16px}
+.pinsheet.on{transform:translateY(0)}
+.psgrab{width:38px;height:4px;border-radius:2px;background:#d5dee6;margin:2px auto 8px}
+.psx{position:absolute;right:10px;top:10px;border:0;background:#f2f6fa;border-radius:50%;width:30px;height:30px;
+  font-size:18px;line-height:1;cursor:pointer;color:#12202c}
+.psimg{width:100%;max-height:34vh;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px}
+.psprice{font:700 18px "Segoe UI",Arial;color:#12202c}
+.psppm{font:600 12px "Segoe UI",Arial;color:#1f8a4c;margin-left:6px}
+.psaddr{font:600 13px "Segoe UI",Arial;color:#12202c;margin-top:4px}
+.psmeta{font:12px "Segoe UI",Arial;color:#5c6b7a;margin-top:4px}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
