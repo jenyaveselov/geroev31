@@ -6,11 +6,12 @@
   ];
   var LEVELS = [
     { v: 0, name: 'Не важно', w: 0 },
-    { v: 1, name: 'Существенно', w: 0.34 },
-    { v: 2, name: 'Важно', w: 0.67 },
-    { v: 3, name: 'Очень важно', w: 1 }
+    { v: 1, name: '', w: 0.25 },
+    { v: 2, name: 'Существенно', w: 0.5 },
+    { v: 3, name: '', w: 0.75 },
+    { v: 4, name: 'Важно', w: 1 }
   ];
-  var DEFAULTS = { dist: 3, ppm: 1, area: 1, owner: 2 };
+  var DEFAULTS = { dist: 4, ppm: 2, area: 2, owner: 3 };
   var WALK_SVG = (window.ICONS && window.ICONS.walker) || '';
   function walkIcon() {
     var k = 'walker-' + (levels.dist + 1);
@@ -55,7 +56,7 @@
     try {
       var s = JSON.parse(localStorage.getItem('g31_levels2'));
       if (s && typeof s.dist === 'number') {
-        var cl = function (v) { v = +v || 0; return v > 3 ? 3 : (v < 0 ? 0 : v); };
+        var cl = function (v) { v = +v || 0; return v > 4 ? 4 : (v < 0 ? 0 : v); };
         return { dist: cl(s.dist), ppm: cl(s.ppm), area: cl(s.area), owner: cl(s.owner) };
       }
     } catch (e) {}
@@ -523,7 +524,8 @@
       suppressAutoSelect = true;
       render();
       syncPins();
-      scrollToSelected(idS);
+      if (document.body.classList.contains('mapfs')) showSheet(i);
+      else scrollToSelected(idS);
       return;
     }
     var before = table.querySelector('.trow[data-id="' + idS + '"]');
@@ -569,6 +571,7 @@
       suppressAutoSelect = true;
       render();
       syncPins();
+      if (document.body.classList.contains('mapfs')) hideSheet();
       return;
     }
     select(it, true);
@@ -667,7 +670,7 @@
 
     var wb = document.getElementById('walkBtn');
     if (wb) wb.addEventListener('click', function () {
-      levels.dist = (levels.dist + 1) % 3;
+      levels.dist = (levels.dist + 1) % 5;
       saveL();
       buildControls();
       repinTop();
@@ -678,7 +681,7 @@
 
     var pb = document.getElementById('ppmBtn');
     if (pb) pb.addEventListener('click', function () {
-      levels.ppm = (levels.ppm + 1) % 3;
+      levels.ppm = (levels.ppm + 1) % 5;
       saveL();
       buildControls();
       repinTop();
@@ -730,10 +733,10 @@
       '<button type="button" class="tgl' + (flt.mat.brick ? ' on' : '') + '" data-m="brick">Кирпичный</button>' +
       '<button type="button" class="tgl' + (flt.mat.mono ? ' on' : '') + '" data-m="mono">Монолитный</button></div></div>';
     html += '<div class="sblock">' +
-      '<div class="slegend"><span>Не важно</span><span>Существенно</span><span>Важно</span><span></span></div>';
+      '<div class="slegend"><span>Не важно</span><span></span><span>Существенно</span><span></span><span>Важно</span></div>';
     CRITS.forEach(function (c) {
       html += '<div class="srow"><span class="sname">' + c.name + '</span>' +
-        '<input type="range" class="srng" min="0" max="3" step="1" data-k="' + c.k + '" value="' + levels[c.k] + '"></div>';
+        '<input type="range" class="srng" min="0" max="4" step="1" data-k="' + c.k + '" value="' + levels[c.k] + '"></div>';
     });
     html += '</div>';
     box.innerHTML = html;
@@ -883,6 +886,65 @@
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pinSvg(n, sel));
   }
 
+  function buildMapUi() {
+    var map = document.getElementById('map');
+    if (!map || document.getElementById('fsBtn')) return;
+    var b = document.createElement('button');
+    b.id = 'fsBtn';
+    b.className = 'fsbtn';
+    b.title = 'Развернуть карту';
+    b.innerHTML = '&#9974;';
+    b.addEventListener('click', toggleMapFs);
+    map.appendChild(b);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('mapfs')) toggleMapFs();
+    });
+  }
+
+  function toggleMapFs() {
+    document.body.classList.toggle('mapfs');
+    var on = document.body.classList.contains('mapfs');
+    var b = document.getElementById('fsBtn');
+    if (b) b.innerHTML = on ? '&#10005;' : '&#9974;';
+    if (!on) hideSheet();
+    if (ymap) setTimeout(function () { ymap.container.fitToViewport(); }, 60);
+  }
+
+  function showSheet(it) {
+    var sh = document.getElementById('pinsheet');
+    if (!sh) {
+      sh = document.createElement('div');
+      sh.id = 'pinsheet';
+      sh.className = 'pinsheet';
+      document.body.appendChild(sh);
+    }
+    var ph = (it.photos || [])[0] || '';
+    sh.innerHTML =
+      '<div class="psgrab"></div>' +
+      '<button class="psx" id="psClose">&times;</button>' +
+      (ph ? '<img class="psimg" src="' + ph + '" alt="">' : '') +
+      '<div class="psbody">' +
+      '<div class="psprice">' + num(it.price / 1e6, 2) + ' млн ₽ <span class="psppm">' +
+      Math.round(it.ppm / 1000) + ' тыс. ₽/м²</span></div>' +
+      '<div class="psaddr">' + (it.addr || '') + '</div>' +
+      '<div class="psmeta">' + (it.floor ? it.floor + (it.floors_total ? '/' + it.floors_total : '') + ' эт · ' : '') +
+      num(it.area, 1) + ' м² · ' + (it.walk || 0) + ' мин пешком · ' + (it.dist || 0) + ' м' +
+      (it.year ? ' · ' + it.year + ' год' : '') + '</div>' +
+      '</div>';
+    sh.classList.add('on');
+    var cl = document.getElementById('psClose');
+    if (cl) cl.addEventListener('click', function (e) { e.stopPropagation(); hideSheet(); });
+    sh.addEventListener('click', function (e) {
+      if (e.target === sh) hideSheet();
+      else if (!e.target.closest('.psx')) { toggleMapFs(); }
+    });
+  }
+
+  function hideSheet() {
+    var sh = document.getElementById('pinsheet');
+    if (sh) sh.classList.remove('on');
+  }
+
   function initMap() {
     if (!window.ymaps || !document.getElementById('map')) return;
     ymaps.ready(function () {
@@ -891,11 +953,28 @@
       ymap = new ymaps.Map(el, {
         center: YCENTER,
         zoom: 13,
-        controls: ['zoomControl', 'fullscreenControl'],
+        controls: ['zoomControl'],
         suppressMapOpenBlock: true
       });
       ypins = new ymaps.GeoObjectCollection();
       ymap.geoObjects.add(ypins);
+      buildMapUi();
+      ymap.events.add('click', function (e) {
+        var coords = e.get('coords');
+        if (!coords) return;
+        var zoom = ymap.getZoom();
+        var proj = ymap.options.get('projection');
+        var gp = proj.toGlobalPixels(coords, zoom);
+        var best = null, bestD = 26;
+        Object.keys(pinned).forEach(function (id) {
+          var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+          if (!it || !it.lat) return;
+          var p2 = proj.toGlobalPixels([it.lat, it.lon], zoom);
+          var d = Math.hypot(p2[0] - gp[0], p2[1] - gp[1]);
+          if (d < bestD) { bestD = d; best = id; }
+        });
+        if (best) onPinClick(best);
+      });
       syncPins();
       fitPins();
     });
