@@ -707,7 +707,7 @@
       '<button type="button" class="tgl' + (flt.mat.brick ? ' on' : '') + '" data-m="brick">Кирпичный</button>' +
       '<button type="button" class="tgl' + (flt.mat.mono ? ' on' : '') + '" data-m="mono">Монолитный</button></div></div>';
     html += '<div class="sblock">' +
-      '<div class="slegend"><span>Не важно</span><span>Существенно</span><span>Важно</span><span>Очень важно</span></div>';
+      '<div class="slegend"><span>Не важно</span><span>Существенно</span><span>Важно</span><span></span></div>';
     CRITS.forEach(function (c) {
       html += '<div class="srow"><span class="sname">' + c.name + '</span>' +
         '<input type="range" class="srng" min="0" max="3" step="1" data-k="' + c.k + '" value="' + levels[c.k] + '"></div>';
@@ -848,11 +848,11 @@
 
   function pinSvg(n, sel) {
     var fill = sel ? '#ff9f1c' : '#b6dfa0';
-    var col = sel ? '#ffffff' : '#12202c';
+    var col = '#12202c';
     return '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 28 36">' +
       '<path d="M14 1.5c6.9 0 12.5 5.4 12.5 12.1 0 8.6-9.4 17.9-12.5 20.9C10.9 31.5 1.5 22.2 1.5 13.6 1.5 6.9 7.1 1.5 14 1.5z" ' +
       'fill="' + fill + '" stroke="#12202c" stroke-width="2.5"/>' +
-      '<text x="14" y="16" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="' + col + '">' + n + '</text>' +
+      '<text x="14" y="18" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="' + col + '">' + n + '</text>' +
       '</svg>';
   }
 
