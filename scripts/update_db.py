@@ -77,7 +77,7 @@ def fetch_all():
                     "dist": round(dist(lat, lon)),
                     "url": (o.get("url") or "").split("?")[0],
                     "text": (p.get("description") or "")[:1200],
-                    "photos": (p.get("images") or [])[:3],
+                    "photos": (p.get("images") or []),
                     "name": p.get("name") or "",
                 }
             if len(batch) < 20:
