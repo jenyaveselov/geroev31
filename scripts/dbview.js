@@ -914,47 +914,30 @@
     render();
     setTimeout(autoPinTop, 300);
     setTimeout(spreadPins, 1200);
+    setTimeout(loadDetail, 250);
     window.addEventListener('resize', spreadPins);
   }
-  if (!db) {
+  var detailLoaded = false;
+  function loadDetail() {
+    if (detailLoaded || !db) return;
+    detailLoaded = true;
     var _base = location.origin + location.pathname.replace(/[^\/]*$/, "");
-    var _ver = (document.querySelector('meta[name="dbver"]') || {}).content || '0';
-    var _tries = 0;
-    function dbFail(e) {
-      console.error('db load failed', e);
-      if (_tries < 4) { setTimeout(loadDb, 700 * _tries); return; }
-      db = { items: [], meta: {} };
-      startApp();
-      var t = document.getElementById('dbtable');
-      var box = t ? t.querySelector('.morewrap') : null;
-      if (box) {
-        box.innerHTML = 'Не удалось загрузить базу. <button id="retryBtn" style="margin-left:8px;border:1px solid #dbe3ea;' +
-          "background:#fff;border-radius:8px;padding:6px 12px;font:600 13px Segoe UI,Arial;cursor:pointer\">Повторить</button>";
-        var rb = document.getElementById('retryBtn');
-        if (rb) rb.addEventListener('click', function () { location.reload(); });
-      }
-    }
-    function loadDb() {
-      _tries++;
-      var q = 'scripts/dbpage.json?v=' + _ver + (_tries > 1 ? '&r=' + Date.now() : '');
-      var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-      var tmo = ctl ? setTimeout(function () { ctl.abort(); }, 60000) : null;
-      fetch(_base + q, { cache: _tries > 1 ? 'reload' : 'default', signal: ctl ? ctl.signal : undefined })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-        .then(function (txt) {
-          var d = JSON.parse(txt);
-          if (!d || !d.items || !d.items.length) throw new Error('empty db');
-          db = d;
-          startApp();
-        })
-        .catch(dbFail)
-        .then(function () { if (tmo) clearTimeout(tmo); });
-    }
-    var _hw = document.getElementById('dbtablehead');
-    if (_hw) _hw.innerHTML = buildHead();
-    if (table) table.innerHTML = '<div class="morewrap" style="color:#7b8894;font:14px Segoe UI,Arial">Загружаем базу…</div>';
-    loadDb();
+    fetch(_base + 'scripts/dbdetail.json', { cache: 'default' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (detail) {
+        db.items.forEach(function (it) {
+          var d = detail[String(it.id)];
+          if (d) {
+            if (d.photos) it.photos = d.photos;
+            if (d.url) it.url = d.url;
+          }
+        });
+        render();
+        syncPins();
+      })
+      .catch(function (e) { detailLoaded = false; console.error('detail load failed', e); });
   }
+
   function autoPinTop() {
     setTopPins();
     syncPins();
