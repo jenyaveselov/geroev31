@@ -417,8 +417,8 @@ html{overflow-anchor:none}
 .areabtn svg{width:auto!important;height:auto!important}
 
 @media (max-width:560px){
-  .dblist .thead .cm2,.dblist .thead .cppm{flex-direction:column;justify-content:center;gap:0}
-  .dblist .thead .hlabel{margin-left:0;font-size:9px;line-height:1.05}
+  .dblist .thead .cm2{justify-content:flex-end}
+  .dblist .thead .hlabel{margin-left:0}
   .dblist .thead{padding-top:4px;padding-bottom:4px}
 }
 
@@ -437,6 +437,20 @@ html{overflow-anchor:none}
 .hdrop{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;
   gap:10px;background:#fff;padding:2px 0 2px 6px;z-index:5;white-space:nowrap}
 .hdrop .pcapbtn{position:static;transform:none;background:none;padding:0}
+
+.dblist .thead .cppm{position:relative;overflow:visible}
+.hppm{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;
+  gap:5px;background:#fff;padding-left:4px;white-space:nowrap;z-index:6}
+.hdrop{right:26px}
+.aval{font:600 13px "Segoe UI",Arial;color:#12202c;text-align:center;padding:2px 2px 6px}
+.vtop,.vbot{font:10px "Segoe UI",Arial;color:#8b98a5;text-align:center;line-height:1}
+.vslide{position:relative;width:24px;height:160px;margin:6px auto 6px;touch-action:none;cursor:pointer}
+.vtrack{position:absolute;left:50%;top:0;transform:translateX(-50%);width:4px;height:100%;border-radius:2px;background:#cdd7df}
+.vknob{position:absolute;left:50%;width:12px;height:12px;border-radius:50%;background:#b6dfa0;
+  border:2px solid #12202c;box-sizing:border-box;transform:translate(-50%,-50%);z-index:2}
+.pcmenu.amenu{min-width:104px;padding:8px 10px 10px}
+.setbtn svg circle{fill:#b6dfa0!important}
+.setbtn svg rect{fill:#cdd7df!important}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 <button id="openSet" class="setbtn" aria-label="Настройки">__ICON_EQ__</button>
