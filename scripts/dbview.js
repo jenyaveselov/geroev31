@@ -738,7 +738,8 @@
       '<div class="slegend"><span>Не важно</span><span></span><span>Существенно</span><span></span><span>Важно</span></div>';
     CRITS.forEach(function (c) {
       html += '<div class="srow"><span class="sname">' + c.name + '</span>' +
-        '<input type="range" class="srng" min="0" max="4" step="1" data-k="' + c.k + '" value="' + levels[c.k] + '"></div>';
+        '<input type="range" class="srng" min="0" max="4" step="1" data-k="' + c.k + '" value="' + levels[c.k] +
+        '" style="--fill:' + (levels[c.k] / 4 * 100) + '%"></div>';
     });
     html += '</div>';
     box.innerHTML = html;
@@ -757,6 +758,7 @@
       var tmr = null;
       inp.addEventListener('input', function () {
         levels[inp.getAttribute('data-k')] = parseInt(inp.value, 10) || 0;
+        inp.style.setProperty('--fill', (levels[inp.getAttribute('data-k')] / 4 * 100) + '%');
         saveL();
         if (tmr) clearTimeout(tmr);
         tmr = setTimeout(function () { render(); syncPins(); }, 120);
