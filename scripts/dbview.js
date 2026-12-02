@@ -1,8 +1,7 @@
 (function () {
   var CRITS = [
     { k: 'ppm', name: '₽/метр' },
-    { k: 'dist', name: 'Близость' },
-    { k: 'owner', name: 'Собственник' }
+    { k: 'dist', name: 'Близость' }
   ];
   var LEVELS = [
     { v: 0, name: 'Не важно', w: 0 },
@@ -95,10 +94,10 @@
     if (!act.length) return [];
     var pDist = percentile(act, function (i) { return i.dist; }, false);
     var pPpm = percentile(act, function (i) { return i.ppm; }, false);
-    var sum = (wOf('dist') + wOf('ppm') + wOf('area') + wOf('owner')) || 1;
+    var sum = (wOf('dist') + wOf('ppm') + wOf('area')) || 1;
     var pArea = percentile(act, function (i) { return i.area; }, true);
     act.forEach(function (i) {
-      i._score = 100 * (wOf('dist') * pDist(i.dist) + wOf('ppm') * pPpm(i.ppm) + wOf('area') * pArea(i.area) + wOf('owner') * (i.owner ? 1 : 0)) / sum;
+      i._score = 100 * (wOf('dist') * pDist(i.dist) + wOf('ppm') * pPpm(i.ppm) + wOf('area') * pArea(i.area)) / sum;
     });
     act.sort(function (a, b) { return b._score - a._score; });
     act.forEach(function (i, k) { i._rank = k + 1; });
@@ -918,31 +917,42 @@
       sh.className = 'pinsheet';
       document.body.appendChild(sh);
     }
-    var ph = (it.photos || [])[0] || '';
-    sh.innerHTML =
-      '<div class="psgrab"></div>' +
-      '<button class="psx" id="psClose">&times;</button>' +
-      (ph ? '<img class="psimg" src="' + ph + '" alt="">' : '') +
-      '<div class="psbody">' +
-      '<div class="psprice">' + num(it.price / 1e6, 2) + ' млн ₽ <span class="psppm">' +
-      Math.round(it.ppm / 1000) + ' тыс. ₽/м²</span></div>' +
-      '<div class="psaddr">' + (it.addr || '') + '</div>' +
-      '<div class="psmeta">' + (it.floor ? it.floor + (it.floors_total ? '/' + it.floors_total : '') + ' эт · ' : '') +
-      num(it.area, 1) + ' м² · ' + (it.walk || 0) + ' мин пешком · ' + (it.dist || 0) + ' м' +
-      (it.year ? ' · ' + it.year + ' год' : '') + '</div>' +
-      '</div>';
+    sh.innerHTML = '<div class="psgrab"></div><button class="psx" id="psClose">&times;</button>' + descBlock(it);
     sh.classList.add('on');
     var cl = document.getElementById('psClose');
     if (cl) cl.addEventListener('click', function (e) { e.stopPropagation(); hideSheet(); });
-    sh.addEventListener('click', function (e) {
-      if (e.target === sh) hideSheet();
-      else if (!e.target.closest('.psx')) { toggleMapFs(); }
-    });
+    var wrap = sh.querySelector('.dthumbs');
+    if (wrap) {
+      wrap.addEventListener('click', function (e) {
+        var img = e.target.closest('img');
+        if (!img) return;
+        var all = Array.prototype.map.call(wrap.querySelectorAll('img'), function (x) { return x.getAttribute('src'); });
+        var k = Array.prototype.indexOf.call(wrap.querySelectorAll('img'), img);
+        if (all.length) { e.stopPropagation(); openPhoto(all, k); }
+      });
+    }
   }
 
   function hideSheet() {
     var sh = document.getElementById('pinsheet');
     if (sh) sh.classList.remove('on');
+  }
+
+  function nearestPinAt(clientX, clientY) {
+    if (!ymap) return null;
+    var zoom = ymap.getZoom();
+    var proj = ymap.options.get('projection');
+    var gp = ymap.converter.pageToGlobal([clientX + window.pageXOffset, clientY + window.pageYOffset]);
+    var best = null, bestD = 24;
+    Object.keys(pinned).forEach(function (id) {
+      var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+      if (!it || !it.lat || !it.lon) return;
+      var g2 = proj.toGlobalPixels([it.lat, it.lon], zoom);
+      var d = Math.sqrt(Math.pow(g2[0] - gp[0], 2) + Math.pow(g2[1] - gp[1], 2));
+      if (d < bestD) { bestD = d; best = id; }
+    });
+    window.__dbgHit = (best || '-') + '|' + Math.round(bestD) + '|' + Object.keys(pinned).length;
+    return best;
   }
 
   function initMap() {
