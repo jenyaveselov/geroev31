@@ -1521,9 +1521,38 @@ window.G31DB={"meta":{"updated_at":"2026-12-02","target":{"lat":59.8589707,"lon"
       });
       ycluster = new ymaps.Clusterer({
         groupByCoordinates: false,
-        clusterDisableClickZoom: false,
+        clusterDisableClickZoom: true,
+        clusterOpenBalloonOnClick: false,
+        clusterHint: 'Нажмите, чтобы раскрыть',
         geoObjectOpenBalloonOnClick: false,
+        zoomMargin: 40,
         preset: 'islands#darkGreenClusterIcons'
+      });
+      ycluster.events.add('click', function (e) {
+        var target = e.get('target');
+        if (!target || typeof target.getGeoObjects !== 'function') return;
+        var objs = target.getGeoObjects();
+        if (!objs || !objs.length) return;
+        if (objs.length === 1) {
+          var g = objs[0].geometry.getCoordinates();
+          ymap.setCenter(g, Math.min(19, ymap.getZoom() + 3), { duration: 200 });
+          return;
+        }
+        var lats = [], lons = [];
+        objs.forEach(function (o) {
+          var cd = o.geometry.getCoordinates();
+          lats.push(cd[0]); lons.push(cd[1]);
+        });
+        var b = [[Math.min.apply(null, lats), Math.min.apply(null, lons)],
+                 [Math.max.apply(null, lats), Math.max.apply(null, lons)]];
+        var span = Math.max.apply(null, lats) - Math.min.apply(null, lats) +
+                   Math.max.apply(null, lons) - Math.min.apply(null, lons);
+        if (span < 0.0008) {
+          var c0 = [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2];
+          ymap.setCenter(c0, Math.min(19, ymap.getZoom() + 2), { duration: 200 });
+        } else {
+          ymap.setBounds(b, { checkZoomRange: true, zoomMargin: 30, duration: 200 });
+        }
       });
       ymap.geoObjects.add(ycluster);
       syncPins();
