@@ -907,8 +907,27 @@
     var on = document.body.classList.contains('mapfs');
     var b = document.getElementById('fsBtn');
     if (b) b.innerHTML = on ? '&#10005;' : '&#9974;';
-    if (!on) hideSheet();
+    if (!on) { hideSheet(); }
     if (ymap) setTimeout(function () { ymap.container.fitToViewport(); }, 60);
+    if (on && selected != null) {
+      var it = db.items.filter(function (x) { return String(x.id) === String(selected); })[0];
+      if (it && it.lat && it.lon) {
+        setTimeout(function () {
+          ymap.setCenter([it.lat, it.lon], ymap.getZoom(), { duration: 200 });
+          showSheet(it);
+        }, 120);
+      }
+    }
+  }
+
+  function closeSheetAndClear() {
+    hideSheet();
+    if (selected != null) {
+      selected = null;
+      suppressAutoSelect = true;
+      render();
+      syncPins();
+    }
   }
 
   function showSheet(it) {
@@ -921,8 +940,9 @@
     }
     sh.innerHTML = '<div class="psgrab"></div><button class="psx" id="psClose">&times;</button>' + descBlock(it);
     sh.classList.add('on');
+    sh.onclick = function (e) { if (e.target === sh) { closeSheetAndClear(); } };
     var cl = document.getElementById('psClose');
-    if (cl) cl.addEventListener('click', function (e) { e.stopPropagation(); hideSheet(); });
+    if (cl) cl.addEventListener('click', function (e) { e.stopPropagation(); closeSheetAndClear(); });
     var wrap = sh.querySelector('.dthumbs');
     if (wrap) {
       wrap.addEventListener('click', function (e) {
