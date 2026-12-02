@@ -192,7 +192,7 @@
 
   function cardHtml(i) {
     var title = (i.rooms ? i.rooms + '-комната, ' : 'Студия, ') + num(i.area, 1) + ' м²';
-    var photos = (i.photos || []).slice(0, 6);
+    var photos = (i.photos || []);
     var pc = prosCons(i);
     var rank = parseInt(i._rank, 10) || 999;
     var boxCls = '';
@@ -458,7 +458,7 @@
   }
 
   function photosBlock(i) {
-    var ph = (i.photos || []).slice(0, 10);
+    var ph = (i.photos || []);
     if (!ph.length) return "";
     var h = '<div class="phblock"><div class="cthumbs">';
     ph.forEach(function (p, k) {
@@ -475,7 +475,7 @@
     var repair = typeof i.remont_level === "number"
       ? ["Без ремонта", "Косметический ремонт", "Евроремонт", "Дизайнерский ремонт"][i.remont_level]
       : "";
-    var ph = (i.photos || []).slice(0, 10);
+    var ph = (i.photos || []);
     var h = '<div class="dblock">';
     if (ph.length) {
       h += '<div class="cthumbs dthumbs">' + ph.map(function (p, k) {
@@ -690,9 +690,6 @@
   function buildControls() {
     var box = document.getElementById('dbw');
     var html = '';
-    CRITS.forEach(function (c) {
-      html += '<div class="dbline"><div class="dbname">' + c.name + '</div>' + segHtml('w', c.k, LEVELS, levels[c.k]) + '</div>';
-    });
     html += '<div class="dbline"><div class="dbname">Этаж</div><div class="toggles">' +
       '<button type="button" class="tgl' + (flt.noFirst ? ' on' : '') + '" data-t="noFirst">Не первый</button>' +
       '<button type="button" class="tgl' + (flt.noLast ? ' on' : '') + '" data-t="noLast">Не последний</button></div></div>';
@@ -709,6 +706,13 @@
       '<button type="button" class="tgl' + (flt.mat.panel ? ' on' : '') + '" data-m="panel">Панельный</button>' +
       '<button type="button" class="tgl' + (flt.mat.brick ? ' on' : '') + '" data-m="brick">Кирпичный</button>' +
       '<button type="button" class="tgl' + (flt.mat.mono ? ' on' : '') + '" data-m="mono">Монолитный</button></div></div>';
+    html += '<div class="sblock">' +
+      '<div class="slegend"><span>Не важно</span><span>Существенно</span><span>Важно</span><span>Очень важно</span></div>';
+    CRITS.forEach(function (c) {
+      html += '<div class="srow"><span class="sname">' + c.name + '</span>' +
+        '<input type="range" class="srng" min="0" max="3" step="1" data-k="' + c.k + '" value="' + levels[c.k] + '"></div>';
+    });
+    html += '</div>';
     box.innerHTML = html;
 
     var rst = box.querySelector('#dbrst');
@@ -721,13 +725,19 @@
       buildControls();
       repinTop();
     });
-    Array.prototype.forEach.call(box.querySelectorAll('.seg button'), function (b) {
-      b.addEventListener('click', function () {
-        var seg = b.parentNode;
-        Array.prototype.forEach.call(seg.querySelectorAll('button'), function (x) { x.classList.remove('on'); });
-        b.classList.add('on');
-        levels[b.getAttribute('data-key')] = +b.getAttribute('data-v');
+    Array.prototype.forEach.call(box.querySelectorAll('.srng'), function (inp) {
+      var tmr = null;
+      inp.addEventListener('input', function () {
+        levels[inp.getAttribute('data-k')] = parseInt(inp.value, 10) || 0;
         saveL();
+        if (tmr) clearTimeout(tmr);
+        tmr = setTimeout(function () { render(); syncPins(); }, 120);
+      });
+      inp.addEventListener('change', function () {
+        levels[inp.getAttribute('data-k')] = parseInt(inp.value, 10) || 0;
+        saveL();
+        selected = null;
+        suppressAutoSelect = true;
         repinTop();
       });
     });
