@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "flat-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add index.html scripts/db.json scripts/db.js scripts/dbview.js scripts/dbview.html scripts/build.py
+          git add -A index.html scripts
           if git diff --staged --quiet; then
             echo "no changes"
           else
