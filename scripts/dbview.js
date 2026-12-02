@@ -109,15 +109,15 @@
     if (flt.noLast && floorsTotal(i) && floorNum(i) === floorsTotal(i)) return false;
     var y = parseInt(i.year, 10) || 0;
     var anyY = flt.year.old || flt.year.mid || flt.year.fresh;
-    if (anyY) {
-      var okY = (flt.year.old && y && y < 2000) ||
+    if (anyY && y) {
+      var okY = (flt.year.old && y < 2000) ||
                 (flt.year.mid && y >= 2000 && y <= 2011) ||
                 (flt.year.fresh && y > 2011);
       if (!okY) return false;
     }
     var mt = (i.material || '').toLowerCase();
     var anyM = flt.mat.panel || flt.mat.brick || flt.mat.mono;
-    if (anyM) {
+    if (anyM && mt) {
       var okM = (flt.mat.panel && mt.indexOf('панел') === 0) ||
                 (flt.mat.brick && mt.indexOf('кирп') === 0) ||
                 (flt.mat.mono && mt.indexOf('монол') === 0);
@@ -125,7 +125,7 @@
     }
     var rl = i.remont_level;
     var anyR = flt.remont.none || flt.remont.cosm || flt.remont.euro;
-    if (anyR) {
+    if (anyR && typeof rl === 'number') {
       var ok = false;
       if (flt.remont.none && rl === 0) ok = true;
       if (flt.remont.cosm && rl === 1) ok = true;
@@ -623,6 +623,8 @@
     list.forEach(function (it, k) { it._rank = k + 1; });
     if (!selected && list.length && !suppressAutoSelect) selected = list[0].id;
     suppressAutoSelect = false;
+    var _fc = document.getElementById('foundcount');
+    if (_fc) _fc.textContent = 'Найдено: ' + list.length;
     var _headEl = document.getElementById('dbtablehead');
     if (_headEl) _headEl.innerHTML = buildHead();
     var _rows = list.slice(0, shown);
@@ -876,7 +878,7 @@
     var col = '#12202c';
     return '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 28 36">' +
       '<path d="M14 1.5c6.9 0 12.5 5.4 12.5 12.1 0 8.6-9.4 17.9-12.5 20.9C10.9 31.5 1.5 22.2 1.5 13.6 1.5 6.9 7.1 1.5 14 1.5z" ' +
-      'fill="' + fill + '" stroke="#12202c" stroke-width="2.5"/>' +
+      'fill="' + fill + '" stroke="#12202c" stroke-width="1.6"/>' +
       '<text x="14" y="18" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="' + col + '">' + n + '</text>' +
       '</svg>';
   }
