@@ -928,9 +928,14 @@
       wrap.addEventListener('click', function (e) {
         var img = e.target.closest('img');
         if (!img) return;
-        var all = Array.prototype.map.call(wrap.querySelectorAll('img'), function (x) { return x.getAttribute('src'); });
-        var k = Array.prototype.indexOf.call(wrap.querySelectorAll('img'), img);
-        if (all.length) { e.stopPropagation(); openPhoto(all, k); }
+        e.stopPropagation();
+        var imgs = wrap.querySelectorAll('img');
+        var k = Array.prototype.indexOf.call(imgs, img);
+        if (k < imgs.length - 1) {
+          imgs[k + 1].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+        } else {
+          imgs[0].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+        }
       });
     }
   }
