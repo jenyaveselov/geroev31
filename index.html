@@ -1167,9 +1167,32 @@ window.G31DB={"meta":{"updated_at":"2026-12-02","target":{"lat":59.8589707,"lon"
     return h;
   }
 
-  function select(i, noScroll) {
+  function scrollToSelected(idS) {
+    var el = table.querySelector('.trow[data-id="' + idS + '"]');
+    if (!el) {
+      var lst = currentList();
+      var idx = -1;
+      for (var q = 0; q < lst.length; q++) if (String(lst[q].id) === String(idS)) { idx = q; break; }
+      if (idx >= shown) { shown = idx + 20; render(); el = table.querySelector('.trow[data-id="' + idS + '"]'); }
+    }
+    if (!el) return;
+    var head = document.getElementById('dbtablehead');
+    var target = head ? head.getBoundingClientRect().bottom : 245;
+    var delta = el.getBoundingClientRect().top - target - 2;
+    if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: 'smooth' });
+  }
+
+  function select(i, fromPin) {
     if (!i) return;
     var idS = String(i.id);
+    if (fromPin) {
+      selected = i.id;
+      suppressAutoSelect = true;
+      render();
+      syncPins();
+      scrollToSelected(idS);
+      return;
+    }
     var before = table.querySelector('.trow[data-id="' + idS + '"]');
     var top0 = before ? before.getBoundingClientRect().top : null;
     var prev = selected != null ? table.querySelector('.trow[data-id="' + selected + '"]') : null;
@@ -1215,7 +1238,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-02","target":{"lat":59.8589707,"lon"
       syncPins();
       return;
     }
-    select(it);
+    select(it, true);
   }
 
   function buildRows(list) {
