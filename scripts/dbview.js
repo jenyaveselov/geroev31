@@ -306,14 +306,8 @@
     menu.className = 'pcmenu amenu';
     menu.__for = btn;
 
-    var val = document.createElement('div');
-    val.className = 'aval';
-    val.textContent = areaLabel();
-
-    var top = document.createElement('div');
-    top.className = 'vtop';
-    top.textContent = String(AREA_MAX);
-
+    var wrap = document.createElement('div');
+    wrap.className = 'vwrap';
     var host = document.createElement('div');
     host.className = 'vslide';
     var track = document.createElement('div');
@@ -323,15 +317,23 @@
     host.appendChild(track);
     host.appendChild(knob);
 
-    var bot = document.createElement('div');
-    bot.className = 'vbot';
-    bot.textContent = String(AREA_MIN);
+    var labels = document.createElement('div');
+    labels.className = 'vlabels';
+    for (var v = AREA_MAX; v >= AREA_MIN; v -= AREA_STEP) {
+      var sp = document.createElement('span');
+      sp.textContent = String(v);
+      sp.style.top = ((AREA_MAX - v) / (AREA_MAX - AREA_MIN) * 100) + '%';
+      labels.appendChild(sp);
+    }
+
+    wrap.appendChild(host);
+    wrap.appendChild(labels);
+    menu.appendChild(wrap);
 
     var tmr = null, drag = false;
 
     function paint(v) {
-      var p = (AREA_MAX - v) / (AREA_MAX - AREA_MIN);
-      knob.style.top = Math.round(p * 1000) / 10 + '%';
+      knob.style.top = ((AREA_MAX - v) / (AREA_MAX - AREA_MIN) * 100) + '%';
     }
 
     function fromY(y) {
@@ -347,7 +349,6 @@
       var v = fromY(y);
       if (v === areaMin) return;
       areaMin = v;
-      val.textContent = areaLabel();
       paint(v);
       try { localStorage.setItem('g31_areamin', String(v)); } catch (e) {}
       if (tmr) clearTimeout(tmr);
@@ -360,9 +361,7 @@
       try { host.setPointerCapture(ev.pointerId); } catch (e) {}
       apply(ev.clientY);
     });
-    host.addEventListener('pointermove', function (ev) {
-      if (drag) apply(ev.clientY);
-    });
+    host.addEventListener('pointermove', function (ev) { if (drag) apply(ev.clientY); });
     host.addEventListener('pointerup', function () {
       if (!drag) return;
       drag = false;
@@ -374,15 +373,10 @@
 
     paint(areaMin);
 
-    menu.appendChild(val);
-    menu.appendChild(top);
-    menu.appendChild(host);
-    menu.appendChild(bot);
     document.body.appendChild(menu);
-
     var r = btn.getBoundingClientRect();
-    menu.style.top = Math.round(r.bottom + 6) + 'px';
-    menu.style.left = Math.max(8, Math.round(r.left - 34)) + 'px';
+    menu.style.top = Math.round(r.bottom + 8) + 'px';
+    menu.style.left = Math.max(8, Math.round(r.left - 14)) + 'px';
     setTimeout(function () {
       document.addEventListener('click', function close(ev) {
         if (!menu.contains(ev.target)) { menu.remove(); document.removeEventListener('click', close); }
@@ -440,6 +434,17 @@
       var b = p.querySelector('.pnum') || p.querySelector('.mnum b');
       if (it && b && it._rank != null) b.textContent = it._rank;
     });
+  }
+
+  function hmapHtml() {
+    var ic = (window.ICONS && window.ICONS.minimap) || '';
+    if (!ic) return '';
+    var enc = encodeURIComponent(ic).replace(/'/g, '%27');
+    var w = pinLevel >= 15 ? 100 : (pinLevel >= 10 ? 66 : (pinLevel >= 5 ? 33 : 0));
+    var st = '-webkit-mask-image:url(\'data:image/svg+xml;charset=utf-8,' + enc + '\');' +
+      'mask-image:url(\'data:image/svg+xml;charset=utf-8,' + enc + '\');' +
+      'background:linear-gradient(90deg,#B6DFA0 0%,#B6DFA0 ' + w + '%,#12202C ' + w + '%,#12202C 100%)';
+    return '<span class="mm" style="' + st + '"></span>';
   }
 
   function spreadPins() {
@@ -632,8 +637,8 @@
 
   function buildRows(list) {
     var _any = Object.keys(pinned).length > 0;
-    var _hmap = (window.ICONS && window.ICONS.minimap) || '';
-    var _lvlcls = (_any ? ' on' : '') + ' l' + pinLevel;
+    var _hmap = hmapHtml();
+    var _lvlcls = (_any ? ' on' : '');
     var head = '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span><span class="caddr"></span>' +
       '<span class="cmln ccur"></span>' +
