@@ -357,7 +357,6 @@ def main():
     dbv = dbv.replace("__ICON_EQ__", _icons.get("equalizer", ""))
     icons_js = "window.ICONS=" + json.dumps(_icons, ensure_ascii=False) + ";\n"
     dbjs = icons_js + dbjs
-    open(os.path.join(sc, "db.js"), "w", encoding="utf-8").write("window.G31DB=" + dbjson + ";")
     dbv = dbv.replace("__DBJS__", dbjs)
     _parts = dbv.split("<!--SPLIT-->")
     tpl = tpl.replace("__DBTOP__", _parts[0])
