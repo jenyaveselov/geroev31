@@ -1,5 +1,7 @@
 (function () {
   var CRITS = [
+    { k: 'area', name: 'Площадь' },
+    { k: 'dist', name: 'Близость' },
     { k: 'owner', name: 'Собственник' }
   ];
   var LEVELS = [
@@ -90,9 +92,10 @@
     if (!act.length) return [];
     var pDist = percentile(act, function (i) { return i.dist; }, false);
     var pPpm = percentile(act, function (i) { return i.ppm; }, false);
-    var sum = (wOf('dist') + wOf('ppm') + wOf('owner')) || 1;
+    var sum = (wOf('dist') + wOf('ppm') + wOf('area') + wOf('owner')) || 1;
+    var pArea = percentile(act, function (i) { return i.area; }, true);
     act.forEach(function (i) {
-      i._score = 100 * (wOf('dist') * pDist(i.dist) + wOf('ppm') * pPpm(i.ppm) + wOf('owner') * (i.owner ? 1 : 0)) / sum;
+      i._score = 100 * (wOf('dist') * pDist(i.dist) + wOf('ppm') * pPpm(i.ppm) + wOf('area') * pArea(i.area) + wOf('owner') * (i.owner ? 1 : 0)) / sum;
     });
     act.sort(function (a, b) { return b._score - a._score; });
     act.forEach(function (i, k) { i._rank = k + 1; });
@@ -631,11 +634,11 @@
     syncPins();
   }
 
-  function buildRows(list) {
+  function buildHead() {
     var _any = Object.keys(pinned).length > 0;
     var _hmap = hmapHtml();
     var _lvlcls = (_any ? ' on' : '');
-    var head = '<div class="thead">' +
+    return '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span><span class="caddr"></span>' +
       '<span class="cmln ccur"></span>' +
       '<span class="cm2"><div class="hdrop">' +
@@ -644,7 +647,10 @@
       '</div></span>' +
       '<span class="cppm"><div class="hppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' + fractionIcon() + '</button><span class="hlabel">₽/м²</span></div></span>' +
       '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button></span></div>';
-    var html = head + '<div class="tbody">';
+  }
+
+  function buildRows(list) {
+    var html = '<div class="tbody">';
     list.forEach(function (i, k) {
       var rank = parseInt(i._rank, 10) || 999;
       var cls = 'trow' + (selected === i.id ? ' sel' : '');
@@ -690,6 +696,8 @@
     list.forEach(function (it, k) { it._rank = k + 1; });
     if (!selected && list.length && !suppressAutoSelect) selected = list[0].id;
     suppressAutoSelect = false;
+    var _headEl = document.getElementById('dbtablehead');
+    if (_headEl) _headEl.innerHTML = buildHead();
     var _rows = list.slice(0, shown);
     var _more = list.length > shown ? '<div class="morewrap"><button id="moreBtn">Показать ещё ' + Math.min(60, list.length - shown) + '</button></div>' : '';
     if (!list.length) _more = '<div class="morewrap" style="color:#7b8894;font:14px \'Segoe UI\',Arial">Под эти условия ничего не подошло — ослабьте фильтры.</div>';
@@ -929,7 +937,9 @@
     function loadDb() {
       _tries++;
       var q = 'scripts/db.json?v=' + _ver + (_tries > 1 ? '&r=' + Date.now() : '');
-      fetch(_base + q, { cache: _tries > 1 ? 'reload' : 'default' })
+      var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var tmo = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
+      fetch(_base + q, { cache: _tries > 1 ? 'reload' : 'default', signal: ctl ? ctl.signal : undefined })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
         .then(function (txt) {
           var d = JSON.parse(txt);
@@ -937,8 +947,12 @@
           db = d;
           startApp();
         })
-        .catch(dbFail);
+        .catch(dbFail)
+        .then(function () { if (tmo) clearTimeout(tmo); });
     }
+    var _hw = document.getElementById('dbtablehead');
+    if (_hw) _hw.innerHTML = buildHead();
+    if (table) table.innerHTML = '<div class="morewrap" style="color:#7b8894;font:14px Segoe UI,Arial">Загружаем базу…</div>';
     loadDb();
   }
   function autoPinTop() {
