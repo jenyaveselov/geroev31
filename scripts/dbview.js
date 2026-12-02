@@ -375,8 +375,8 @@
 
     document.body.appendChild(menu);
     var r = btn.getBoundingClientRect();
-    menu.style.top = Math.round(r.bottom + 8) + 'px';
-    menu.style.left = Math.max(8, Math.round(r.left - 14)) + 'px';
+    menu.style.top = Math.round(r.bottom - 1) + 'px';
+    menu.style.left = Math.max(8, Math.round(r.left)) + 'px';
     setTimeout(function () {
       document.addEventListener('click', function close(ev) {
         if (!menu.contains(ev.target)) { menu.remove(); document.removeEventListener('click', close); }
