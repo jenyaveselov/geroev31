@@ -468,6 +468,15 @@ html{overflow-anchor:none}
 
 #dbtablehead{position:sticky;top:245px;z-index:6;background:#fff;box-shadow:0 6px 12px rgba(18,32,44,.08)}
 #dbtablehead .thead{position:static!important;top:auto!important;box-shadow:none!important}
+
+.mplayer{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.map{touch-action:none;cursor:grab;overflow:hidden}
+.map.dragging{cursor:grabbing}
+.map .m.pin{transform:translate(-50%,-50%) scale(calc(1/var(--mz,1)));transform-origin:center}
+.map .target{transform:translate(-50%,-50%) scale(calc(1/var(--mz,1)))}
+.maphint{position:absolute;left:8px;bottom:8px;font:11px "Segoe UI",Arial;color:#5c6b7a;
+  background:rgba(255,255,255,.82);border-radius:6px;padding:3px 7px;pointer-events:none;transition:opacity .4s}
+.maphint.hide{opacity:0}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
