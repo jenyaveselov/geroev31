@@ -592,19 +592,13 @@ html{overflow-anchor:none}
 .dblock .go,.chead-right .go{margin-right:4px}
 .dblock .go:last-child,.chead-right .go:last-child{margin-right:0}
 
-.mm{display:block;width:32px;height:32px;background:#12202C;
-  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-  -webkit-mask-position:center;mask-position:center;
-  -webkit-mask-size:contain;mask-size:contain}
-.pcmenu.amenu{min-width:0;width:64px;padding:11px 0 11px 5px;border:0;border-top:0;
+.pcmenu.amenu{min-width:0;width:64px;padding:21px 0 21px 5px;border:0;border-top:0;
   border-radius:0 0 10px 10px;box-shadow:0 10px 18px rgba(18,32,44,.14)}
-.vwrap{display:flex;align-items:stretch;gap:8px;height:175px}
-.vslide{position:relative;width:20px;height:175px;touch-action:none;cursor:pointer}
-.vtrack{position:absolute;left:50%;top:0;transform:translateX(-50%);width:2px;height:100%;border-radius:1px;background:#E0E0E0}
-.vknob{position:absolute;left:50%;width:14px;height:14px;border-radius:50%;background:#B6DFA0;
+.vwrap{position:relative;width:59px;height:175px;touch-action:none;cursor:pointer}
+.vtrack{position:absolute;left:10px;top:0;width:2px;height:100%;border-radius:1px;background:#E0E0E0}
+.vknob{position:absolute;left:11px;width:14px;height:14px;border-radius:50%;background:#B6DFA0;
   border:2px solid #12202C;box-sizing:border-box;transform:translate(-50%,-50%);z-index:2}
-.vlabels{position:relative;width:31px;height:100%}
-.vlabels span{position:absolute;left:0;transform:translateY(-50%);font:13px "Segoe UI",Arial;color:#12202C;line-height:1}
+.vwrap span{position:absolute;left:28px;transform:translateY(-50%);font:13px "Segoe UI",Arial;color:#12202C;line-height:1}
 .setbtn svg circle{fill:#B6DFA0!important}
 .setbtn svg rect{fill:#000!important}
 .setbtn svg path{fill:#000!important}
@@ -960,26 +954,21 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
 
     var wrap = document.createElement('div');
     wrap.className = 'vwrap';
-    var host = document.createElement('div');
-    host.className = 'vslide';
     var track = document.createElement('div');
     track.className = 'vtrack';
     var knob = document.createElement('div');
     knob.className = 'vknob';
-    host.appendChild(track);
-    host.appendChild(knob);
-
     var labels = document.createElement('div');
     labels.className = 'vlabels';
+
+    wrap.appendChild(track);
+    wrap.appendChild(knob);
     for (var v = AREA_MAX; v >= AREA_MIN; v -= AREA_STEP) {
       var sp = document.createElement('span');
       sp.textContent = String(v);
       sp.style.top = ((AREA_MAX - v) / (AREA_MAX - AREA_MIN) * 100) + '%';
-      labels.appendChild(sp);
+      wrap.appendChild(sp);
     }
-
-    wrap.appendChild(host);
-    wrap.appendChild(labels);
     menu.appendChild(wrap);
 
     var tmr = null, drag = false;
@@ -989,7 +978,7 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
     }
 
     function fromY(y) {
-      var r = host.getBoundingClientRect();
+      var r = wrap.getBoundingClientRect();
       var p = (y - r.top) / (r.height || 1);
       p = Math.max(0, Math.min(1, p));
       var v = AREA_MAX - p * (AREA_MAX - AREA_MIN);
@@ -1007,21 +996,21 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
       tmr = setTimeout(function () { render(); }, 110);
     }
 
-    host.addEventListener('pointerdown', function (ev) {
+    wrap.addEventListener('pointerdown', function (ev) {
       ev.preventDefault();
       drag = true;
-      try { host.setPointerCapture(ev.pointerId); } catch (e) {}
+      try { wrap.setPointerCapture(ev.pointerId); } catch (e) {}
       apply(ev.clientY);
     });
-    host.addEventListener('pointermove', function (ev) { if (drag) apply(ev.clientY); });
-    host.addEventListener('pointerup', function () {
+    wrap.addEventListener('pointermove', function (ev) { if (drag) apply(ev.clientY); });
+    wrap.addEventListener('pointerup', function () {
       if (!drag) return;
       drag = false;
       selected = null;
       suppressAutoSelect = true;
       repinTop();
     });
-    host.addEventListener('pointercancel', function () { drag = false; });
+    wrap.addEventListener('pointercancel', function () { drag = false; });
 
     paint(areaMin);
 
@@ -1091,12 +1080,15 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
   function hmapHtml() {
     var ic = (window.ICONS && window.ICONS.minimap) || '';
     if (!ic) return '';
-    var enc = encodeURIComponent(ic).replace(/'/g, '%27');
-    var w = pinLevel >= 15 ? 100 : (pinLevel >= 10 ? 66 : (pinLevel >= 5 ? 33 : 0));
-    var st = '-webkit-mask-image:url(\'data:image/svg+xml;charset=utf-8,' + enc + '\');' +
-      'mask-image:url(\'data:image/svg+xml;charset=utf-8,' + enc + '\');' +
-      'background:linear-gradient(90deg,#B6DFA0 0%,#B6DFA0 ' + w + '%,#12202C ' + w + '%,#12202C 100%)';
-    return '<span class="mm" style="' + st + '"></span>';
+    var n = pinLevel >= 15 ? 3 : (pinLevel >= 10 ? 2 : (pinLevel >= 5 ? 1 : 0));
+    var panels = [
+      'M5 7.5 11 9.5 11 24.5 5 22.5Z',
+      'M13 9.5 19 7.5 19 22.5 13 24.5Z',
+      'M21 7.5 27 9.5 27 24.5 21 22.5Z'
+    ];
+    var fill = '';
+    for (var i = 0; i < n; i++) fill += '<path d="' + panels[i] + '" fill="#B6DFA0"/>';
+    return ic.replace(/<svg([^>]*)>/, '<svg$1>' + fill);
   }
 
   function spreadPins() {
