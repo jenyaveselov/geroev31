@@ -34,7 +34,7 @@
   var MAP_ON = '<i class="on"></i>';
   var MAP_OFF = '<i class="off"></i>';
 
-  var db = null, levels = loadL(), selected = null, suppressAutoSelect = false;
+  var db = null, levels = Object.assign({}, DEFAULTS), selected = null, suppressAutoSelect = false;
   var flt = { noFirst: true, noLast: true, remont: { none: false, cosm: false, euro: false },
               year: { old: false, mid: false, fresh: true },
               mat: { panel: false, brick: false, mono: false } };
