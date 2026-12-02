@@ -589,8 +589,14 @@
     var idS = String(i.id);
     var before = table.querySelector('.trow[data-id="' + idS + '"]');
     var top0 = before ? before.getBoundingClientRect().top : null;
+    var prev = selected != null ? table.querySelector('.trow[data-id="' + selected + '"]') : null;
+    var below = false;
+    if (prev && before && prev !== before) {
+      below = !!(prev.compareDocumentPosition(before) & 4);
+    }
     selected = i.id;
     render();
+    if (below) { syncPins(); return; }
     if (top0 !== null) {
       var after = table.querySelector('.trow[data-id="' + idS + '"]');
       if (after) {
