@@ -460,11 +460,18 @@ html{overflow-anchor:none}
 .setbtn svg circle{fill:#B6DFA0!important}
 .setbtn svg rect{fill:#000!important}
 .setbtn svg path{fill:#000!important}
+
+.setinline{background:#fff;padding:12px 10px 10px;border-bottom:1px solid #e6ecf2}
+.setinline .dbw{gap:9px}
+.setinline .dbfilters{margin-bottom:10px}
+.hppm .hlabel{margin-left:-16px}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
-<button id="openSet" class="setbtn" aria-label="Настройки">__ICON_EQ__</button>
-<div id="setDrawer" class="sdrawer"><div class="sdrawer-box">
-  <button class="sdrawer-x" id="closeSet">&times;</button>
+
+
+<!--SPLIT-->
+<div class="dbbottom">
+  <div class="setinline">
   <div class="dbfilters">
     <button data-f="new">Новые</button>
     <button data-f="old">Долго висят</button>
@@ -475,10 +482,7 @@ html{overflow-anchor:none}
     <button data-f="src:2gis">2ГИС</button>
   </div>
   <div class="dbw" id="dbw"></div>
-</div></div>
-
-<!--SPLIT-->
-<div class="dbbottom">
+</div>
   <div class="dblist" id="dbtable"></div>
 </div>
 <div id="pview" class="pview"><img id="pviewImg" alt=""></div>
