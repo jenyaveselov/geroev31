@@ -488,13 +488,13 @@ html{overflow-anchor:none}
 .ymaps-2-1-79-copyrights-promo,.ymaps-2-1-79-gototech{display:none!important}
 .ymcl{color:#fff;font:700 12px "Segoe UI",Arial}
 
-.sblock{margin-top:14px;padding-top:4px}
-.slegend{display:flex;margin-left:96px;margin-bottom:6px;
+.sblock{margin-top:6px;padding-top:0}
+.slegend{display:flex;margin-left:96px;margin-bottom:4px;
   font:10px "Segoe UI",Arial;color:#8b98a5;text-align:center}
 .slegend span{flex:1 1 0;padding:0 2px;line-height:1.1;white-space:nowrap}
 .slegend span:nth-child(1){text-align:left}
 .slegend span:nth-child(5){text-align:right}
-.srow{display:flex;align-items:center;gap:8px;margin:7px 0}
+.srow{display:flex;align-items:center;gap:8px;margin:5px 0}
 .sname{flex:0 0 88px;min-width:88px;font:600 12px "Segoe UI",Arial;color:#12202c}
 .srng{flex:1 1 auto;width:100%;height:22px;accent-color:#1f8a4c;cursor:pointer}
 
@@ -515,6 +515,12 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .psppm{font:600 12px "Segoe UI",Arial;color:#1f8a4c;margin-left:6px}
 .psaddr{font:600 13px "Segoe UI",Arial;color:#12202c;margin-top:4px}
 .psmeta{font:12px "Segoe UI",Arial;color:#5c6b7a;margin-top:4px}
+
+.pinsheet{padding:10px 12px 18px}
+.pinsheet .dblock{border:0;box-shadow:none;margin:0;padding:0;background:transparent}
+.pinsheet .dthumbs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:6px}
+.pinsheet .dthumbs img{flex:0 0 82%;max-height:30vh;object-fit:cover;border-radius:10px;scroll-snap-align:center}
+.ownf{font-weight:600}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
@@ -525,8 +531,7 @@ body.mapfs .fsbtn{top:12px;right:12px}
   <div class="dblist" id="dbtablehead"></div>
   <div class="setinline">
   <div class="dbfilters">
-    <button data-f="new">Новые</button>
-    <button data-f="old">Долго висят</button>
+    <button data-f="owner" class="ownf">Только от собственника</button>
   </div>
   <div class="dbw" id="dbw"></div>
 </div>
