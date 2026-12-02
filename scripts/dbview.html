@@ -472,7 +472,8 @@ html{overflow-anchor:none}
 .mplayer{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
 .map{touch-action:none;cursor:grab;overflow:hidden}
 .map.dragging{cursor:grabbing}
-.map .m.pin{transform:translate(-50%,-50%) scale(calc(1/var(--mz,1)));transform-origin:center}
+.map .m.pin{width:28px;height:28px;transform:translate(-50%,-72%) rotate(-45deg) scale(calc(1/var(--mz,1)));transform-origin:0 100%}
+.map .m.pin .pnum{font:700 12px "Segoe UI",Arial}
 .map .target{transform:translate(-50%,-50%) scale(calc(1/var(--mz,1)))}
 .maphint{position:absolute;left:8px;bottom:8px;font:11px "Segoe UI",Arial;color:#5c6b7a;
   background:rgba(255,255,255,.82);border-radius:6px;padding:3px 7px;pointer-events:none;transition:opacity .4s}
