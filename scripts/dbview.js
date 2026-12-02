@@ -6,10 +6,11 @@
   ];
   var LEVELS = [
     { v: 0, name: 'Не важно', w: 0 },
-    { v: 1, name: 'Существенно', w: 0.5 },
-    { v: 2, name: 'Важно', w: 1 }
+    { v: 1, name: 'Существенно', w: 0.34 },
+    { v: 2, name: 'Важно', w: 0.67 },
+    { v: 3, name: 'Очень важно', w: 1 }
   ];
-  var DEFAULTS = { dist: 2, ppm: 0, area: 1, owner: 2 };
+  var DEFAULTS = { dist: 3, ppm: 1, area: 1, owner: 2 };
   var WALK_SVG = (window.ICONS && window.ICONS.walker) || '';
   function walkIcon() {
     var k = 'walker-' + (levels.dist + 1);
@@ -35,19 +36,18 @@
 
   var db = null, levels = loadL(), selected = null, suppressAutoSelect = false;
   var flt = { noFirst: true, noLast: true, remont: { none: false, cosm: false, euro: false },
-              year: { old: false, mid: false, new: false, fresh: false },
+              year: { old: false, mid: false, fresh: true },
               mat: { panel: false, brick: false, mono: false } };
   var fstate = { new: false, old: false, owner: false };
   var srcFilter = { avito: false, cian: false, domclick: false, '2gis': false };
   var pinned = {};
   var priceCap = 12;
   var AREA_MIN = 20, AREA_MAX = 100, AREA_STEP = 10;
-  var areaMin = 50;
+  var areaMin = 40;
   var shown = 60;
   try { var _pc = parseInt(localStorage.getItem('g31_pricecap'), 10); if (_pc >= 5 && _pc <= 15) priceCap = _pc; } catch (e) {}
-  var pinLevels = [0, 5, 10, 15];
-  var pinLevel = 15;
-  try { var _pl = parseInt(localStorage.getItem('g31_pinlevel'), 10); if (!isNaN(_pl) && [0,5,10,15].indexOf(_pl) >= 0) pinLevel = _pl; } catch (e) {}
+  var pinLevels = [0, 10, 20, 9999];
+  var pinLevel = 9999;
   var table = document.getElementById('dbtable');
   var host = document.getElementById('cardHost');
 
@@ -55,8 +55,8 @@
     try {
       var s = JSON.parse(localStorage.getItem('g31_levels2'));
       if (s && typeof s.dist === 'number') {
-        var cl = function (v) { v = +v || 0; return v > 2 ? 2 : (v < 0 ? 0 : v); };
-        return { dist: cl(s.dist), ppm: cl(s.ppm), area: cl(s.area) };
+        var cl = function (v) { v = +v || 0; return v > 3 ? 3 : (v < 0 ? 0 : v); };
+        return { dist: cl(s.dist), ppm: cl(s.ppm), area: cl(s.area), owner: cl(s.owner) };
       }
     } catch (e) {}
     return Object.assign({}, DEFAULTS);
@@ -108,12 +108,11 @@
     if (flt.noFirst && floorNum(i) === 1) return false;
     if (flt.noLast && floorsTotal(i) && floorNum(i) === floorsTotal(i)) return false;
     var y = parseInt(i.year, 10) || 0;
-    var anyY = flt.year.old || flt.year.mid || flt.year.new || flt.year.fresh;
+    var anyY = flt.year.old || flt.year.mid || flt.year.fresh;
     if (anyY) {
-      var okY = (flt.year.old && y && y < 1980) ||
-                (flt.year.mid && y >= 1980 && y < 2000) ||
-                (flt.year.new && y >= 2000 && y < 2015) ||
-                (flt.year.fresh && y >= 2015);
+      var okY = (flt.year.old && y && y < 2000) ||
+                (flt.year.mid && y >= 2000 && y <= 2011) ||
+                (flt.year.fresh && y > 2011);
       if (!okY) return false;
     }
     var mt = (i.material || '').toLowerCase();
@@ -313,9 +312,9 @@
 
   function setTopPins() {
     pinned = {};
-    currentList().forEach(function (i) {
-      if (i.lat && i.lon) pinned[String(i.id)] = true;
-    });
+    var list = currentList().filter(function (i) { return i.lat && i.lon; });
+    var n = pinLevel >= 9999 ? list.length : pinLevel;
+    list.slice(0, n).forEach(function (i) { pinned[String(i.id)] = true; });
   }
   function areaLabel() {
     return 'от ' + areaMin + ' м²';
@@ -456,7 +455,9 @@
   function hmapHtml() {
     var ic = (window.ICONS && window.ICONS.minimap) || '';
     if (!ic) return '';
-    var n = pinLevel >= 15 ? 3 : (pinLevel >= 10 ? 2 : (pinLevel >= 5 ? 1 : 0));
+    var _pi = pinLevels.indexOf(pinLevel);
+    if (_pi < 0) _pi = 3;
+    var n = _pi;
     var panels = [
       'M5 7.5 11 9.5 11 24.5 5 22.5Z',
       'M13 9.5 19 7.5 19 22.5 13 24.5Z',
@@ -568,7 +569,7 @@
         var o = cluster[j];
         var step = n > 1 ? 20 / (n - 1) : 0;
         var tilt = n > 1 ? (j - (n - 1) / 2) * step : 0;
-        o.p.style.setProperty("--tilt", tilt + "deg");
+        o.p.style.setProperty("--tilt", "0deg");
         var _isSel = String(o.p.getAttribute("data-id")) === String(selected);
         o.p.style.zIndex = _isSel ? "9" : String(2 + j);
         o.p.__cluster = cluster.map(function (z) { return z.p; });
@@ -789,12 +790,7 @@
     if (hb) hb.addEventListener('click', function () {
       var idx = pinLevels.indexOf(pinLevel);
       pinLevel = pinLevels[(idx + 1) % pinLevels.length];
-      try { localStorage.setItem('g31_pinlevel', String(pinLevel)); } catch (e) {}
-      pinned = {};
-      if (pinLevel > 0) {
-        currentList().slice(0, pinLevel).forEach(function (i) { pinned[String(i.id)] = true; });
-      }
-      suppressAutoSelect = true;
+      setTopPins();
       render();
       syncPins();
     });
@@ -828,10 +824,9 @@
       '<button type="button" class="tgl' + (flt.remont.cosm ? ' on' : '') + '" data-r="cosm">Косметический</button>' +
       '<button type="button" class="tgl' + (flt.remont.euro ? ' on' : '') + '" data-r="euro">Евро+</button></div></div>';
     html += '<div class="dbline"><div class="dbname">Год дома</div><div class="toggles">' +
-      '<button type="button" class="tgl' + (flt.year.old ? ' on' : '') + '" data-y="old">до 1980</button>' +
-      '<button type="button" class="tgl' + (flt.year.mid ? ' on' : '') + '" data-y="mid">1980–2000</button>' +
-      '<button type="button" class="tgl' + (flt.year.new ? ' on' : '') + '" data-y="new">2000–2015</button>' +
-      '<button type="button" class="tgl' + (flt.year.fresh ? ' on' : '') + '" data-y="fresh">после 2015</button></div></div>';
+      '<button type="button" class="tgl' + (flt.year.old ? ' on' : '') + '" data-y="old">до 2000</button>' +
+      '<button type="button" class="tgl' + (flt.year.mid ? ' on' : '') + '" data-y="mid">2000–2011</button>' +
+      '<button type="button" class="tgl' + (flt.year.fresh ? ' on' : '') + '" data-y="fresh">после 2011</button></div></div>';
     html += '<div class="dbline"><div class="dbname">Дом</div><div class="toggles">' +
       '<button type="button" class="tgl' + (flt.mat.panel ? ' on' : '') + '" data-m="panel">Панельный</button>' +
       '<button type="button" class="tgl' + (flt.mat.brick ? ' on' : '') + '" data-m="brick">Кирпичный</button>' +
@@ -842,7 +837,7 @@
     if (rst) rst.addEventListener('click', function () {
       levels = Object.assign({}, DEFAULTS);
       flt = { noFirst: true, noLast: true, remont: { none: false, cosm: false, euro: false },
-              year: { old: false, mid: false, new: false, fresh: false },
+              year: { old: false, mid: false, fresh: true },
               mat: { panel: false, brick: false, mono: false } };
       saveL();
       buildControls();
@@ -997,12 +992,35 @@
       zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.18 : 1 / 1.18);
     }, { passive: false });
 
+    var pts = {}, pinchDist = 0, pinchScale = 1;
+    function ptCount() { return Object.keys(pts).length; }
     map.addEventListener('pointerdown', function (e) {
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (ptCount() === 2) {
+        var k = Object.keys(pts);
+        var a = pts[k[0]], b = pts[k[1]];
+        pinchDist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        pinchScale = s;
+        dragging = false;
+        return;
+      }
       if (e.target.closest('.m.pin')) return;
       dragging = true; moved = false;
       sx = e.clientX; sy = e.clientY; startTx = tx; startTy = ty;
       map.classList.add('dragging');
       try { map.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    map.addEventListener('pointermove', function (e) {
+      if (pts[e.pointerId]) { pts[e.pointerId].x = e.clientX; pts[e.pointerId].y = e.clientY; }
+      if (ptCount() === 2) {
+        var k = Object.keys(pts);
+        var a = pts[k[0]], b = pts[k[1]];
+        var d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        var r = map.getBoundingClientRect();
+        var mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top;
+        zoomAt(mx, my, (d / pinchDist) * pinchScale / s);
+        e.preventDefault();
+      }
     });
     map.addEventListener('pointermove', function (e) {
       if (!dragging) return;
@@ -1013,6 +1031,7 @@
       apply();
     });
     function endDrag(e) {
+      delete pts[e.pointerId];
       if (!dragging) return;
       dragging = false;
       map.classList.remove('dragging');
