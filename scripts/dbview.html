@@ -465,12 +465,17 @@ html{overflow-anchor:none}
 .setinline .dbw{gap:9px}
 .setinline .dbfilters{margin-bottom:10px}
 .hppm .hlabel{margin-left:-16px}
+
+#dbtablehead{position:sticky;top:245px;z-index:6;background:#fff;box-shadow:0 6px 12px rgba(18,32,44,.08)}
+#dbtablehead .thead{position:static!important;top:auto!important;box-shadow:none!important}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
 
 <!--SPLIT-->
 <div class="dbbottom">
+  
+  <div class="dblist" id="dbtablehead"></div>
   <div class="setinline">
   <div class="dbfilters">
     <button data-f="new">Новые</button>
