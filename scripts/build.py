@@ -332,8 +332,8 @@ def main():
         if _h and len(_h) > 2:
             _it["price_history"] = _h[-2:]
         _ph = _it.get("photos") or []
-        if len(_ph) > 12:
-            _it["photos"] = _ph[:12]
+        if len(_ph) > 40:
+            _it["photos"] = _ph[:40]
 
     # Ядро: всё, что нужно таблице/карте/фильтрам. Без фото и ссылок — они лениво.
     _core_keep = ("id", "addr", "area", "rooms", "floor", "floors_total", "price", "ppm", "dist", "walk",
