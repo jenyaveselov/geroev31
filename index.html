@@ -563,6 +563,22 @@ html{overflow-anchor:none}
   .dblist .thead .hlabel{margin-left:0;font-size:9px;line-height:1.05}
   .dblist .thead{padding-top:4px;padding-bottom:4px}
 }
+
+.dblist .thead .cm2{position:relative;overflow:visible}
+.abtn{z-index:5}
+.pcapbtn{font-size:11.5px}
+.pcmenu.amenu{min-width:118px;padding:6px}
+.aval{font:600 13px "Segoe UI",Arial;color:#12202c;text-align:center;padding:4px 2px 6px}
+.aslider{display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0 6px}
+.aslider span{font:10px "Segoe UI",Arial;color:#8b98a5}
+.vrng{writing-mode:vertical-lr;direction:rtl;-webkit-appearance:slider-vertical;appearance:slider-vertical;
+  width:22px;height:150px;accent-color:#b6dfa0;cursor:pointer}
+.aany{display:block;width:100%;border:0;background:#f2f6fa;border-radius:7px;padding:7px 6px;
+  font:12px "Segoe UI",Arial;color:#12202c;cursor:pointer}
+
+.hdrop{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;
+  gap:10px;background:#fff;padding:2px 0 2px 6px;z-index:5;white-space:nowrap}
+.hdrop .pcapbtn{position:static;transform:none;background:none;padding:0}
 </style>
 <span id="dbtitle" data-stamp="01.12 22:46" hidden></span>
 <button id="openSet" class="setbtn" aria-label="Настройки"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5.5 3v18M12 3v18M18.5 3v18"/></g><g fill="#b6dfa0" stroke="currentColor" stroke-width="1.95"><circle cx="5.5" cy="16" r="2.6"/><circle cx="12" cy="7" r="2.6"/><circle cx="18.5" cy="13" r="2.6"/></g></svg></button>
@@ -638,6 +654,8 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
   var srcFilter = { avito: false, cian: false, domclick: false, '2gis': false };
   var pinned = {};
   var priceCap = 12;
+  var areaMin = 50;
+  try { var _am = parseInt(localStorage.getItem('g31_areamin'), 10); if (!isNaN(_am) && _am >= 0 && _am <= 150) areaMin = _am; } catch (e) {}
   var shown = 60;
   try { var _pc = parseInt(localStorage.getItem('g31_pricecap'), 10); if (_pc >= 5 && _pc <= 15) priceCap = _pc; } catch (e) {}
   var pinLevels = [0, 5, 10, 15];
@@ -870,6 +888,7 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
       list = list.filter(function (i) { return !!i.owner; });
     }
     list = list.filter(function (i) { return (i.price || 0) <= priceCap * 1e6; });
+    if (areaMin) list = list.filter(function (i) { return (i.area || 0) >= areaMin; });
     var anySrc = Object.keys(srcFilter).some(function (k) { return srcFilter[k]; });
     if (anySrc) {
       list = list.filter(function (i) {
@@ -889,6 +908,80 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
     pinned = {};
     currentList().slice(0, pinLevel || 5).forEach(function (i) { pinned[String(i.id)] = true; });
   }
+  function areaLabel() {
+    return areaMin ? areaMin + '+ м²' : 'любая м²';
+  }
+
+  function openAreaMenu(btn) {
+    var old = document.querySelector('.pcmenu');
+    if (old) { old.remove(); if (old.__for === btn) return; }
+    var menu = document.createElement('div');
+    menu.className = 'pcmenu amenu';
+    menu.__for = btn;
+
+    var val = document.createElement('div');
+    val.className = 'aval';
+    val.textContent = areaLabel();
+
+    var wrap = document.createElement('div');
+    wrap.className = 'aslider';
+    var top = document.createElement('span');
+    top.textContent = '150';
+    var inp = document.createElement('input');
+    inp.type = 'range';
+    inp.className = 'vrng';
+    inp.min = '50';
+    inp.max = '150';
+    inp.step = '10';
+    inp.value = String(areaMin >= 50 ? areaMin : 50);
+    var bot = document.createElement('span');
+    bot.textContent = '50';
+    wrap.appendChild(top);
+    wrap.appendChild(inp);
+    wrap.appendChild(bot);
+
+    var any = document.createElement('button');
+    any.className = 'aany';
+    any.textContent = 'Любая площадь';
+
+    var tmr = null;
+    inp.addEventListener('input', function () {
+      areaMin = parseInt(inp.value, 10) || 0;
+      val.textContent = areaLabel();
+      try { localStorage.setItem('g31_areamin', String(areaMin)); } catch (e) {}
+      if (tmr) clearTimeout(tmr);
+      tmr = setTimeout(function () { render(); }, 120);
+    });
+    inp.addEventListener('change', function () {
+      selected = null;
+      suppressAutoSelect = true;
+      repinTop();
+    });
+    any.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      areaMin = 0;
+      try { localStorage.setItem('g31_areamin', '0'); } catch (e) {}
+      inp.value = '50';
+      val.textContent = areaLabel();
+      selected = null;
+      suppressAutoSelect = true;
+      repinTop();
+    });
+
+    menu.appendChild(val);
+    menu.appendChild(wrap);
+    menu.appendChild(any);
+    document.body.appendChild(menu);
+    var r = btn.getBoundingClientRect();
+    menu.style.top = Math.round(r.bottom + 6) + 'px';
+    menu.style.left = Math.max(8, Math.round(r.left - 30)) + 'px';
+    setTimeout(function () {
+      document.addEventListener('click', function close(ev) {
+        if (!menu.contains(ev.target)) { menu.remove(); document.removeEventListener('click', close); }
+      });
+    }, 0);
+  }
+
   function openPriceMenu(btn) {
     var old = document.querySelector('.pcmenu');
     if (old) { old.remove(); if (old.__for === btn) return; }
@@ -1129,8 +1222,11 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
     var _lvlcls = (_any ? ' on' : '') + ' l' + pinLevel;
     var head = '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span><span class="caddr"></span>' +
-      '<span class="cmln ccur"><button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ <span class="pchev">▾</span></button></span>' +
-      '<span class="cm2"><button id="areaBtn" class="areabtn" aria-label="важность площади">' + areaIcon() + '</button><span class="hlabel">м²</span></span>' +
+      '<span class="cmln ccur"></span>' +
+      '<span class="cm2"><div class="hdrop">' +
+      '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ <span class="pchev">▾</span></button>' +
+      '<button id="areaBtn" class="pcapbtn abtn">' + areaLabel() + ' <span class="pchev">▾</span></button>' +
+      '</div></span>' +
       '<span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' + fractionIcon() + '</button><span class="hlabel">₽/м²</span></span>' +
       '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button></span></div>';
     var html = head + '<div class="tbody">';
@@ -1181,6 +1277,7 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
     suppressAutoSelect = false;
     var _rows = list.slice(0, shown);
     var _more = list.length > shown ? '<div class="morewrap"><button id="moreBtn">Показать ещё ' + Math.min(60, list.length - shown) + '</button></div>' : '';
+    if (!list.length) _more = '<div class="morewrap" style="color:#7b8894;font:14px \'Segoe UI\',Arial">Под эти условия ничего не подошло — ослабьте фильтры.</div>';
     table.innerHTML = buildRows(_rows) + _more;
     var mb = document.getElementById('moreBtn');
     if (mb) mb.addEventListener('click', function () { shown += 60; render(); });
@@ -1230,12 +1327,7 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
     });
 
     var ab = document.getElementById('areaBtn');
-    if (ab) ab.addEventListener('click', function () {
-      levels.area = (levels.area + 1) % 3;
-      saveL();
-      buildControls();
-      repinTop();
-    });
+    if (ab) ab.addEventListener('click', function (ev) { ev.stopPropagation(); openAreaMenu(ab); });
 
     var pb = document.getElementById('ppmBtn');
     if (pb) pb.addEventListener('click', function () {
