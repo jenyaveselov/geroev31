@@ -467,6 +467,32 @@
     return h + "</div></div>";
   }
 
+  function priceChart(i) {
+    var hist = i.price_history || [];
+    if (hist.length < 2) return '';
+    var pts = hist.map(function (x) { return x.p / 1e6; });
+    var min = Math.min.apply(null, pts), max = Math.max.apply(null, pts);
+    var span = (max - min) || 0.001;
+    var W = 100, H = 28;
+    var coords = pts.map(function (v, k) {
+      var x = pts.length === 1 ? 0 : (k / (pts.length - 1)) * W;
+      var y = H - ((v - min) / span) * (H - 6) - 3;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    var first = pts[0], last = pts[pts.length - 1];
+    var diff = last - first;
+    var cls = diff < 0 ? 'down' : (diff > 0 ? 'up' : 'flat');
+    var arrow = diff < 0 ? '↓' : (diff > 0 ? '↑' : '=');
+    return '<div class="pchart ' + cls + '">' +
+      '<div class="pchead">История цены: ' + num(first, 2) + ' → ' + num(last, 2) + ' млн ' +
+      '<b>' + arrow + ' ' + num(Math.abs(diff), 2) + ' млн</b></div>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
+      '<polyline points="' + coords + '" fill="none" stroke="#1f8a4c" stroke-width="2" ' +
+      'stroke-linejoin="round" stroke-linecap="round"/></svg>' +
+      '<div class="pcax"><span>' + fmtDate(hist[0].d) + '</span><span>' + fmtDate(hist[hist.length - 1].d) + '</span></div>' +
+      '</div>';
+  }
+
   function descBlock(i) {
     var pc = prosCons(i);
     var _m = medianPpm();
@@ -491,10 +517,19 @@
         hl(i.walk + " мин пешком", dCls) + " · " + hl(i.dist + " м", dCls) + "</p>" +
       (i.owner ? '<span class="tag ownertag">Собственник</span> ' : "") +
       (repair ? '<span class="tag">' + repair + "</span>" : "") +
+      ((i.year || i.material)
+        ? '<div class="dhouse">' +
+          (i.year ? '<span>Год постройки: <b>' + i.year + '</b></span>' : '') +
+          (i.year && i.material ? '<span class="dsep">·</span>' : '') +
+          (i.material ? '<span>Дом: <b>' + i.material + '</b></span>' : '') +
+          '</div>'
+        : '') +
+      (repair ? '' : '') +
       '<div class="dtext">' +
         (pc.pros.length ? '<p class="why"><b>Плюсы:</b> ' + pc.pros.join(", ") + ".</p>" : "") +
         (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(", ") + ".</p>" : "") +
       "</div>" +
+      priceChart(i) +
       srcLinks(i) +
       "</div>";
     return h;
@@ -543,6 +578,9 @@
         var dy = after.getBoundingClientRect().top - top0;
         if (Math.abs(dy) > 1) window.scrollBy(0, dy);
       }
+    }
+    if (ymap && i.lat && i.lon) {
+      ymap.setCenter([i.lat, i.lon], Math.max(ymap.getZoom(), 16), { duration: 400 });
     }
     syncPins();
   }
