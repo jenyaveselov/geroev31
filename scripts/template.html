@@ -6,6 +6,12 @@
 <meta name="referrer" content="no-referrer">
 <meta name="dbver" content="__DBVER__">
 <title>Квартиры у пр. Героев, 31</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -141,15 +147,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 <body>
 <div class="layout">
 __DBTOP__
-  <div class="map" id="map">
-    <div class="mplayer" id="mplayer">
-      <img class="static" src="__MAPURL__" alt="">
-      <div class="tiles" id="tiles"></div>
-      <div id="markers">__MARKERS__<div class="target" style="left:__TX__%;top:__TY__%"></div></div>
-    </div>
-    <div class="maphint" id="maphint">Колесо/щипок — приблизить, перетаскивание — сдвинуть</div>
-    <div class="attr">© Яндекс.Карты</div>
-  </div>
+  <div class="map" id="map"></div>
   <div class="panel">
     
     __DBBOTTOM__
@@ -161,85 +159,12 @@ __DBTOP__
 <script>
 var GEO = __GEO__;
 (function(){
-var map=document.getElementById('map'),tiles=document.getElementById('tiles'),
-    markers=[].slice.call(document.querySelectorAll('.m')),
-    cards=[].slice.call(document.querySelectorAll('.card')),
-    desktop=window.matchMedia('(min-width:900px)'),
-    lb=document.getElementById('lb'),box=lb.querySelector('.box'),num=lb.querySelector('.lbnum'),
+var cards=[].slice.call(document.querySelectorAll('.card')),markers=[],
+    lb=document.getElementById('lb'),
+    box=lb?lb.querySelector('.box'):null,
+    num=lb?lb.querySelector('.lbnum'):null,
     lp=false,cur=0;
-
-function merc(lat,lon,z){var n=Math.pow(2,z)*256;var x=(lon+180)/360*n;var r=lat*Math.PI/180;
-  var y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n;return {x:x,y:y};}
-
-function fitView(W,H){
-  var pts=GEO.pts.concat([{lat:GEO.tlat,lon:GEO.tlon}]),xs=[],ys=[];
-  pts.forEach(function(p){var q=merc(p.lat,p.lon,0);xs.push(q.x/256);ys.push(q.y/256);});
-  var minX=Math.min.apply(null,xs),maxX=Math.max.apply(null,xs),
-      minY=Math.min.apply(null,ys),maxY=Math.max.apply(null,ys);
-  var desk=window.matchMedia("(min-width:900px)").matches;
-  var padX=desk?70:10, padT=desk?70:40, padB=desk?70:10;
-  var zx=Math.log((W-2*padX)/((maxX-minX)*256))/Math.LN2;
-  var zy=Math.log((H-padT-padB)/((maxY-minY)*256))/Math.LN2;
-  var z=Math.floor(Math.min(zx,zy)); z=Math.max(12,Math.min(17,z));
-  var s=Math.pow(2,z)*256;
-  return {z:z,px:((minX+maxX)/2)*s-W/2,py:((minY+maxY)/2)*s-(padT+(H-padT-padB)/2)};
-}
-window.__mapProject = function (lat, lon) {
-  var W = map.clientWidth, H = map.clientHeight, fv = fitView(W, H), q = merc(lat, lon, fv.z);
-  return { x: (q.x - fv.px) / W * 100, y: (q.y - fv.py) / H * 100 };
-};
-window.__addPin = function (id, n, lat, lon, onClick) {
-  var p = window.__mapProject(lat, lon);
-  var b = document.createElement('button');
-  b.className = 'm pin';
-  b.setAttribute('data-id', id);
-  b.setAttribute('data-lat', lat);
-  b.setAttribute('data-lon', lon);
-  b.style.left = p.x + '%';
-  b.style.top = p.y + '%';
-  b.innerHTML = '<span class="pnum">' + n + '</span>';
-  b.addEventListener('click', function (e) { e.stopPropagation(); if (onClick) onClick(id); });
-  document.getElementById('markers').appendChild(b);
-  return b;
-};
-window.__refitPins = function () {
-  var pins = Array.prototype.slice.call(document.querySelectorAll('.m.pin'));
-  var pts = [];
-  pins.forEach(function (b) {
-    var la = parseFloat(b.getAttribute('data-lat')), lo = parseFloat(b.getAttribute('data-lon'));
-    if (!isNaN(la) && !isNaN(lo)) pts.push({ lat: la, lon: lo });
-  });
-  if (!pts.length) return;
-  pts.push({ lat: GEO.tlat, lon: GEO.tlon });
-  GEO.pts = pts;
-  drawDesktopMap();
-  pins.forEach(function (b) {
-    var p = window.__mapProject(parseFloat(b.getAttribute('data-lat')), parseFloat(b.getAttribute('data-lon')));
-    b.style.left = p.x + '%';
-    b.style.top = p.y + '%';
-  });
-};
-window.__removePin = function (id) {
-  var el = document.querySelector('.m.pin[data-id="' + id + '"]');
-  if (el) el.parentNode.removeChild(el);
-};
-function drawDesktopMap(){
-  if(!map.clientWidth)return;
-  var W=map.clientWidth,H=map.clientHeight;
-  var fv=fitView(W,H), z=fv.z, px=fv.px, py=fv.py, c={x:px+W/2,y:py+H/2};
-  var x0=Math.floor(px/256),y0=Math.floor(py/256),x1=Math.floor((px+W)/256),y1=Math.floor((py+H)/256);
-  var out='';
-  for(var x=x0;x<=x1;x++)for(var y=y0;y<=y1;y++){
-    out+='<img src="https://core-renderer-tiles.maps.yandex.net/tiles?l=map&x='+x+'&y='+y+'&z='+z+
-         '&lang=ru_RU&projection=web_mercator&scale=1&v=21.06.20" style="left:'+(x*256-px)+'px;top:'+(y*256-py)+'px">';
-  }
-  tiles.innerHTML=out;
-  GEO.pts.forEach(function(p,i){var q=merc(p.lat,p.lon,z);var b=markers[i];
-    if(b){b.style.left=(q.x-px)+'px';b.style.top=(q.y-py)+'px';}});
-  var t=document.querySelector('.target'), tl=merc(GEO.tlat,GEO.tlon,z);
-  if(t){t.style.left=(tl.x-px)+'px';t.style.top=(tl.y-py)+'px';}
-}
-
+function drawDesktopMap(){}
 function setHash(n){try{if(location.hash!=='#'+n)history.pushState({n:n},'','#'+n);}catch(e){}}
 function select(n,addHistory){
   if(!cards||!cards.length)return;
@@ -247,12 +172,10 @@ function select(n,addHistory){
   if(n===cur&&cards[n].classList.contains('on'))return;
   cur=n;
   cards.forEach(function(c,i){c.classList.toggle('on',i===cur);});
-  markers.forEach(function(m,i){m.classList.toggle('on',i===cur);});
   hl();
   document.querySelectorAll('.cmp-t thead th').forEach(function(th){th.classList.toggle('sel',parseInt(th.dataset.n,10)===cur+1);});
   if(addHistory)setHash(cur+1);
 }
-markers.forEach(function(m,i){m.addEventListener('click',function(){select(i,true);});});
 
 function openLb(card,i){
   var thumbs=[].slice.call(card.querySelectorAll('.thumbs img'));
@@ -310,9 +233,6 @@ select(fromHash(),false);
 window.addEventListener('popstate',function(){
   if(lb.classList.contains('on')){lp=false;lb.classList.remove('on');return;}
   select(fromHash(),false);});
-desktop.addEventListener('change',drawDesktopMap);
-window.addEventListener('resize',drawDesktopMap);
-drawDesktopMap();
 
 function shiftPhoto(delta){
   var card=cards[cur];if(!card)return;
