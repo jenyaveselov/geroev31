@@ -1491,7 +1491,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-02","target":{"lat":59.8589707,"lon"
       try { db = JSON.parse(el.textContent); } catch (e) { db = null; }
     }
   }
-  var ymap = null, ycluster = null, ymarks = {};
+  var ymap = null, ycluster = null, ymarks = {}, ysplit = null;
   var YCENTER = [59.85897, 30.15329];
 
   function pinSvg(n, sel) {
@@ -1531,30 +1531,11 @@ window.G31DB={"meta":{"updated_at":"2026-12-02","target":{"lat":59.8589707,"lon"
       ycluster.events.add('click', function (e) {
         var target = e.get('target');
         if (!target || typeof target.getGeoObjects !== 'function') return;
-        var objs = target.getGeoObjects();
-        if (!objs || !objs.length) return;
-        if (objs.length === 1) {
-          var g = objs[0].geometry.getCoordinates();
-          ymap.setCenter(g, Math.min(19, ymap.getZoom() + 3), { duration: 200 });
-          return;
-        }
-        var lats = [], lons = [];
-        objs.forEach(function (o) {
-          var cd = o.geometry.getCoordinates();
-          lats.push(cd[0]); lons.push(cd[1]);
-        });
-        var b = [[Math.min.apply(null, lats), Math.min.apply(null, lons)],
-                 [Math.max.apply(null, lats), Math.max.apply(null, lons)]];
-        var span = Math.max.apply(null, lats) - Math.min.apply(null, lats) +
-                   Math.max.apply(null, lons) - Math.min.apply(null, lons);
-        if (span < 0.0008) {
-          var c0 = [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2];
-          ymap.setCenter(c0, Math.min(19, ymap.getZoom() + 2), { duration: 200 });
-        } else {
-          ymap.setBounds(b, { checkZoomRange: true, zoomMargin: 30, duration: 200 });
-        }
+        splitCluster(target);
       });
       ymap.geoObjects.add(ycluster);
+      ysplit = new ymaps.GeoObjectCollection();
+      ymap.geoObjects.add(ysplit);
       syncPins();
       fitPins();
     });
@@ -1575,7 +1556,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-02","target":{"lat":59.8589707,"lon"
   }
 
   function makePlacemark(it, isSel) {
-    var pm = new ymaps.Placemark([it.lat, it.lon], {}, {
+    var pm = new ymaps.Placemark([it.lat, it.lon], { dbid: String(it.id) }, {
       iconLayout: 'default#image',
       iconImageHref: pinHref(it._rank != null ? it._rank : '', isSel),
       iconImageSize: [28, 36],
@@ -1590,8 +1571,46 @@ window.G31DB={"meta":{"updated_at":"2026-12-02","target":{"lat":59.8589707,"lon"
     return pm;
   }
 
+  function splitCluster(cluster) {
+    if (!ymap || !ycluster || !ysplit) return;
+    var objs = (cluster.getGeoObjects && cluster.getGeoObjects()) || [];
+    if (!objs.length) return;
+    var zoom = ymap.getZoom();
+    var proj = ymap.options.get('projection');
+    var n = objs.length;
+    var radius = Math.min(52, 18 + n * 4);
+    objs.forEach(function (o, i) {
+      var dbid = o.properties.get('dbid');
+      var cd = o.geometry.getCoordinates();
+      var gp = proj.toGlobalPixels(cd, zoom);
+      var ang = (2 * Math.PI * i) / n - Math.PI / 2;
+      var gp2 = [gp[0] + Math.cos(ang) * radius, gp[1] + Math.sin(ang) * radius];
+      var pos = proj.fromGlobalPixels(gp2, zoom);
+      var it = null;
+      for (var k = 0; k < db.items.length; k++) {
+        if (String(db.items[k].id) === String(dbid)) { it = db.items[k]; break; }
+      }
+      ycluster.remove(o);
+      if (!it) return;
+      var sp = new ymaps.Placemark(pos, { dbid: dbid }, {
+        iconLayout: 'default#image',
+        iconImageHref: pinHref(it._rank != null ? it._rank : '', String(selected) === String(it.id)),
+        iconImageSize: [28, 36],
+        iconImageOffset: [-14, -36],
+        hasBalloon: false,
+        hasHint: false
+      });
+      sp.events.add('click', function (ev) {
+        if (ev && ev.get) { var de = ev.get('domEvent'); if (de) de.stopPropagation(); }
+        onPinClick(dbid);
+      });
+      ysplit.add(sp);
+    });
+  }
+
   function syncPins() {
     if (!ymap || !ycluster) return;
+    if (ysplit) ysplit.removeAll();
     var seen = {};
     Object.keys(pinned).forEach(function (id) {
       var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
