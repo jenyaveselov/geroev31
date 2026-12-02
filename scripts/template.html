@@ -142,9 +142,12 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 <div class="layout">
 __DBTOP__
   <div class="map" id="map">
-    <img class="static" src="__MAPURL__" alt="">
-    <div class="tiles" id="tiles"></div>
-    <div id="markers">__MARKERS__<div class="target" style="left:__TX__%;top:__TY__%"></div></div>
+    <div class="mplayer" id="mplayer">
+      <img class="static" src="__MAPURL__" alt="">
+      <div class="tiles" id="tiles"></div>
+      <div id="markers">__MARKERS__<div class="target" style="left:__TX__%;top:__TY__%"></div></div>
+    </div>
+    <div class="maphint" id="maphint">Колесо/щипок — приблизить, перетаскивание — сдвинуть</div>
     <div class="attr">© Яндекс.Карты</div>
   </div>
   <div class="panel">
