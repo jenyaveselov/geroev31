@@ -1,8 +1,7 @@
 (function () {
   var CRITS = [
     { k: 'dist', name: 'Близость' },
-    { k: 'ppm', name: '₽/метр' },
-    { k: 'area', name: 'Площадь' }
+    { k: 'ppm', name: '₽/метр' }
   ];
   var LEVELS = [
     { v: 0, name: 'Не важно', w: 0 },
@@ -93,10 +92,9 @@
     if (!act.length) return [];
     var pDist = percentile(act, function (i) { return i.dist; }, false);
     var pPpm = percentile(act, function (i) { return i.ppm; }, false);
-    var pArea = percentile(act, function (i) { return i.area; }, true);
-    var sum = (wOf('dist') + wOf('ppm') + wOf('area')) || 1;
+    var sum = (wOf('dist') + wOf('ppm')) || 1;
     act.forEach(function (i) {
-      i._score = 100 * (wOf('dist') * pDist(i.dist) + wOf('ppm') * pPpm(i.ppm) + wOf('area') * pArea(i.area)) / sum;
+      i._score = 100 * (wOf('dist') * pDist(i.dist) + wOf('ppm') * pPpm(i.ppm)) / sum;
     });
     act.sort(function (a, b) { return b._score - a._score; });
     act.forEach(function (i, k) { i._rank = k + 1; });
@@ -260,10 +258,13 @@
   var SRC_NAMES = { '2gis': '2ГИС', cian: 'ЦИАН', domclick: 'Домклик', avito: 'Авито', manual: 'Вручную' };
 
   function srcLinks(i) {
-    var out = '';
+    var out = '', seen = {};
     sourcesOf(i).forEach(function (s) {
+      var key = s.src || '2gis';
+      if (seen[key]) return;
+      seen[key] = 1;
       out += '<a class="go" href="' + (s.url || '#') + '" target="_blank" rel="noopener">' +
-        (SRC_NAMES[s.src] || s.src) + '→</a>';
+        (SRC_NAMES[key] || key) + ' →</a>';
     });
     return out;
   }
