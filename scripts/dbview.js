@@ -680,8 +680,9 @@
     var ab = document.getElementById('areaBtn');
     if (ab) ab.addEventListener('click', function (ev) { ev.stopPropagation(); openAreaMenu(ab); });
 
-    var pb = document.getElementById('ppmBtn');
-    if (pb) pb.addEventListener('click', function () {
+    var ppmZone = document.querySelector('#dbtablehead .cppm') || document.querySelector('.thead .cppm');
+    if (ppmZone) ppmZone.addEventListener('click', function (ev) {
+      ev.stopPropagation();
       levels.ppm = (levels.ppm + 1) % 5;
       saveL();
       buildControls();
