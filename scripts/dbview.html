@@ -469,15 +469,18 @@ html{overflow-anchor:none}
 #dbtablehead{position:sticky;top:245px;z-index:6;background:#fff;box-shadow:0 6px 12px rgba(18,32,44,.08)}
 #dbtablehead .thead{position:static!important;top:auto!important;box-shadow:none!important}
 
-.mplayer{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
-.map{touch-action:none;cursor:grab;overflow:hidden}
-.map.dragging{cursor:grabbing}
-.map .m.pin{width:28px;height:28px;transform:translate(-50%,-72%) rotate(-45deg) scale(calc(1/var(--mz,1)));transform-origin:0 100%}
-.map .m.pin .pnum{font:700 12px "Segoe UI",Arial}
-.map .target{transform:translate(-50%,-50%) scale(calc(1/var(--mz,1)))}
-.maphint{position:absolute;left:8px;bottom:8px;font:11px "Segoe UI",Arial;color:#5c6b7a;
-  background:rgba(255,255,255,.82);border-radius:6px;padding:3px 7px;pointer-events:none;transition:opacity .4s}
-.maphint.hide{opacity:0}
+
+#map{height:245px;z-index:1;background:#e8eef3}
+.leaflet-container{font:inherit}
+.pinwrap .m.pin{position:relative;display:block;width:28px;height:28px;border-radius:50% 50% 50% 0;
+  background:#b6dfa0;border:2.5px solid #12202c;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer}
+.pinwrap .m.pin .pnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  transform:rotate(45deg);font:700 12px "Segoe UI",Arial;color:#12202c}
+.pinwrap .m.pin.sel{background:#ff9f1c}
+.pinwrap .m.pin.sel .pnum{color:#fff}
+.pinwrap .m.pin.on{background:#b6dfa0}
+.cl{background:#12202c;color:#fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;
+  justify-content:center;font:700 12px "Segoe UI",Arial;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
