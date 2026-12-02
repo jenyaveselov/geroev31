@@ -1,6 +1,6 @@
 (function () {
   var CRITS = [
-    { k: 'area', name: 'Площадь' },
+    { k: 'ppm', name: '₽/метр' },
     { k: 'dist', name: 'Близость' },
     { k: 'owner', name: 'Собственник' }
   ];
@@ -9,7 +9,7 @@
     { v: 1, name: 'Существенно', w: 0.5 },
     { v: 2, name: 'Важно', w: 1 }
   ];
-  var DEFAULTS = { dist: 2, ppm: 0, area: 1, owner: 0 };
+  var DEFAULTS = { dist: 2, ppm: 0, area: 1, owner: 2 };
   var WALK_SVG = (window.ICONS && window.ICONS.walker) || '';
   function walkIcon() {
     var k = 'walker-' + (levels.dist + 1);
@@ -34,7 +34,9 @@
   var MAP_OFF = '<i class="off"></i>';
 
   var db = null, levels = loadL(), selected = null, suppressAutoSelect = false;
-  var flt = { noFirst: false, noLast: false, remont: { none: false, cosm: false, euro: false } };
+  var flt = { noFirst: true, noLast: true, remont: { none: false, cosm: false, euro: false },
+              year: { old: false, mid: false, new: false, fresh: false },
+              mat: { panel: false, brick: false, mono: false } };
   var fstate = { new: false, old: false, owner: false };
   var srcFilter = { avito: false, cian: false, domclick: false, '2gis': false };
   var pinned = {};
@@ -105,6 +107,23 @@
   function passes(i) {
     if (flt.noFirst && floorNum(i) === 1) return false;
     if (flt.noLast && floorsTotal(i) && floorNum(i) === floorsTotal(i)) return false;
+    var y = parseInt(i.year, 10) || 0;
+    var anyY = flt.year.old || flt.year.mid || flt.year.new || flt.year.fresh;
+    if (anyY) {
+      var okY = (flt.year.old && y && y < 1980) ||
+                (flt.year.mid && y >= 1980 && y < 2000) ||
+                (flt.year.new && y >= 2000 && y < 2015) ||
+                (flt.year.fresh && y >= 2015);
+      if (!okY) return false;
+    }
+    var mt = (i.material || '').toLowerCase();
+    var anyM = flt.mat.panel || flt.mat.brick || flt.mat.mono;
+    if (anyM) {
+      var okM = (flt.mat.panel && mt.indexOf('панел') === 0) ||
+                (flt.mat.brick && mt.indexOf('кирп') === 0) ||
+                (flt.mat.mono && mt.indexOf('монол') === 0);
+      if (!okM) return false;
+    }
     var rl = i.remont_level;
     var anyR = flt.remont.none || flt.remont.cosm || flt.remont.euro;
     if (anyR) {
@@ -294,7 +313,9 @@
 
   function setTopPins() {
     pinned = {};
-    currentList().slice(0, pinLevel || 5).forEach(function (i) { pinned[String(i.id)] = true; });
+    currentList().forEach(function (i) {
+      if (i.lat && i.lon) pinned[String(i.id)] = true;
+    });
   }
   function areaLabel() {
     return 'от ' + areaMin + ' м²';
@@ -599,6 +620,7 @@
           hl(Math.round(i.ppm / 1000) + " тыс. ₽/м²", pCls) + "</span></div>" +
       '</div>' +
       '<p class="meta">' + (i.floor ? (i.floors_total ? i.floor + " этаж из " + i.floors_total + " · " : i.floor + " этаж · ") : "") +
+      (i.year || i.material ? (i.year ? i.year + " год" : "") + (i.year && i.material ? " · " : "") + (i.material || "") + " · " : "") +
         hl(i.walk + " мин пешком", dCls) + " · " + hl(i.dist + " м", dCls) + "</p>" +
       (i.owner ? '<span class="tag ownertag">Собственник</span> ' : "") +
       (repair ? '<span class="tag">' + repair + "</span>" : "") +
@@ -805,12 +827,23 @@
       '<button type="button" class="tgl' + (flt.remont.none ? ' on' : '') + '" data-r="none">Без ремонта</button>' +
       '<button type="button" class="tgl' + (flt.remont.cosm ? ' on' : '') + '" data-r="cosm">Косметический</button>' +
       '<button type="button" class="tgl' + (flt.remont.euro ? ' on' : '') + '" data-r="euro">Евро+</button></div></div>';
+    html += '<div class="dbline"><div class="dbname">Год дома</div><div class="toggles">' +
+      '<button type="button" class="tgl' + (flt.year.old ? ' on' : '') + '" data-y="old">до 1980</button>' +
+      '<button type="button" class="tgl' + (flt.year.mid ? ' on' : '') + '" data-y="mid">1980–2000</button>' +
+      '<button type="button" class="tgl' + (flt.year.new ? ' on' : '') + '" data-y="new">2000–2015</button>' +
+      '<button type="button" class="tgl' + (flt.year.fresh ? ' on' : '') + '" data-y="fresh">после 2015</button></div></div>';
+    html += '<div class="dbline"><div class="dbname">Дом</div><div class="toggles">' +
+      '<button type="button" class="tgl' + (flt.mat.panel ? ' on' : '') + '" data-m="panel">Панельный</button>' +
+      '<button type="button" class="tgl' + (flt.mat.brick ? ' on' : '') + '" data-m="brick">Кирпичный</button>' +
+      '<button type="button" class="tgl' + (flt.mat.mono ? ' on' : '') + '" data-m="mono">Монолитный</button></div></div>';
     box.innerHTML = html;
 
     var rst = box.querySelector('#dbrst');
     if (rst) rst.addEventListener('click', function () {
       levels = Object.assign({}, DEFAULTS);
-      flt = { noFirst: false, noLast: false, remont: { none: false, cosm: false, euro: false } };
+      flt = { noFirst: true, noLast: true, remont: { none: false, cosm: false, euro: false },
+              year: { old: false, mid: false, new: false, fresh: false },
+              mat: { panel: false, brick: false, mono: false } };
       saveL();
       buildControls();
       repinTop();
@@ -841,6 +874,24 @@
       b.addEventListener('click', function () {
         var r = b.getAttribute('data-r');
         flt.remont[r] = !flt.remont[r];
+        buildControls();
+        repinTop();
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('.tgl[data-y]'), function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-y');
+        flt.year[k] = !flt.year[k];
+        b.classList.toggle('on', flt.year[k]);
+        buildControls();
+        repinTop();
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('.tgl[data-m]'), function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-m');
+        flt.mat[k] = !flt.mat[k];
+        b.classList.toggle('on', flt.mat[k]);
         buildControls();
         repinTop();
       });
@@ -909,9 +960,82 @@
       try { db = JSON.parse(el.textContent); } catch (e) { db = null; }
     }
   }
+  function initMapZoom() {
+    var map = document.getElementById('map');
+    var layer = document.getElementById('mplayer');
+    if (!map || !layer) return;
+    var s = 1, tx = 0, ty = 0, dragging = false, moved = false;
+    var sx = 0, sy = 0, startTx = 0, startTy = 0;
+
+    function apply() {
+      layer.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+      map.style.setProperty('--mz', s);
+    }
+    function clampPan() {
+      var w = map.clientWidth, h = map.clientHeight;
+      var maxX = (s - 1) * w, maxY = (s - 1) * h;
+      tx = Math.min(0, Math.max(-maxX, tx));
+      ty = Math.min(0, Math.max(-maxY, ty));
+    }
+    function zoomAt(cx, cy, factor) {
+      var ns = Math.min(4, Math.max(1, s * factor));
+      if (ns === s) return;
+      var k = ns / s;
+      tx = cx - k * (cx - tx);
+      ty = cy - k * (cy - ty);
+      s = ns;
+      clampPan();
+      apply();
+      var hint = document.getElementById('maphint');
+      if (hint && s > 1.02) hint.classList.add('hide');
+    }
+
+    map.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !e.deltaY) return;
+      e.preventDefault();
+      var r = map.getBoundingClientRect();
+      zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.18 : 1 / 1.18);
+    }, { passive: false });
+
+    map.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.m.pin')) return;
+      dragging = true; moved = false;
+      sx = e.clientX; sy = e.clientY; startTx = tx; startTy = ty;
+      map.classList.add('dragging');
+      try { map.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    map.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      tx = startTx + dx; ty = startTy + dy;
+      clampPan();
+      apply();
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      map.classList.remove('dragging');
+      try { map.releasePointerCapture(e.pointerId); } catch (err) {}
+    }
+    map.addEventListener('pointerup', endDrag);
+    map.addEventListener('pointercancel', endDrag);
+
+    // двойной клик — сброс
+    map.addEventListener('dblclick', function (e) {
+      if (e.target.closest('.m.pin')) return;
+      s = 1; tx = 0; ty = 0; apply();
+      var hint = document.getElementById('maphint');
+      if (hint) hint.classList.remove('hide');
+    });
+
+    apply();
+  }
+
   function startApp() {
     buildControls();
     render();
+    initMapZoom();
     setTimeout(autoPinTop, 300);
     setTimeout(spreadPins, 1200);
     setTimeout(loadDetail, 250);
