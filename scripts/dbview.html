@@ -371,11 +371,6 @@ html{overflow-anchor:none}
 .dbadge.ownflag{background:#fff1d6;color:#a35b00}
 .tag.ownertag{background:#fff1d6;color:#a35b00}
 
-.hmap svg path{fill:none;stroke:#12202C;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.hmap svg{transform:scaleX(-1)}
-.hmap.l5 .mp3{fill:#B6DFA0}
-.hmap.l10 .mp3,.hmap.l10 .mp2{fill:#B6DFA0}
-.hmap.l15 .mp1,.hmap.l15 .mp2,.hmap.l15 .mp3{fill:#B6DFA0}
 
 .pcapbtn{border:0;background:none;padding:0;font:600 12px "Segoe UI",Arial;color:#12202c;cursor:pointer;white-space:nowrap}
 .pchev{font-size:10px;color:#7b8894}
@@ -454,6 +449,22 @@ html{overflow-anchor:none}
 
 .dblock .go,.chead-right .go{margin-right:4px}
 .dblock .go:last-child,.chead-right .go:last-child{margin-right:0}
+
+.mm{display:block;width:32px;height:32px;background:#12202C;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;
+  -webkit-mask-size:contain;mask-size:contain}
+.pcmenu.amenu{min-width:0;width:66px;padding:10px 8px 12px;border-radius:10px}
+.vwrap{display:flex;align-items:stretch;gap:8px;height:176px}
+.vslide{position:relative;width:20px;height:176px;touch-action:none;cursor:pointer}
+.vtrack{position:absolute;left:50%;top:0;transform:translateX(-50%);width:2px;height:100%;border-radius:1px;background:#E0E0E0}
+.vknob{position:absolute;left:50%;width:14px;height:14px;border-radius:50%;background:#B6DFA0;
+  border:2px solid #12202C;box-sizing:border-box;transform:translate(-50%,-50%);z-index:2}
+.vlabels{position:relative;width:24px;height:100%}
+.vlabels span{position:absolute;left:0;transform:translateY(-50%);font:10px "Segoe UI",Arial;color:#8b98a5;line-height:1}
+.setbtn svg circle{fill:#B6DFA0!important}
+.setbtn svg rect{fill:#000!important}
+.setbtn svg path{fill:#000!important}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 <button id="openSet" class="setbtn" aria-label="Настройки">__ICON_EQ__</button>
