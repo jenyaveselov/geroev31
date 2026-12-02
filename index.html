@@ -593,6 +593,9 @@ html{overflow-anchor:none}
 .pcmenu.amenu{min-width:104px;padding:8px 10px 10px}
 .setbtn svg circle{fill:#b6dfa0!important}
 .setbtn svg rect{fill:#cdd7df!important}
+
+.dblock .go,.chead-right .go{margin-right:4px}
+.dblock .go:last-child,.chead-right .go:last-child{margin-right:0}
 </style>
 <span id="dbtitle" data-stamp="01.12 22:46" hidden></span>
 <button id="openSet" class="setbtn" aria-label="Настройки"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="2" width="4" height="28" rx="2" fill="#CDD7DF"/><rect x="14" y="2" width="4" height="28" rx="2" fill="#CDD7DF"/><rect x="24" y="2" width="4" height="28" rx="2" fill="#CDD7DF"/><circle cx="6" cy="9" r="4" fill="#B6DFA0" stroke="#12202C" stroke-width="2"/><circle cx="16" cy="22" r="4" fill="#B6DFA0" stroke="#12202C" stroke-width="2"/><circle cx="26" cy="15" r="4" fill="#B6DFA0" stroke="#12202C" stroke-width="2"/></svg></button>
@@ -630,8 +633,7 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
 (function () {
   var CRITS = [
     { k: 'dist', name: 'Близость' },
-    { k: 'ppm', name: '₽/метр' },
-    { k: 'area', name: 'Площадь' }
+    { k: 'ppm', name: '₽/метр' }
   ];
   var LEVELS = [
     { v: 0, name: 'Не важно', w: 0 },
@@ -722,10 +724,9 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
     if (!act.length) return [];
     var pDist = percentile(act, function (i) { return i.dist; }, false);
     var pPpm = percentile(act, function (i) { return i.ppm; }, false);
-    var pArea = percentile(act, function (i) { return i.area; }, true);
-    var sum = (wOf('dist') + wOf('ppm') + wOf('area')) || 1;
+    var sum = (wOf('dist') + wOf('ppm')) || 1;
     act.forEach(function (i) {
-      i._score = 100 * (wOf('dist') * pDist(i.dist) + wOf('ppm') * pPpm(i.ppm) + wOf('area') * pArea(i.area)) / sum;
+      i._score = 100 * (wOf('dist') * pDist(i.dist) + wOf('ppm') * pPpm(i.ppm)) / sum;
     });
     act.sort(function (a, b) { return b._score - a._score; });
     act.forEach(function (i, k) { i._rank = k + 1; });
@@ -889,10 +890,13 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
   var SRC_NAMES = { '2gis': '2ГИС', cian: 'ЦИАН', domclick: 'Домклик', avito: 'Авито', manual: 'Вручную' };
 
   function srcLinks(i) {
-    var out = '';
+    var out = '', seen = {};
     sourcesOf(i).forEach(function (s) {
+      var key = s.src || '2gis';
+      if (seen[key]) return;
+      seen[key] = 1;
       out += '<a class="go" href="' + (s.url || '#') + '" target="_blank" rel="noopener">' +
-        (SRC_NAMES[s.src] || s.src) + '→</a>';
+        (SRC_NAMES[key] || key) + ' →</a>';
     });
     return out;
   }
