@@ -335,6 +335,14 @@ def main():
         _ph = _it.get("photos") or []
         if len(_ph) > 2:
             _it["photos"] = _ph[:2]
+    _keep = ("id", "addr", "area", "rooms", "floor", "floors_total", "price", "ppm", "dist", "walk",
+             "lat", "lon", "url", "src", "owner", "status", "dup", "first_seen", "last_seen",
+             "gone_at", "photos", "price_history", "remont_level")
+    _slim = {"meta": _dbraw.get("meta", {}), "items": []}
+    for _it in _dbraw.get("items", []):
+        _slim["items"].append({k: _it[k] for k in _keep if k in _it})
+    open(os.path.join(sc, "dbpage.json"), "w", encoding="utf-8").write(
+        json.dumps(_slim, ensure_ascii=False, separators=(",", ":")))
     dbjson = json.dumps(_dbraw, ensure_ascii=False, separators=(",", ":"))
 
     _icdir = os.path.join(os.path.dirname(sc), "icons")
