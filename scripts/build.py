@@ -332,13 +332,66 @@ def main():
         if _h and len(_h) > 2:
             _it["price_history"] = _h[-2:]
         _ph = _it.get("photos") or []
-        if len(_ph) > 6:
-            _it["photos"] = _ph[:6]
+        if len(_ph) > 12:
+            _it["photos"] = _ph[:12]
 
     # Ядро: всё, что нужно таблице/карте/фильтрам. Без фото и ссылок — они лениво.
     _core_keep = ("id", "addr", "area", "rooms", "floor", "floors_total", "price", "ppm", "dist", "walk",
                   "lat", "lon", "src", "owner", "status", "dup", "first_seen", "last_seen",
                   "gone_at", "price_history", "remont_level")
+
+    # --- год постройки и материал дома: из описания + уже известных полей ---
+    import re as _re
+    _MAT = _re.compile(r"(панельн\w*|кирпичн\w*|монолитн\w*|блочн\w*|деревянн\w*|сталинк\w*)", _re.I)
+    _YEAR_PATTERNS = [
+        _re.compile(r"год\s*постройки\s*[:\-]?\s*(19[2-9]\d|20[0-2]\d)", _re.I),
+        _re.compile(r"\b(19[2-9]\d|20[0-2]\d)\s*(?:г\.|год|года|году)"),
+    ]
+    _MAT_NAMES = {"панельн": "панельный", "кирпичн": "кирпичный", "монолитн": "монолитный",
+                  "блочн": "блочный", "деревянн": "деревянный", "сталинк": "сталинка"}
+
+    def _house_meta(_it):
+        _t = " ".join(str(v) for v in (_it.get("desc"), _it.get("text")) if isinstance(v, str))
+        _y = _it.get("year")
+        if not _y:
+            for _p in _YEAR_PATTERNS:
+                _m = _p.search(_t)
+                if _m:
+                    _y = int(_m.group(1))
+                    break
+        _mat = _it.get("material")
+        if not _mat:
+            _m = _MAT.search(_t)
+            if _m:
+                _w = _m.group(1).lower()
+                for _k, _v in _MAT_NAMES.items():
+                    if _w.startswith(_k):
+                        _mat = _v
+                        break
+        return _y, _mat
+
+    _houses = {}
+    for _it in _dbraw.get("items", []):
+        _y, _m = _house_meta(_it)
+        if _y:
+            _it["year"] = _y
+        if _m:
+            _it["material"] = _m
+        if _y or _m:
+            _houses[str(_it.get("addr", "")).strip().lower()] = {"year": _y, "material": _m}
+
+    # распространяем сведения о доме на все квартиры этого адреса
+    for _it in _dbraw.get("items", []):
+        _k = str(_it.get("addr", "")).strip().lower()
+        _h = _houses.get(_k)
+        if not _h:
+            continue
+        if not _it.get("year") and _h.get("year"):
+            _it["year"] = _h["year"]
+        if not _it.get("material") and _h.get("material"):
+            _it["material"] = _h["material"]
+
+    _core_keep = _core_keep + ("year", "material")
     _core = {"meta": _dbraw.get("meta", {}), "items": []}
     _detail = {}
     for _it in _dbraw.get("items", []):
