@@ -324,8 +324,7 @@ def main():
     sc = os.path.dirname(TPL)
     dbv = open(os.path.join(sc, "dbview.html"), encoding="utf-8").read()
     dbjs = open(os.path.join(sc, "dbview.js"), encoding="utf-8").read()
-    dbjson = open(os.path.join(sc, "db.json"), encoding="utf-8").read()
-    _dbraw = json.loads(dbjson)
+    _dbraw = json.loads(open(os.path.join(sc, "db.json"), encoding="utf-8").read())
     for _it in _dbraw.get("items", []):
         _it.pop("desc", None)
         _it.pop("kw", None)
@@ -333,17 +332,27 @@ def main():
         if _h and len(_h) > 2:
             _it["price_history"] = _h[-2:]
         _ph = _it.get("photos") or []
-        if len(_ph) > 2:
-            _it["photos"] = _ph[:2]
-    _keep = ("id", "addr", "area", "rooms", "floor", "floors_total", "price", "ppm", "dist", "walk",
-             "lat", "lon", "url", "src", "owner", "status", "dup", "first_seen", "last_seen",
-             "gone_at", "photos", "price_history", "remont_level")
-    _slim = {"meta": _dbraw.get("meta", {}), "items": []}
+        if len(_ph) > 6:
+            _it["photos"] = _ph[:6]
+
+    # Ядро: всё, что нужно таблице/карте/фильтрам. Без фото и ссылок — они лениво.
+    _core_keep = ("id", "addr", "area", "rooms", "floor", "floors_total", "price", "ppm", "dist", "walk",
+                  "lat", "lon", "src", "owner", "status", "dup", "first_seen", "last_seen",
+                  "gone_at", "price_history", "remont_level")
+    _core = {"meta": _dbraw.get("meta", {}), "items": []}
+    _detail = {}
     for _it in _dbraw.get("items", []):
-        _slim["items"].append({k: _it[k] for k in _keep if k in _it})
-    open(os.path.join(sc, "dbpage.json"), "w", encoding="utf-8").write(
-        json.dumps(_slim, ensure_ascii=False, separators=(",", ":")))
-    dbjson = json.dumps(_dbraw, ensure_ascii=False, separators=(",", ":"))
+        _core["items"].append({k: _it[k] for k in _core_keep if k in _it})
+        _d = {}
+        if _it.get("photos"):
+            _d["photos"] = _it["photos"]
+        if _it.get("url"):
+            _d["url"] = _it["url"]
+        if _d:
+            _detail[str(_it["id"])] = _d
+    core_json = json.dumps(_core, ensure_ascii=False, separators=(",", ":"))
+    open(os.path.join(sc, "dbdetail.json"), "w", encoding="utf-8").write(
+        json.dumps(_detail, ensure_ascii=False, separators=(",", ":")))
 
     _icdir = os.path.join(os.path.dirname(sc), "icons")
     if not os.path.isdir(_icdir):
@@ -356,7 +365,7 @@ def main():
     # пешеход вставляется как есть, без авто-обводки и уровней заливки
     dbv = dbv.replace("__ICON_EQ__", _icons.get("equalizer", ""))
     icons_js = "window.ICONS=" + json.dumps(_icons, ensure_ascii=False) + ";\n"
-    dbjs = icons_js + dbjs
+    dbjs = icons_js + "window.G31DB=" + core_json + ";\n" + dbjs
     dbv = dbv.replace("__DBJS__", dbjs)
     _parts = dbv.split("<!--SPLIT-->")
     tpl = tpl.replace("__DBTOP__", _parts[0])
