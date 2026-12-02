@@ -1,14 +1,13 @@
 (function () {
   var CRITS = [
-    { k: 'dist', name: 'Близость' },
-    { k: 'ppm', name: '₽/метр' }
+    { k: 'owner', name: 'Собственник' }
   ];
   var LEVELS = [
     { v: 0, name: 'Не важно', w: 0 },
     { v: 1, name: 'Существенно', w: 0.5 },
     { v: 2, name: 'Важно', w: 1 }
   ];
-  var DEFAULTS = { dist: 2, ppm: 0, area: 1 };
+  var DEFAULTS = { dist: 2, ppm: 0, area: 1, owner: 0 };
   var WALK_SVG = (window.ICONS && window.ICONS.walker) || '';
   function walkIcon() {
     var k = 'walker-' + (levels.dist + 1);
@@ -40,7 +39,6 @@
   var priceCap = 12;
   var AREA_MIN = 20, AREA_MAX = 100, AREA_STEP = 10;
   var areaMin = 50;
-  try { var _am = parseInt(localStorage.getItem('g31_areamin'), 10); if (!isNaN(_am) && _am >= AREA_MIN && _am <= AREA_MAX) areaMin = Math.round(_am / AREA_STEP) * AREA_STEP; } catch (e) {}
   var shown = 60;
   try { var _pc = parseInt(localStorage.getItem('g31_pricecap'), 10); if (_pc >= 5 && _pc <= 15) priceCap = _pc; } catch (e) {}
   var pinLevels = [0, 5, 10, 15];
@@ -92,9 +90,9 @@
     if (!act.length) return [];
     var pDist = percentile(act, function (i) { return i.dist; }, false);
     var pPpm = percentile(act, function (i) { return i.ppm; }, false);
-    var sum = (wOf('dist') + wOf('ppm')) || 1;
+    var sum = (wOf('dist') + wOf('ppm') + wOf('owner')) || 1;
     act.forEach(function (i) {
-      i._score = 100 * (wOf('dist') * pDist(i.dist) + wOf('ppm') * pPpm(i.ppm)) / sum;
+      i._score = 100 * (wOf('dist') * pDist(i.dist) + wOf('ppm') * pPpm(i.ppm) + wOf('owner') * (i.owner ? 1 : 0)) / sum;
     });
     act.sort(function (a, b) { return b._score - a._score; });
     act.forEach(function (i, k) { i._rank = k + 1; });
