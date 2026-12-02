@@ -354,6 +354,15 @@ def main():
     open(os.path.join(sc, "dbdetail.json"), "w", encoding="utf-8").write(
         json.dumps(_detail, ensure_ascii=False, separators=(",", ":")))
 
+    # Полная облегчённая копия (ядро + фото + ссылки) — для обратной совместимости:
+    # старые закешированные index.html ещё грузят scripts/dbpage.json.
+    _full_keep = _core_keep + ("photos", "url")
+    _full = {"meta": _dbraw.get("meta", {}), "items": []}
+    for _it in _dbraw.get("items", []):
+        _full["items"].append({k: _it[k] for k in _full_keep if k in _it})
+    open(os.path.join(sc, "dbpage.json"), "w", encoding="utf-8").write(
+        json.dumps(_full, ensure_ascii=False, separators=(",", ":")))
+
     _icdir = os.path.join(os.path.dirname(sc), "icons")
     if not os.path.isdir(_icdir):
         _icdir = os.path.join(sc, "icons")
