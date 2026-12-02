@@ -1552,21 +1552,36 @@ window.ICONS={"area-1": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" f
   }
   if (!db) {
     var _base = location.origin + location.pathname.replace(/[^\/]*$/, "");
+    var _ver = (document.querySelector('meta[name="dbver"]') || {}).content || '0';
     var _tries = 0;
-    (function loadDb() {
+    function dbFail(e) {
+      console.error('db load failed', e);
+      if (_tries < 4) { setTimeout(loadDb, 700 * _tries); return; }
+      db = { items: [], meta: {} };
+      startApp();
+      var t = document.getElementById('dbtable');
+      var box = t ? t.querySelector('.morewrap') : null;
+      if (box) {
+        box.innerHTML = 'Не удалось загрузить базу. <button id="retryBtn" style="margin-left:8px;border:1px solid #dbe3ea;' +
+          "background:#fff;border-radius:8px;padding:6px 12px;font:600 13px Segoe UI,Arial;cursor:pointer\">Повторить</button>";
+        var rb = document.getElementById('retryBtn');
+        if (rb) rb.addEventListener('click', function () { location.reload(); });
+      }
+    }
+    function loadDb() {
       _tries++;
-      fetch(_base + 'scripts/db.json?v=' + ((document.querySelector('meta[name="dbver"]') || {}).content || Date.now()))
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (d) { db = d; startApp(); })
-        .catch(function (e) {
-          console.error('db load failed', e);
-          if (_tries < 3) setTimeout(loadDb, 900);
-          else {
-            var t = document.getElementById('dbtable');
-            if (t) t.innerHTML = '<div style="padding:24px;color:#7b8894">Не удалось загрузить базу. Обновите страницу.</div>';
-          }
-        });
-    })();
+      var q = 'scripts/db.json?v=' + _ver + (_tries > 1 ? '&r=' + Date.now() : '');
+      fetch(_base + q, { cache: _tries > 1 ? 'reload' : 'default' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(function (txt) {
+          var d = JSON.parse(txt);
+          if (!d || !d.items || !d.items.length) throw new Error('empty db');
+          db = d;
+          startApp();
+        })
+        .catch(dbFail);
+    }
+    loadDb();
   }
   function autoPinTop() {
     setTopPins();
