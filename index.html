@@ -666,6 +666,9 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .pinsheet .dthumbs img{flex:0 0 88%;height:170px;object-fit:cover;border-radius:10px;scroll-snap-align:center}
 .ownf{font-weight:600}
 .foundc{font:11px "Segoe UI",Arial;color:#7b8894;margin:6px 0 0}
+
+.dblist .thead .cppm{cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:34px;align-self:stretch}
+.dblist .thead .cppm .hppm{pointer-events:none}
 </style>
 <span id="dbtitle" data-stamp="02.12 11:05" hidden></span>
 
@@ -1374,8 +1377,9 @@ window.G31DB={"meta":{"updated_at":"2026-12-02","target":{"lat":59.8589707,"lon"
     var ab = document.getElementById('areaBtn');
     if (ab) ab.addEventListener('click', function (ev) { ev.stopPropagation(); openAreaMenu(ab); });
 
-    var pb = document.getElementById('ppmBtn');
-    if (pb) pb.addEventListener('click', function () {
+    var ppmZone = document.querySelector('#dbtablehead .cppm') || document.querySelector('.thead .cppm');
+    if (ppmZone) ppmZone.addEventListener('click', function (ev) {
+      ev.stopPropagation();
       levels.ppm = (levels.ppm + 1) % 5;
       saveL();
       buildControls();
