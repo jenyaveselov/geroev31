@@ -39,8 +39,9 @@
   var srcFilter = { avito: false, cian: false, domclick: false, '2gis': false };
   var pinned = {};
   var priceCap = 12;
+  var AREA_MIN = 20, AREA_MAX = 100, AREA_STEP = 10;
   var areaMin = 50;
-  try { var _am = parseInt(localStorage.getItem('g31_areamin'), 10); if (!isNaN(_am) && _am >= 0 && _am <= 150) areaMin = _am; } catch (e) {}
+  try { var _am = parseInt(localStorage.getItem('g31_areamin'), 10); if (!isNaN(_am) && _am >= AREA_MIN && _am <= AREA_MAX) areaMin = Math.round(_am / AREA_STEP) * AREA_STEP; } catch (e) {}
   var shown = 60;
   try { var _pc = parseInt(localStorage.getItem('g31_pricecap'), 10); if (_pc >= 5 && _pc <= 15) priceCap = _pc; } catch (e) {}
   var pinLevels = [0, 5, 10, 15];
@@ -294,7 +295,7 @@
     currentList().slice(0, pinLevel || 5).forEach(function (i) { pinned[String(i.id)] = true; });
   }
   function areaLabel() {
-    return areaMin ? areaMin + '+ м²' : 'любая м²';
+    return 'от ' + areaMin + ' м²';
   }
 
   function openAreaMenu(btn) {
@@ -308,58 +309,79 @@
     val.className = 'aval';
     val.textContent = areaLabel();
 
-    var wrap = document.createElement('div');
-    wrap.className = 'aslider';
-    var top = document.createElement('span');
-    top.textContent = '150';
-    var inp = document.createElement('input');
-    inp.type = 'range';
-    inp.className = 'vrng';
-    inp.min = '50';
-    inp.max = '150';
-    inp.step = '10';
-    inp.value = String(areaMin >= 50 ? areaMin : 50);
-    var bot = document.createElement('span');
-    bot.textContent = '50';
-    wrap.appendChild(top);
-    wrap.appendChild(inp);
-    wrap.appendChild(bot);
+    var top = document.createElement('div');
+    top.className = 'vtop';
+    top.textContent = String(AREA_MAX);
 
-    var any = document.createElement('button');
-    any.className = 'aany';
-    any.textContent = 'Любая площадь';
+    var host = document.createElement('div');
+    host.className = 'vslide';
+    var track = document.createElement('div');
+    track.className = 'vtrack';
+    var knob = document.createElement('div');
+    knob.className = 'vknob';
+    host.appendChild(track);
+    host.appendChild(knob);
 
-    var tmr = null;
-    inp.addEventListener('input', function () {
-      areaMin = parseInt(inp.value, 10) || 0;
+    var bot = document.createElement('div');
+    bot.className = 'vbot';
+    bot.textContent = String(AREA_MIN);
+
+    var tmr = null, drag = false;
+
+    function paint(v) {
+      var p = (AREA_MAX - v) / (AREA_MAX - AREA_MIN);
+      knob.style.top = Math.round(p * 1000) / 10 + '%';
+    }
+
+    function fromY(y) {
+      var r = host.getBoundingClientRect();
+      var p = (y - r.top) / (r.height || 1);
+      p = Math.max(0, Math.min(1, p));
+      var v = AREA_MAX - p * (AREA_MAX - AREA_MIN);
+      v = Math.round(v / AREA_STEP) * AREA_STEP;
+      return Math.max(AREA_MIN, Math.min(AREA_MAX, v));
+    }
+
+    function apply(y) {
+      var v = fromY(y);
+      if (v === areaMin) return;
+      areaMin = v;
       val.textContent = areaLabel();
-      try { localStorage.setItem('g31_areamin', String(areaMin)); } catch (e) {}
+      paint(v);
+      try { localStorage.setItem('g31_areamin', String(v)); } catch (e) {}
       if (tmr) clearTimeout(tmr);
-      tmr = setTimeout(function () { render(); }, 120);
+      tmr = setTimeout(function () { render(); }, 110);
+    }
+
+    host.addEventListener('pointerdown', function (ev) {
+      ev.preventDefault();
+      drag = true;
+      try { host.setPointerCapture(ev.pointerId); } catch (e) {}
+      apply(ev.clientY);
     });
-    inp.addEventListener('change', function () {
+    host.addEventListener('pointermove', function (ev) {
+      if (drag) apply(ev.clientY);
+    });
+    host.addEventListener('pointerup', function () {
+      if (!drag) return;
+      drag = false;
       selected = null;
       suppressAutoSelect = true;
       repinTop();
     });
-    any.addEventListener('click', function (ev) {
-      ev.stopPropagation();
-      areaMin = 0;
-      try { localStorage.setItem('g31_areamin', '0'); } catch (e) {}
-      inp.value = '50';
-      val.textContent = areaLabel();
-      selected = null;
-      suppressAutoSelect = true;
-      repinTop();
-    });
+    host.addEventListener('pointercancel', function () { drag = false; });
+
+    paint(areaMin);
 
     menu.appendChild(val);
-    menu.appendChild(wrap);
-    menu.appendChild(any);
+    menu.appendChild(top);
+    menu.appendChild(host);
+    menu.appendChild(bot);
     document.body.appendChild(menu);
+
     var r = btn.getBoundingClientRect();
     menu.style.top = Math.round(r.bottom + 6) + 'px';
-    menu.style.left = Math.max(8, Math.round(r.left - 30)) + 'px';
+    menu.style.left = Math.max(8, Math.round(r.left - 34)) + 'px';
     setTimeout(function () {
       document.addEventListener('click', function close(ev) {
         if (!menu.contains(ev.target)) { menu.remove(); document.removeEventListener('click', close); }
@@ -618,7 +640,7 @@
       '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ <span class="pchev">▾</span></button>' +
       '<button id="areaBtn" class="pcapbtn abtn">' + areaLabel() + ' <span class="pchev">▾</span></button>' +
       '</div></span>' +
-      '<span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' + fractionIcon() + '</button><span class="hlabel">₽/м²</span></span>' +
+      '<span class="cppm"><div class="hppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' + fractionIcon() + '</button><span class="hlabel">₽/м²</span></div></span>' +
       '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button></span></div>';
     var html = head + '<div class="tbody">';
     list.forEach(function (i, k) {
