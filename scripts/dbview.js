@@ -441,17 +441,6 @@
     syncPins();
   }
 
-  function updatePinNumbers() {
-    var byId = {};
-    db.items.forEach(function (x) { byId[String(x.id)] = x; });
-    Array.prototype.forEach.call(document.querySelectorAll('.m.pin'), function (p) {
-      var id = p.getAttribute('data-id');
-      var it = byId[id];
-      var b = p.querySelector('.pnum') || p.querySelector('.mnum b');
-      if (it && b && it._rank != null) b.textContent = it._rank;
-    });
-  }
-
   function hmapHtml() {
     var ic = (window.ICONS && window.ICONS.minimap) || '';
     if (!ic) return '';
@@ -466,129 +455,6 @@
     var fill = '';
     for (var i = 0; i < n; i++) fill += '<path d="' + panels[i] + '" fill="#B6DFA0"/>';
     return ic.replace(/<svg([^>]*)>/, '<svg$1>' + fill);
-  }
-
-  function spreadPins() {
-    var wrap = document.getElementById('markers');
-    if (!wrap) return;
-    var box = wrap.getBoundingClientRect();
-    if (!box.height && wrap.parentElement) box = wrap.parentElement.getBoundingClientRect();
-    var w = Math.round(box.width) || 0, h = Math.round(box.height) || 0;
-    if (w < 50 || h < 50) return;
-    var pins = Array.prototype.slice.call(wrap.querySelectorAll('.m.pin'));
-    var groups = {};
-    pins.forEach(function (p) {
-      if (p.dataset.bx === undefined) {
-        p.dataset.bx = p.style.left;
-        p.dataset.by = p.style.top;
-      }
-      var key = p.dataset.bx + '|' + p.dataset.by;
-      (groups[key] = groups[key] || []).push(p);
-    });
-    Object.keys(groups).forEach(function (k) {
-      var arr = groups[k];
-      var bx = parseFloat(k.split('|')[0]) || 0;
-      var by = parseFloat(k.split('|')[1]) || 0;
-      if (arr.length < 2) {
-        arr[0].style.left = bx + '%';
-        arr[0].style.top = by + '%';
-        arr[0].style.zIndex = '';
-        return;
-      }
-      var r = Math.min(26, 10 + arr.length * 3);
-      arr.forEach(function (p, i) {
-        var ang = (2 * Math.PI * i) / arr.length - Math.PI / 2;
-        p.style.left = (bx + (Math.cos(ang) * r) / w * 100) + '%';
-        p.style.top = (by + (Math.sin(ang) * r) / h * 100) + '%';
-        p.style.zIndex = String(10 + i);
-      });
-    });
-  }
-
-  function syncPins() {
-    var want = {};
-    Object.keys(pinned).forEach(function (id) { want[id] = true; });
-    if (selected != null) want[String(selected)] = true;
-
-    Array.prototype.forEach.call(document.querySelectorAll('.m.pin'), function (p) {
-      var id = p.getAttribute('data-id');
-      if (!want[id]) { p.parentNode.removeChild(p); return; }
-      p.classList.toggle('sel', id === String(selected));
-    });
-
-    Object.keys(want).forEach(function (id) {
-      if (document.querySelector('.m.pin[data-id="' + id + '"]')) return;
-      var it = db.items.filter(function (x) { return String(x.id) === id; })[0];
-      if (!it) return;
-      if (window.__addPin) {
-        window.__addPin(id, it._rank, it.lat, it.lon, onPinClick);
-      }
-      var el = document.querySelector('.m.pin[data-id="' + id + '"]');
-      if (el) el.classList.toggle('sel', id === String(selected));
-    });
-
-    if (window.__refitPins) window.__refitPins();
-    spreadPins();
-    updatePinNumbers();
-    tiltPins();
-  }
-
-  function tiltPins() {
-    var wrap = document.getElementById("markers");
-    if (!wrap) return;
-    var w = wrap.clientWidth || 1, h = wrap.clientHeight || 1;
-    var pins = Array.prototype.slice.call(wrap.querySelectorAll(".m.pin"));
-    var pts = pins.map(function (p) {
-      return { p: p, x: parseFloat(p.style.left) / 100 * w, y: parseFloat(p.style.top) / 100 * h, seen: false };
-    });
-    pts.forEach(function (a) { a.near = []; });
-    var i, j;
-    for (i = 0; i < pts.length; i++) {
-      for (j = i + 1; j < pts.length; j++) {
-        if (Math.abs(pts[i].x - pts[j].x) < 12 && Math.abs(pts[i].y - pts[j].y) < 22) {
-          pts[i].near.push(j);
-          pts[j].near.push(i);
-        }
-      }
-    }
-    for (i = 0; i < pts.length; i++) {
-      if (pts[i].seen) continue;
-      var stack = [i], cluster = [];
-      pts[i].seen = true;
-      while (stack.length) {
-        var cur = stack.pop();
-        cluster.push(pts[cur]);
-        for (j = 0; j < pts[cur].near.length; j++) {
-          var n = pts[cur].near[j];
-          if (!pts[n].seen) { pts[n].seen = true; stack.push(n); }
-        }
-      }
-      cluster.sort(function (a, b) { return a.x - b.x; });
-      var n = cluster.length;
-      for (j = 0; j < n; j++) {
-        var o = cluster[j];
-        var step = n > 1 ? 20 / (n - 1) : 0;
-        var tilt = n > 1 ? (j - (n - 1) / 2) * step : 0;
-        o.p.style.setProperty("--tilt", "0deg");
-        var _isSel = String(o.p.getAttribute("data-id")) === String(selected);
-        o.p.style.zIndex = _isSel ? "9" : String(2 + j);
-        o.p.__cluster = cluster.map(function (z) { return z.p; });
-      }
-      if (n === 1) cluster[0].p.__cluster = [cluster[0].p];
-    }
-  }
-
-  function onPinClick(id) {
-    var pin = document.querySelector('.m.pin[data-id="' + id + '"]');
-    var cluster = (pin && pin.__cluster) ? pin.__cluster : (pin ? [pin] : []);
-    if (!cluster.length) return;
-    var idx = -1, k;
-    for (k = 0; k < cluster.length; k++) {
-      if (String(cluster[k].getAttribute("data-id")) === String(selected)) { idx = k; break; }
-    }
-    var next = idx >= 0 ? cluster[(idx + 1) % cluster.length] : cluster[cluster.length - 1];
-    var it = db.items.filter(function (x) { return String(x.id) === next.getAttribute("data-id"); })[0];
-    if (it) select(it);
   }
 
   function photosBlock(i) {
@@ -672,6 +538,19 @@
       '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button></span></div>';
   }
 
+  function onPinClick(id) {
+    var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+    if (!it) return;
+    if (String(selected) === String(it.id)) {
+      selected = null;
+      suppressAutoSelect = true;
+      render();
+      syncPins();
+      return;
+    }
+    select(it);
+  }
+
   function buildRows(list) {
     var html = '<div class="tbody">';
     list.forEach(function (i, k) {
@@ -727,7 +606,6 @@
     table.innerHTML = buildRows(_rows) + _more;
     var mb = document.getElementById('moreBtn');
     if (mb) mb.addEventListener('click', function () { shown += 60; render(); });
-    updatePinNumbers();
 
     var active = db.items.filter(function (i) { return i.status !== 'gone' && !i.dup; }).length;
     var tEl = document.getElementById('dbtitle');
@@ -955,110 +833,85 @@
       try { db = JSON.parse(el.textContent); } catch (e) { db = null; }
     }
   }
-  function initMapZoom() {
-    var map = document.getElementById('map');
-    var layer = document.getElementById('mplayer');
-    if (!map || !layer) return;
-    var s = 1, tx = 0, ty = 0, dragging = false, moved = false;
-    var sx = 0, sy = 0, startTx = 0, startTy = 0;
+  var lmap = null, lcluster = null, lmarkers = {};
+  var LCENTER = [59.85897, 30.15329];
 
-    function apply() {
-      layer.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
-      map.style.setProperty('--mz', s);
-    }
-    function clampPan() {
-      var w = map.clientWidth, h = map.clientHeight;
-      var maxX = (s - 1) * w, maxY = (s - 1) * h;
-      tx = Math.min(0, Math.max(-maxX, tx));
-      ty = Math.min(0, Math.max(-maxY, ty));
-    }
-    function zoomAt(cx, cy, factor) {
-      var ns = Math.min(4, Math.max(1, s * factor));
-      if (ns === s) return;
-      var k = ns / s;
-      tx = cx - k * (cx - tx);
-      ty = cy - k * (cy - ty);
-      s = ns;
-      clampPan();
-      apply();
-      var hint = document.getElementById('maphint');
-      if (hint && s > 1.02) hint.classList.add('hide');
-    }
+  function pinIconHtml(n, sel) {
+    return '<div class="pinwrap"><div class="m pin' + (sel ? ' sel' : '') + '">' +
+      '<span class="pnum">' + n + '</span></div></div>';
+  }
 
-    map.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || !e.deltaY) return;
-      e.preventDefault();
-      var r = map.getBoundingClientRect();
-      zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.18 : 1 / 1.18);
-    }, { passive: false });
-
-    var pts = {}, pinchDist = 0, pinchScale = 1;
-    function ptCount() { return Object.keys(pts).length; }
-    map.addEventListener('pointerdown', function (e) {
-      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
-      if (ptCount() === 2) {
-        var k = Object.keys(pts);
-        var a = pts[k[0]], b = pts[k[1]];
-        pinchDist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-        pinchScale = s;
-        dragging = false;
-        return;
-      }
-      if (e.target.closest('.m.pin')) return;
-      dragging = true; moved = false;
-      sx = e.clientX; sy = e.clientY; startTx = tx; startTy = ty;
-      map.classList.add('dragging');
-      try { map.setPointerCapture(e.pointerId); } catch (err) {}
-    });
-    map.addEventListener('pointermove', function (e) {
-      if (pts[e.pointerId]) { pts[e.pointerId].x = e.clientX; pts[e.pointerId].y = e.clientY; }
-      if (ptCount() === 2) {
-        var k = Object.keys(pts);
-        var a = pts[k[0]], b = pts[k[1]];
-        var d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-        var r = map.getBoundingClientRect();
-        var mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top;
-        zoomAt(mx, my, (d / pinchDist) * pinchScale / s);
-        e.preventDefault();
+  function initMap() {
+    if (!window.L || !document.getElementById('map')) return;
+    lmap = L.map('map', { zoomControl: true, attributionControl: true, scrollWheelZoom: true });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(lmap);
+    lcluster = L.markerClusterGroup({
+      maxClusterRadius: 44,
+      showCoverageOnHover: false,
+      iconCreateFunction: function (c) {
+        return L.divIcon({
+          html: '<div class="cl">' + c.getChildCount() + '</div>',
+          className: 'clwrap', iconSize: [34, 34]
+        });
       }
     });
-    map.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      var dx = e.clientX - sx, dy = e.clientY - sy;
-      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
-      tx = startTx + dx; ty = startTy + dy;
-      clampPan();
-      apply();
+    lmap.addLayer(lcluster);
+    var pts = [];
+    (db ? db.items : []).forEach(function (i) {
+      if (i.lat && i.lon && i.status !== 'gone') pts.push([i.lat, i.lon]);
     });
-    function endDrag(e) {
-      delete pts[e.pointerId];
-      if (!dragging) return;
-      dragging = false;
-      map.classList.remove('dragging');
-      try { map.releasePointerCapture(e.pointerId); } catch (err) {}
-    }
-    map.addEventListener('pointerup', endDrag);
-    map.addEventListener('pointercancel', endDrag);
+    if (pts.length) lmap.fitBounds(L.latLngBounds(pts), { padding: [24, 24], maxZoom: 16 });
+    else lmap.setView(LCENTER, 14);
+    setTimeout(function () { lmap.invalidateSize(); }, 250);
+  }
 
-    // двойной клик — сброс
-    map.addEventListener('dblclick', function (e) {
-      if (e.target.closest('.m.pin')) return;
-      s = 1; tx = 0; ty = 0; apply();
-      var hint = document.getElementById('maphint');
-      if (hint) hint.classList.remove('hide');
+  function mapHas(it) { return it && it.lat && it.lon; }
+
+  function syncPins() {
+    if (!lmap || !lcluster) return;
+    var want = Object.keys(pinned);
+    var seen = {};
+    want.forEach(function (id) {
+      var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+      if (!mapHas(it)) return;
+      seen[id] = 1;
+      var isSel = String(selected) === String(id);
+      var mk = lmarkers[id];
+      if (!mk) {
+        mk = L.marker([it.lat, it.lon], {
+          icon: L.divIcon({
+            html: pinIconHtml(it._rank != null ? it._rank : '', isSel),
+            className: 'pinwrap-i', iconSize: [28, 28], iconAnchor: [14, 22]
+          }),
+          riseOnHover: true
+        });
+        mk.on('click', function () { onPinClick(id); });
+        lmarkers[id] = mk;
+        lcluster.addLayer(mk);
+      } else {
+        mk.setIcon(L.divIcon({
+          html: pinIconHtml(it._rank != null ? it._rank : '', isSel),
+          className: 'pinwrap-i', iconSize: [28, 28], iconAnchor: [14, 22]
+        }));
+      }
     });
-
-    apply();
+    Object.keys(lmarkers).forEach(function (id) {
+      if (!seen[id]) {
+        lcluster.removeLayer(lmarkers[id]);
+        delete lmarkers[id];
+      }
+    });
   }
 
   function startApp() {
     buildControls();
     render();
-    initMapZoom();
+    initMap();
     setTimeout(autoPinTop, 300);
-    setTimeout(spreadPins, 1200);
     setTimeout(loadDetail, 250);
-    window.addEventListener('resize', spreadPins);
   }
   var detailLoaded = false;
   function loadDetail() {
