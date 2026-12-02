@@ -308,26 +308,21 @@
 
     var wrap = document.createElement('div');
     wrap.className = 'vwrap';
-    var host = document.createElement('div');
-    host.className = 'vslide';
     var track = document.createElement('div');
     track.className = 'vtrack';
     var knob = document.createElement('div');
     knob.className = 'vknob';
-    host.appendChild(track);
-    host.appendChild(knob);
-
     var labels = document.createElement('div');
     labels.className = 'vlabels';
+
+    wrap.appendChild(track);
+    wrap.appendChild(knob);
     for (var v = AREA_MAX; v >= AREA_MIN; v -= AREA_STEP) {
       var sp = document.createElement('span');
       sp.textContent = String(v);
       sp.style.top = ((AREA_MAX - v) / (AREA_MAX - AREA_MIN) * 100) + '%';
-      labels.appendChild(sp);
+      wrap.appendChild(sp);
     }
-
-    wrap.appendChild(host);
-    wrap.appendChild(labels);
     menu.appendChild(wrap);
 
     var tmr = null, drag = false;
@@ -337,7 +332,7 @@
     }
 
     function fromY(y) {
-      var r = host.getBoundingClientRect();
+      var r = wrap.getBoundingClientRect();
       var p = (y - r.top) / (r.height || 1);
       p = Math.max(0, Math.min(1, p));
       var v = AREA_MAX - p * (AREA_MAX - AREA_MIN);
@@ -355,21 +350,21 @@
       tmr = setTimeout(function () { render(); }, 110);
     }
 
-    host.addEventListener('pointerdown', function (ev) {
+    wrap.addEventListener('pointerdown', function (ev) {
       ev.preventDefault();
       drag = true;
-      try { host.setPointerCapture(ev.pointerId); } catch (e) {}
+      try { wrap.setPointerCapture(ev.pointerId); } catch (e) {}
       apply(ev.clientY);
     });
-    host.addEventListener('pointermove', function (ev) { if (drag) apply(ev.clientY); });
-    host.addEventListener('pointerup', function () {
+    wrap.addEventListener('pointermove', function (ev) { if (drag) apply(ev.clientY); });
+    wrap.addEventListener('pointerup', function () {
       if (!drag) return;
       drag = false;
       selected = null;
       suppressAutoSelect = true;
       repinTop();
     });
-    host.addEventListener('pointercancel', function () { drag = false; });
+    wrap.addEventListener('pointercancel', function () { drag = false; });
 
     paint(areaMin);
 
@@ -439,12 +434,15 @@
   function hmapHtml() {
     var ic = (window.ICONS && window.ICONS.minimap) || '';
     if (!ic) return '';
-    var enc = encodeURIComponent(ic).replace(/'/g, '%27');
-    var w = pinLevel >= 15 ? 100 : (pinLevel >= 10 ? 66 : (pinLevel >= 5 ? 33 : 0));
-    var st = '-webkit-mask-image:url(\'data:image/svg+xml;charset=utf-8,' + enc + '\');' +
-      'mask-image:url(\'data:image/svg+xml;charset=utf-8,' + enc + '\');' +
-      'background:linear-gradient(90deg,#B6DFA0 0%,#B6DFA0 ' + w + '%,#12202C ' + w + '%,#12202C 100%)';
-    return '<span class="mm" style="' + st + '"></span>';
+    var n = pinLevel >= 15 ? 3 : (pinLevel >= 10 ? 2 : (pinLevel >= 5 ? 1 : 0));
+    var panels = [
+      'M5 7.5 11 9.5 11 24.5 5 22.5Z',
+      'M13 9.5 19 7.5 19 22.5 13 24.5Z',
+      'M21 7.5 27 9.5 27 24.5 21 22.5Z'
+    ];
+    var fill = '';
+    for (var i = 0; i < n; i++) fill += '<path d="' + panels[i] + '" fill="#B6DFA0"/>';
+    return ic.replace(/<svg([^>]*)>/, '<svg$1>' + fill);
   }
 
   function spreadPins() {
