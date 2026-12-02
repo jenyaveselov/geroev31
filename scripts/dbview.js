@@ -936,9 +936,9 @@
     }
     function loadDb() {
       _tries++;
-      var q = 'scripts/db.json?v=' + _ver + (_tries > 1 ? '&r=' + Date.now() : '');
+      var q = 'scripts/dbpage.json?v=' + _ver + (_tries > 1 ? '&r=' + Date.now() : '');
       var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-      var tmo = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
+      var tmo = ctl ? setTimeout(function () { ctl.abort(); }, 60000) : null;
       fetch(_base + q, { cache: _tries > 1 ? 'reload' : 'default', signal: ctl ? ctl.signal : undefined })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
         .then(function (txt) {
