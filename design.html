@@ -141,7 +141,7 @@ function applyToFrame() {
     var st = doc.createElement('style');
     st.id = 'dst';
     st.textContent = '.map,.panel,.setinline,#dbtablehead,.dbtable,.dblist#dbtable{display:none!important}' +
-      'body{background:#fff!important}#dbtablehead{display:block!important}';
+      'body{background:#fff!important}#dbtablehead{display:block!important;position:static!important;top:auto!important;z-index:auto!important}#map,.map,#dbmap,.mapwrap{display:none!important}body{padding:0!important;margin:0!important}';
     doc.head.appendChild(st);
   }
 
