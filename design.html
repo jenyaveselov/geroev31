@@ -136,14 +136,7 @@ textarea{width:100%;height:150px;border:1px solid var(--line);border-radius:10px
 </section>
 
 
-<section>
-  <h2>Шапка таблицы и колонки</h2>
-  <p class="note">Ширины пяти колонок: звезда+цена · адрес · м² · ₽/м² · близость. Можно писать px или 1fr.</p>
-  <div class="row" id="cols" style="margin:8px 0"></div>
-  <div class="row"><label class="note">Отступ между колонками, px: <input id="gap" type="number" value="4" min="0" max="20" style="width:60px;border:1px solid #e6ecf2;border-radius:6px;padding:4px 6px"></label></div>
-  <textarea id="headout" spellcheck="false" style="height:70px;margin-top:8px"></textarea>
-  <div class="row" style="margin-top:8px"><button class="btn" id="copyhead">Скопировать</button></div>
-</section>
+
 <script>
 var DEF = ['56px','1fr','44px','68px','34px'];
 var LAB = ['звезда+цена','адрес','м²','₽/м²','близость'];
@@ -175,6 +168,137 @@ document.getElementById('copyhead').addEventListener('click', function () {
   if (navigator.clipboard) navigator.clipboard.writeText(ta.value).catch(function () {});
 });
 out();
+</script>
+
+<section>
+  <h2>Шапка таблицы — редактор</h2>
+  <p class="note">Переставляй элементы стрелками, задавай ширину и отступ. Внизу — живой предпросмотр и экспорт.</p>
+
+  <div id="hlist" style="margin:10px 0"></div>
+
+  <div class="row" style="margin:8px 0">
+    <label class="note">Отступ между блоками, px:
+      <input id="hgap" type="number" value="4" min="0" max="24" style="width:64px;border:1px solid #e6ecf2;border-radius:6px;padding:4px 6px">
+    </label>
+    <label class="note">Высота шапки, px:
+      <input id="hheight" type="number" value="42" min="28" max="80" style="width:64px;border:1px solid #e6ecf2;border-radius:6px;padding:4px 6px">
+    </label>
+  </div>
+
+  <h3>Предпросмотр</h3>
+  <div id="hprev" style="border:1px solid #e6ecf2;border-radius:12px;padding:8px;background:#fff;overflow:auto"></div>
+
+  <h3>Экспорт</h3>
+  <textarea id="hout" spellcheck="false" style="height:130px"></textarea>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" id="hcopy">Скопировать</button>
+    <button class="btn" id="hdownload">Скачать файл</button>
+    <button class="btn" id="hreset">Сбросить</button>
+  </div>
+  <p class="note" id="hpublish-note"></p>
+</section>
+
+<script>
+/* элементы шапки: id, подпись, ширина по умолчанию */
+var HPARTS = [
+  {id: 'hmap',    label: 'миникарта',       w: '48px'},
+  {id: 'filters', label: 'фильтры цены/площади', w: '1fr'},
+  {id: 'area',    label: 'подпись «м²»',    w: '40px'},
+  {id: 'ppm',     label: 'ползунок ₽/м²',   w: '70px'},
+  {id: 'walk',    label: 'ползунок близости', w: '36px'}
+];
+var HSTATE = null;
+try { HSTATE = JSON.parse(localStorage.getItem('g31_header') || 'null'); } catch (e) { HSTATE = null; }
+if (!HSTATE) HSTATE = { parts: HPARTS.map(function (p) { return p.id; }), widths: HPARTS.reduce(function (o, p) { o[p.id] = p.w; return o; }, {}), gap: 4, height: 42 };
+
+var list = document.getElementById('hlist');
+
+function labelOf(id) {
+  var f = HPARTS.filter(function (p) { return p.id === id; })[0];
+  return f ? f.label : id;
+}
+
+function drawList() {
+  list.innerHTML = '';
+  HSTATE.parts.forEach(function (id, i) {
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:8px;border:1px solid #e6ecf2;border-radius:10px;padding:6px 8px;margin-bottom:6px;background:#fff';
+    row.innerHTML =
+      '<span style="flex:1;font:600 12px Segoe UI,Arial">' + (i + 1) + '. ' + labelOf(id) + '</span>' +
+      '<input data-id="' + id + '" class="w" value="' + (HSTATE.widths[id] || '1fr') + '" style="width:74px;border:1px solid #e6ecf2;border-radius:6px;padding:4px 6px;font:12px monospace">' +
+      '<button class="btn up" style="padding:4px 9px">↑</button>' +
+      '<button class="btn dn" style="padding:4px 9px">↓</button>';
+    row.querySelector('.up').addEventListener('click', function () { swap(i, i - 1); });
+    row.querySelector('.dn').addEventListener('click', function () { swap(i, i + 1); });
+    row.querySelector('.w').addEventListener('input', function (e) { HSTATE.widths[id] = e.target.value.trim() || '1fr'; sync(); });
+    list.appendChild(row);
+  });
+}
+
+function swap(a, b) {
+  if (b < 0 || b >= HSTATE.parts.length) return;
+  var t = HSTATE.parts[a]; HSTATE.parts[a] = HSTATE.parts[b]; HSTATE.parts[b] = t;
+  drawList(); sync();
+}
+
+function partHtml(id) {
+  if (id === 'hmap') return '<span style="display:flex;align-items:center">' +
+    '<svg width="26" height="26" viewBox="0 0 32 32"><path d="M4 6.5 11 4l7 3 7-2.5v19L18 26l-7-3-7 2.5z" fill="#b6dfa0" stroke="#12202c" stroke-width="2" stroke-linejoin="round"/></svg></span>';
+  if (id === 'filters') return '<span style="font:600 11.5px Segoe UI,Arial;white-space:nowrap">до 12 млн ₽ ▾&nbsp;&nbsp;от 40 м² ▾</span>';
+  if (id === 'area') return '<span style="font:600 12px Segoe UI,Arial;text-align:right;display:block">м²</span>';
+  if (id === 'ppm') return '<span style="display:flex;align-items:center;gap:0"><svg width="26" height="26" viewBox="0 0 32 32"><rect x="15" y="4" width="2" height="24" fill="#cdd7df"/><circle cx="16" cy="16" r="4" fill="#b6dfa0" stroke="#12202c" stroke-width="2"/></svg><span style="font:600 10px Segoe UI,Arial;margin-left:-12px">₽/м²</span></span>';
+  if (id === 'walk') return '<span style="display:flex;justify-content:flex-end"><svg width="26" height="26" viewBox="0 0 32 32"><rect x="15" y="4" width="2" height="24" fill="#cdd7df"/><circle cx="16" cy="10" r="4" fill="#b6dfa0" stroke="#12202c" stroke-width="2"/></svg></span>';
+  return '';
+}
+
+function sync() {
+  var cols = HSTATE.parts.map(function (id) { return HSTATE.widths[id] || '1fr'; }).join(' ');
+  var prev = document.getElementById('hprev');
+  prev.innerHTML = '<div style="display:grid;grid-template-columns:' + cols + ';gap:' + HSTATE.gap + 'px;align-items:center;min-height:' + HSTATE.height + 'px">' +
+    HSTATE.parts.map(function (id) { return '<div>' + partHtml(id) + '</div>'; }).join('') + '</div>';
+
+  var out = ['/* шапка таблицы */',
+    "var HEADCOLS = '" + cols + "';",
+    'var HEADGAP = ' + HSTATE.gap + ';',
+    'var HEADORDER = [' + HSTATE.parts.map(function (i) { return "'" + i + "'"; }).join(', ') + '];',
+    'var HEADHEIGHT = ' + HSTATE.height + ';'].join('\n');
+  document.getElementById('hout').value = out;
+  localStorage.setItem('g31_header', JSON.stringify(HSTATE));
+}
+
+document.getElementById('hgap').value = HSTATE.gap;
+document.getElementById('hheight').value = HSTATE.height;
+document.getElementById('hgap').addEventListener('input', function (e) { HSTATE.gap = +e.target.value || 0; sync(); });
+document.getElementById('hheight').addEventListener('input', function (e) { HSTATE.height = +e.target.value || 40; sync(); });
+
+document.getElementById('hcopy').addEventListener('click', function () {
+  var ta = document.getElementById('hout');
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  if (navigator.clipboard) navigator.clipboard.writeText(ta.value).catch(function () {});
+  this.textContent = 'Скопировано';
+  var b = this; setTimeout(function () { b.textContent = 'Скопировать'; }, 1500);
+});
+
+document.getElementById('hdownload').addEventListener('click', function () {
+  var blob = new Blob([document.getElementById('hout').value], {type: 'text/plain'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'header.js';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+document.getElementById('hreset').addEventListener('click', function () {
+  localStorage.removeItem('g31_header');
+  location.reload();
+});
+
+document.getElementById('hpublish-note').textContent =
+  'Страница статическая и не может сама изменить сайт. Скопируй блок или скачай header.js и пришли мне — внесу в проект за одну правку.';
+
+drawList();
+sync();
 </script>
 </main>
 <script>
