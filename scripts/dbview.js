@@ -1,6 +1,6 @@
 (function () {
   var HEADCOLS = '48px 1fr 40px 70px 36px';
-  var HEADGAP = 4;
+  var HEADGAP = 0;
   var HEADORDER = ['hmap', 'filters', 'area', 'ppm', 'walk'];
   var HEADHEIGHT = 42;
   var CRITS = [
