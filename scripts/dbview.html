@@ -553,6 +553,24 @@ body.mapfs .fsbtn{top:12px;right:12px}
   font:700 11px "Segoe UI",Arial;color:#12202c;letter-spacing:-.3px;padding-top:3px;pointer-events:none}
 .favbtn.on .fprice{color:#12202c}
 .hdrop{right:auto;left:-238px;padding-left:0}
+
+.dblist .thead,.dblist .trow{display:grid;grid-template-columns:64px minmax(0,1fr) 44px 66px 34px;
+  align-items:center;gap:4px}
+.dblist .thead{padding:6px 8px}
+.dblist .trow{padding:10px 8px}
+.dblist .cnum,.dblist .cm2,.dblist .cppm,.dblist .cwalk,.dblist .cmln{width:auto;flex:none}
+.dblist .cfilters{display:flex;align-items:center;gap:8px;min-width:0}
+.dblist .pcapbtn{position:static;transform:none;background:none;border:0;padding:0;
+  font:600 11.5px "Segoe UI",Arial;color:#12202c;white-space:nowrap;cursor:pointer}
+.dblist .cppm{display:flex;align-items:center;gap:0;justify-content:flex-start;overflow:visible}
+.dblist .cppm .hlabel{margin-left:-14px;font-size:10px}
+.dblist .cm2.hlabel{text-align:right;padding-right:6px;font:600 12px "Segoe UI",Arial;color:#12202c}
+.dblist .cwalk{display:flex;justify-content:flex-end}
+.dblist .cnum{display:flex;align-items:center;gap:4px}
+.dblist .fprice{font:700 11px "Segoe UI",Arial;color:#12202c}
+.favbtn{width:28px;height:28px}
+.favbtn svg{width:28px;height:28px}
+.dblist .hppm,.dblist .hdrop{position:static!important;transform:none!important;display:contents}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
