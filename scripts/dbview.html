@@ -77,7 +77,7 @@
 
 .dblist{font:11px "Segoe UI",Arial;background:#fff;width:100%}
 .dblist .thead,.dblist .trow{display:flex;align-items:center;gap:5px;padding:9px 8px;border-bottom:1px solid #f0f3f6}
-.dblist .thead{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 64px 34px;align-items:center;gap:10px;padding:6px 8px}
+.dblist .thead{display:grid;grid-template-columns:64px minmax(0,1fr) 44px 64px 34px;align-items:center;gap:10px;padding:6px 10px}
 .dblist .trow.top10{padding-top:14px;padding-bottom:14px}
 .dblist .trow.sel{background:#e6e9ec}
 .dblist .cnum{width:20px;font-weight:700;flex:0 0 auto}
@@ -553,7 +553,7 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .favbtn.on .fprice{color:#12202c}
 .hdrop{right:auto;left:-238px;padding-left:0}
 
-.dblist .trow{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 64px 34px;align-items:center;gap:10px;padding:10px 8px}
+.dblist .trow{display:grid;grid-template-columns:64px minmax(0,1fr) 44px 64px 34px;align-items:center;gap:10px;padding:10px 10px}
 .dblist .thead{padding:6px 8px}
 .dblist .trow{padding:10px 8px}
 .dblist .cnum,.dblist .cm2,.dblist .cppm,.dblist .cwalk,.dblist .cmln{width:auto;flex:none}
@@ -581,6 +581,10 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .dblist .thead .hc-area,.dblist .thead .hc-ppm,.dblist .thead .hc-walk{justify-self:end}
 .dblist .thead .hc-hmap,.dblist .thead .hc-price{justify-self:start}
 .dblist .trow .cm2 .hl,.dblist .trow .cppm .hl,.dblist .trow .cwalk .hl{display:inline-block}
+
+.dblist .trow .cnum{justify-self:start;display:flex;align-items:center;gap:10px;padding-left:8px}
+.dblist .trow .fprice{text-align:left}
+.dblist .trow .cnum .favbtn{display:flex;align-items:center;gap:10px}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
