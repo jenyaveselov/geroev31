@@ -115,6 +115,13 @@ var DEF = [
 var ST = null;
 try { ST = JSON.parse(localStorage.getItem('g31_head') || 'null'); } catch (e) { ST = null; }
 if (!ST || !ST.items) ST = { items: DEF.map(function (d, i) { return {uid: 'u' + i, t: d.t, w: d.w, off: 0, lab: d.lab}; }), gap: 4, height: 42, width: 430 };
+var KNOWN = ['hmap', 'price', 'area', 'ppm', 'walk', 'spacer'];
+var _bad = !ST.v || ST.v !== 2 || !ST.items || !ST.items.length ||
+  ST.items.some(function (i) { return KNOWN.indexOf(i.t) < 0; });
+if (_bad) {
+  ST = { v: 2, items: DEF.map(function (d, i) { return {uid: 'u' + i, t: d.t, w: d.w, off: 0, lab: d.lab}; }), gap: 4, height: 42, width: 430 };
+  try { localStorage.setItem('g31_head', JSON.stringify(ST)); } catch (e) {}
+}
 
 var pv = document.getElementById('pv');
 var stage = document.getElementById('stage');
@@ -135,7 +142,7 @@ function cellHtml(it) {
   if (t === 'ppm') return '<span class="cppm"><button class="areabtn">' + icon('slider-3', 'slider-1') + '</button><span class="hlabel">₽/м²</span></span>';
   if (t === 'walk') return '<span class="cwalk walkh"><button class="walkbtn">' + icon('walker-5', 'walker-1') + '</button></span>';
   if (t === 'spacer') return '<span class="spacer"></span>';
-  return '';
+  return '<span style="font:600 11px Segoe UI,Arial;color:#8b98a5">' + t + '</span>';
 }
 
 function renderPreview() {
