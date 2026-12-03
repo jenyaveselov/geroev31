@@ -9226,7 +9226,6 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
-    window.__dbgHit = (best || '-') + '|' + Math.round(bestD) + '|' + Object.keys(pinned).length;
 
 
 
@@ -9370,95 +9369,6 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
-      (function () {
-
-
-
-
-
-
-
-        var el0 = ymap.container.getElement();
-
-
-
-
-
-
-
-        var dx = 0, dy = 0, down = false;
-
-
-
-
-
-
-
-        el0.addEventListener('pointerdown', function (ev) { down = true; dx = ev.clientX; dy = ev.clientY; }, true);
-
-
-
-
-
-
-
-        el0.addEventListener('click', function (ev) {
-
-
-
-
-
-
-
-          if (!down) return;
-
-
-
-
-
-
-
-          down = false;
-
-
-
-
-
-
-
-          if (Math.abs(ev.clientX - dx) + Math.abs(ev.clientY - dy) > 12) return;
-
-
-
-
-
-
-
-          var id = nearestPinAt(ev.clientX, ev.clientY);
-
-
-
-
-
-
-
-          if (id) { ev.stopPropagation(); onPinClick(id); }
-
-
-
-
-
-
-
-        }, true);
-
-
-
-
-
-
-
-      })();
 
 
 
@@ -9698,6 +9608,10 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+    pm.events.add('click', function (e) {
+      if (e && e.get) { var de = e.get('domEvent'); if (de) de.stopPropagation(); }
+      onPinClick(it.id);
+    });
     return pm;
 
 
