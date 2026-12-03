@@ -645,7 +645,7 @@ body.mapfs .fsbtn{top:12px;right:12px}
 @media (max-width:899px){ #map{height:245px} }
 
 /* десктоп: шапка таблицы прилипает к верху панели, а не к карте */
-@media (min-width:900px){ #dbtablehead{position:static!important;top:auto!important;box-shadow:none!important} }
+@media (min-width:900px){ #dbtablehead{position:sticky!important;top:0!important;z-index:8!important;background:#fff!important;box-shadow:0 4px 10px rgba(18,32,44,.06)!important} }
 
 /* порядок в панели: настройки → шапка таблицы → список */
 .panel{display:flex;flex-direction:column}
@@ -694,6 +694,10 @@ body.mapfs .fsbtn{top:12px;right:12px}
   box-shadow:0 6px 20px rgba(18,32,44,.28);z-index:2}
 #pview .pnav.prev{left:16px}
 #pview .pnav.next{right:16px}
+
+@media (min-width:900px){
+  .panel #dbtablehead{position:sticky!important;top:0!important;z-index:8!important;background:#fff!important}
+}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
