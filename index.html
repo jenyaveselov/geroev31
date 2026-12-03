@@ -739,7 +739,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
-  var HEADCOLS = '56px minmax(0,1fr) 44px 68px 34px';
+  var ROWCOLS = '56px minmax(0,1fr) 44px 68px 34px';
 
 
 
@@ -747,7 +747,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
-  var HEADORDER = ['hmap', 'filters', 'area', 'ppm', 'walk'];
+  var HEADORDER = ['hmap', 'price', 'area', 'ppm', 'walk'];
 
 
 
@@ -3172,100 +3172,25 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
   function buildHead() {
-
-
-
     var _any = Object.keys(pinned).length > 0;
-
-
-
     var _hmap = hmapHtml();
-
-
-
     var _lvlcls = (_any ? ' on' : '');
-
-
-
     var parts = {
-
-
-
-      hmap: '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span>',
-
-
-
-      filters: '<span class="cfilters">' +
-
-
-
-        '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ ▾</button>' +
-
-
-
-        '<button id="areaBtn" class="pcapbtn">' + areaLabel() + ' ▾</button></span>',
-
-
-
-      area: '<span class="cm2 hlabel">м²</span>',
-
-
-
-      ppm: '<span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' +
-
-
-
-        fractionIcon() + '</button><span class="hlabel">₽/м²</span></span>',
-
-
-
-      walk: '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' +
-
-
-
-        walkIcon() + '</button></span>'
-
-
-
+      hmap: '<button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button>',
+      price: '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ ▾</button>',
+      area: '<button id="areaBtn" class="pcapbtn">' + areaLabel() + ' ▾</button>',
+      ppm: '<button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' +
+        fractionIcon() + '</button><span class="hlabel">₽/м²</span>',
+      walk: '<button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button>'
     };
-
-
-
-    var order = HEADORDER.filter(function (k) { return parts[k]; });
-
-
-
-    return '<div class="thead" style="grid-template-columns:' + HEADCOLS + ';gap:' + HEADGAP +
-
-
-
-      'px;min-height:' + HEADHEIGHT + 'px">' + order.map(function (k, idx) {
-
-
-
-        var off = HEADOFFSETS[idx] || HEADOFFSETS[k] || 0;
-
-
-
-        return '<span class="hcell"' + (off ? ' style="transform:translateX(' + off + 'px)"' : '') + '>' +
-
-
-
-          parts[k] + '</span>';
-
-
-
-      }).join('') + '</div>';
-
-
-
+    var order = (typeof HEADORDER !== 'undefined' ? HEADORDER : ['hmap', 'price', 'area', 'ppm', 'walk'])
+      .filter(function (k) { return parts[k]; });
+    return '<div class="thead">' + order.map(function (k, idx) {
+      var off = (typeof HEADOFFSETS !== 'undefined' && (HEADOFFSETS[k] || HEADOFFSETS[idx])) || 0;
+      return '<span class="hcell hc-' + k + '"' + (off ? ' style="transform:translateX(' + off + 'px)"' : '') +
+        '>' + parts[k] + '</span>';
+    }).join('') + '</div>';
   }
-
-
-
-
-
-
 
   function buildRows(list) {
 
@@ -3335,7 +3260,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
-      html += '<div class="' + cls + '" data-id="' + i.id + '" style="grid-template-columns:' + HEADCOLS + ';gap:' + HEADGAP + 'px">' +
+      html += '<div class="' + cls + '" data-id="' + i.id + '" style="grid-template-columns:' + ROWCOLS + ';gap:4px">' +
 
 
 
