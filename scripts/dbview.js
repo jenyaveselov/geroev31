@@ -589,7 +589,6 @@
     var _lvlcls = (_any ? ' on' : '');
     return '<div class="thead">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span><span class="caddr"></span>' +
-      '<span class="cmln ccur"></span>' +
       '<span class="cm2"><div class="hdrop">' +
       '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ <span class="pchev">▾</span></button>' +
       '<button id="areaBtn" class="pcapbtn abtn">' + areaLabel() + ' <span class="pchev">▾</span></button>' +
@@ -633,7 +632,6 @@
         '<span class="cnum"><button class="mapbtn' + (isPinned ? ' on' : '') + '" data-pin="' + i.id + '">' +
         '<span class="mnum"><b>' + pinLabel(i) + '</b></span></button></span>' +
         '<span class="caddr">' + headTxt + ' <span class="tdot">·</span> ' + i.addr + '</span>' +
-        '<span class="cmln">' + num(i.price / 1e6, 2) + '</span>' +
         '<span class="cm2">' + hl(num(i.area, 1), aCls) + '</span>' +
         '<span class="cppm">' + hl(String(Math.round(i.ppm / 1000)), pCls) + '</span>' +
         '<span class="cwalk">' + hl(String(i.walk), wCls) + '</span></div>';
