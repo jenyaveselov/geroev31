@@ -1,4 +1,5 @@
 <style>
+:root{--shadow-plate:0 6px 12px rgba(18,32,44,.08);}
 .dbtop{width:100%;background:#fff;border-bottom:1px solid #e6ecf2;padding:10px 12px 12px;box-sizing:border-box}
 .dbtop h2{margin:0 0 8px;font-size:16px}
 .dbcount{font-weight:400;color:#7b8894;font-size:12px}
@@ -253,7 +254,7 @@ html{overflow-anchor:none}
 .setbtn{position:fixed;left:10px;top:10px;z-index:250;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#12202c;color:#fff;border:0;border-radius:12px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 .setbtn svg{width:40px;height:40px}
 .sdrawer .dbfilters{margin:0 0 12px}
-#cardHost{box-shadow:0 8px 18px rgba(18,32,44,.14)}
+#cardHost{box-shadow:var(--shadow-plate)}
 .dblist .hl{padding:0 4px;border-radius:7px}
 .setbtn{background:#1f8a4c}
 .setbtn svg circle{fill:#12202c}
@@ -280,7 +281,7 @@ html{overflow-anchor:none}
 .walkbtn.l3 .wl-legs,.walkbtn.l3 .wl-body,.walkbtn.l3 .wl-head,.walkbtn.l3 .wl-arms{fill:#b6dfa0}
 .m.pin.sel{background:#39a9e6}
 .dblist .trow.sel .mapbtn .mnum{background:#39a9e6!important}
-.map{box-shadow:0 10px 20px rgba(18,32,44,.16)}
+.map{box-shadow:var(--shadow-plate)}
 .phblock{background:#fff;border-top:1px solid #eef2f6;padding:8px 8px 4px}
 .dblock{background:#fff;border-bottom:1px solid #eef2f6;padding:4px 12px 12px}
 .dhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -295,7 +296,7 @@ html{overflow-anchor:none}
 .walkbtn.l2 .wf2{fill:#b6dfa0}
 .walkbtn.l3 .wf3{fill:#b6dfa0}
 @media (max-width:899px){
-  .dblist .thead{top:245px!important;z-index:6;box-shadow:0 6px 12px rgba(18,32,44,.08)}
+  .dblist .thead{top:245px!important;z-index:6;box-shadow:var(--shadow-plate)}
 }
 
 .dblock{padding:6px 12px 10px}
@@ -375,7 +376,7 @@ html{overflow-anchor:none}
 .pcapbtn{border:0;background:none;padding:0;font:600 12px "Segoe UI",Arial;color:#12202c;cursor:pointer;white-space:nowrap}
 .pchev{font-size:10px;color:#7b8894}
 .pcmenu{position:fixed;z-index:400;background:#fff;border:1px solid #e6ecf2;border-radius:10px;
-  box-shadow:0 8px 20px rgba(18,32,44,.14);padding:4px;min-width:120px;max-height:62vh;overflow:auto}
+  box-shadow:var(--shadow-plate);padding:4px;min-width:120px;max-height:62vh;overflow:auto}
 .pcmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;
   font:13px "Segoe UI",Arial;color:#12202c;border-radius:7px;cursor:pointer}
 .pcmenu button:hover{background:#f2f6fa}
@@ -451,7 +452,7 @@ html{overflow-anchor:none}
 .dblock .go:last-child,.chead-right .go:last-child{margin-right:0}
 
 .pcmenu.amenu{min-width:0;width:64px;padding:21px 0 21px 5px;border:0;border-top:0;
-  border-radius:0 0 10px 10px;box-shadow:0 10px 18px rgba(18,32,44,.14)}
+  border-radius:0 0 10px 10px;box-shadow:var(--shadow-plate)}
 .vwrap{position:relative;width:59px;height:175px;touch-action:none;cursor:pointer}
 .vtrack{position:absolute;left:10px;top:0;width:2px;height:100%;border-radius:1px;background:#E0E0E0}
 .vknob{position:absolute;left:11px;width:14px;height:14px;border-radius:50%;background:#B6DFA0;
@@ -466,7 +467,7 @@ html{overflow-anchor:none}
 .setinline .dbfilters{margin-bottom:10px}
 .dblist .thead .hppm .hlabel{margin-left:-15px}
 
-#dbtablehead{position:sticky;top:245px;z-index:6;background:#fff;box-shadow:0 6px 12px rgba(18,32,44,.08)}
+#dbtablehead{position:sticky;top:245px;z-index:6;background:#fff;box-shadow:var(--shadow-plate)}
 #dbtablehead .thead{position:static!important;top:auto!important;box-shadow:none!important}
 
 
@@ -475,14 +476,14 @@ html{overflow-anchor:none}
 #map ymaps{display:block}
 .leaflet-container{font:inherit}
 .pinwrap .m.pin{position:relative;display:block;width:28px;height:28px;border-radius:50% 50% 50% 0;
-  background:#b6dfa0;border:2.5px solid #12202c;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer}
+  background:#b6dfa0;border:2.5px solid #12202c;transform:rotate(-45deg);box-shadow:var(--shadow-plate);cursor:pointer}
 .pinwrap .m.pin .pnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   transform:rotate(45deg);font:700 12px "Segoe UI",Arial;color:#12202c}
 .pinwrap .m.pin.sel{background:#ffd21f}
 .pinwrap .m.pin.sel .pnum{color:#fff}
 .pinwrap .m.pin.on{background:#b6dfa0}
 .cl{background:#12202c;color:#fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;
-  justify-content:center;font:700 12px "Segoe UI",Arial;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+  justify-content:center;font:700 12px "Segoe UI",Arial;box-shadow:var(--shadow-plate)}
 
 .ymaps-2-1-79-gotoymaps__container{display:none!important}
 .ymaps-2-1-79-copyrights-promo,.ymaps-2-1-79-gototech{display:none!important}
@@ -511,7 +512,7 @@ body.mapfs .panel{display:none}
 body.mapfs #map{height:100vh}
 body.mapfs .fsbtn{top:12px;right:12px}
 .pinsheet{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;border-radius:16px 16px 0 0;
-  box-shadow:0 -8px 24px rgba(18,32,44,.25);transform:translateY(110%);transition:transform .25s ease;
+  box-shadow:0 -6px 12px rgba(18,32,44,.08);transform:translateY(110%);transition:transform .25s ease;
   max-height:62vh;overflow:auto;padding:10px 12px 16px}
 .pinsheet.on{transform:translateY(0)}
 .psgrab{width:38px;height:4px;border-radius:2px;background:#d5dee6;margin:2px auto 8px}
@@ -592,7 +593,7 @@ body.mapfs .fsbtn{top:12px;right:12px}
 
 /* подложка выпадашки цены — как у площади */
 .pcmenu:not(.amenu){background:#fff!important;border:0!important;border-top:0!important;
-  border-radius:0 0 10px 10px!important;box-shadow:0 10px 18px rgba(18,32,44,.14)!important;padding:6px 0!important}
+  border-radius:0 0 10px 10px!important;box-shadow:var(--shadow-plate)!important;padding:6px 0!important}
 .pcmenu:not(.amenu) button{border-radius:0!important;padding:9px 14px!important;font:12px "Segoe UI",Arial!important;color:#12202c}
 .pcmenu:not(.amenu) button.on{background:#eef3f7;font-weight:600;border-radius:0!important}
 
@@ -645,7 +646,7 @@ body.mapfs .fsbtn{top:12px;right:12px}
 @media (max-width:899px){ #map{height:245px} }
 
 /* десктоп: шапка таблицы прилипает к верху панели, а не к карте */
-@media (min-width:900px){ #dbtablehead{position:sticky!important;top:0!important;z-index:8!important;background:#fff!important;box-shadow:0 4px 10px rgba(18,32,44,.06)!important} }
+@media (min-width:900px){ #dbtablehead{position:sticky!important;top:0!important;z-index:8!important;background:#fff!important;box-shadow:var(--shadow-plate)!important} }
 
 /* порядок в панели: настройки → шапка таблицы → список */
 .panel{display:flex;flex-direction:column}
@@ -671,10 +672,10 @@ body.mapfs .fsbtn{top:12px;right:12px}
   box-shadow:0 12px 44px rgba(18,32,44,.35);background:#fff}
 .pview .pclose{position:fixed;top:14px;right:14px;width:40px;height:40px;border-radius:50%;
   border:0;background:rgba(255,255,255,.92);color:#12202c;font:20px/40px "Segoe UI",Arial;
-  text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(18,32,44,.25)}
+  text-align:center;cursor:pointer;box-shadow:var(--shadow-plate)}
 .pview .pnav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
   border:0;background:rgba(255,255,255,.92);color:#12202c;font:20px/44px "Segoe UI",Arial;
-  text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(18,32,44,.25)}
+  text-align:center;cursor:pointer;box-shadow:var(--shadow-plate)}
 .pview .pnav.prev{left:14px}
 .pview .pnav.next{right:14px}
 
@@ -688,10 +689,10 @@ body.mapfs .fsbtn{top:12px;right:12px}
   box-shadow:0 18px 60px rgba(18,32,44,.45),0 0 0 1px rgba(18,32,44,.08)}
 #pview .pclose{position:fixed;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:0;
   background:#fff;color:#12202c;font:22px/42px "Segoe UI",Arial;text-align:center;cursor:pointer;
-  box-shadow:0 6px 20px rgba(18,32,44,.28);z-index:2}
+  box-shadow:var(--shadow-plate);z-index:2}
 #pview .pnav{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
   border:0;background:#fff;color:#12202c;font:24px/46px "Segoe UI",Arial;text-align:center;cursor:pointer;
-  box-shadow:0 6px 20px rgba(18,32,44,.28);z-index:2}
+  box-shadow:var(--shadow-plate);z-index:2}
 #pview .pnav.prev{left:16px}
 #pview .pnav.next{right:16px}
 
@@ -714,7 +715,7 @@ body.mapfs .fsbtn{top:12px;right:12px}
   padding:9px 12px!important;text-align:left!important}
 
 /* нижняя избранная карточка бросает тень на таблицу под ней */
-.dblist .trow.fav.fav-last{box-shadow:0 8px 16px -4px rgba(18,32,44,.28)}
+.dblist .trow.fav.fav-last{box-shadow:var(--shadow-plate)}
 .dblist .trow.fav.fav-last::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;
   background:rgba(18,32,44,.10)}
 </style>
