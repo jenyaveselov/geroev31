@@ -636,6 +636,13 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .dblist .trow:has(+ .trow.sel){border-bottom:1px solid #f0f3f6!important}
 .dblist .trow.sel + .dblock + .trow{border-top:0!important;border-bottom:1px solid #f0f3f6!important}
 .dblist .dblock{border-bottom:0!important}
+
+/* десктоп: карта на всю высоту экрана */
+@media (min-width:900px){
+  #map{height:100vh!important;width:100%!important;z-index:1!important}
+  .map{flex:1 1 auto;height:100vh}
+}
+@media (max-width:899px){ #map{height:245px} }
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
