@@ -815,7 +815,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
   function fmtDate(s) { if (!s) return ''; var p = s.split('-'); return p[2] + '.' + p[1] + '.' + p[0].slice(2); }
 
   function ranked(items) {
-    var act = items.filter(function (i) { return i.status !== 'gone' && !i.dup; });
+    var act = items.filter(function (i) { return (i.status !== 'gone' || favs[String(i.id)]) && !i.dup; });
     if (!act.length) return [];
     var pDist = percentile(act, function (i) { return i.dist; }, false);
     var pPpm = percentile(act, function (i) { return i.ppm; }, false);
@@ -861,7 +861,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
   }
 
   function badges(i) {
-    if (i.status === 'gone') return '<span class="dbadge gone">снято ' + fmtDate(i.gone_at) + '</span>';
+    if (i.status === 'gone') return '<span class="dbadge gone">Снято с публикации</span>';
     var out = '', age = ageDays(i);
     if (age <= 7) out += '<span class="dbadge new">Новое</span>';
     else if (age > 60) out += '<span class="dbadge old">висит ' + age + ' дн.</span>';
@@ -1040,8 +1040,8 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
       });
     }
     list = list.filter(passes);
-    list = favFirst(list);
-    return list;
+    var favItems = db.items.filter(function (i) { return favs[String(i.id)] && list.indexOf(i) < 0; });
+    return favItems.concat(list);
   }
 
   function setTopPins() {
@@ -1654,7 +1654,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
   function starSvg(on) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.7l-5.9 3.08 1.13-6.58L2.45 9.54l6.6-.96z" ' +
-      'fill="' + (on ? '#ffc61a' : 'none') + '" stroke="#12202c" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+      'fill="' + (on ? '#ffc61a' : 'none') + '" stroke="#12202c" stroke-width="0.9" stroke-linejoin="round"/></svg>';
   }
 
   function toggleFav(id) {
