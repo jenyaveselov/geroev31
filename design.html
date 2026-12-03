@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дизайн-система · Квартиры у пр. Героев, 31</title>
+<style>
+:root{
+  --green:#b6dfa0;
+  --green-line:#cdd7df;
+  --accent:#ffd21f;
+  --ink:#12202c;
+  --muted:#5c6b7a;
+  --soft:#8b98a5;
+  --line:#e6ecf2;
+  --bg:#f6f8fa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px "Segoe UI",Roboto,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 18px}
+h1{margin:0;font-size:19px}
+h1 span{color:var(--muted);font-weight:400;font-size:13px;display:block;margin-top:4px}
+main{padding:16px 18px 60px;max-width:1000px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:15px}
+h3{margin:16px 0 8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.sw{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.sw .chip{height:52px;display:flex;align-items:flex-end;justify-content:flex-end;padding:4px 6px;font:600 10px/1 "Segoe UI",Arial}
+.sw .meta{padding:7px 9px;font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.sw input[type=color]{width:26px;height:22px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:0}
+.sw input[type=text]{flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:11px monospace;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:600 12px "Segoe UI",Arial;color:var(--ink);cursor:pointer}
+.btn.on{background:var(--green);border-color:var(--green)}
+.star{width:34px;height:34px;display:block}
+.pin{width:34px;height:44px;display:block}
+.badge{display:inline-block;border-radius:8px;padding:3px 8px;font:600 11px "Segoe UI",Arial}
+.badge.new{background:var(--green);color:var(--ink)}
+.badge.gone{background:#f2d9d9;color:#8a1f1f}
+.hl{display:inline-block;border-radius:8px;padding:2px 7px;font:700 12px "Segoe UI",Arial}
+.hl.g{background:var(--green);color:var(--ink)}
+.hl.y{background:#ffe9a8;color:var(--ink)}
+.srng{-webkit-appearance:none;appearance:none;width:240px;height:22px;background:transparent}
+.srng::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--green) 0 50%,var(--green-line) 50%)}
+.srng::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--green);border:2px solid var(--ink);margin-top:-5px}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.icons .ic{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:10px;color:var(--muted)}
+.icons .ic svg{width:32px;height:32px;display:block;margin:0 auto 6px}
+textarea{width:100%;height:150px;border:1px solid var(--line);border-radius:10px;padding:10px;font:11px/1.5 monospace;color:var(--ink)}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.pv{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:12px}
+.pv .mnum{width:26px;height:26px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font:700 11px "Segoe UI",Arial}
+</style></head>
+<body>
+<header>
+  <h1>Дизайн-система проекта
+    <span>Цвета, элементы, иконки и стили. Значения можно менять и копировать — см. блок «Экспорт CSS».</span>
+  </h1>
+</header>
+<main>
+
+<section>
+  <h2>Цвета</h2>
+  <div class="grid" id="colors"></div>
+</section>
+
+<section>
+  <h2>Типографика</h2>
+  <p style="font:700 18px 'Segoe UI',Arial;margin:6px 0">Заголовок 18 / 700 — цена в карточке</p>
+  <p style="font:600 14px 'Segoe UI',Arial;margin:6px 0">Текст 14 / 600 — адрес</p>
+  <p style="font:400 13px 'Segoe UI',Arial;margin:6px 0">Обычный текст 13 / 400 — описания</p>
+  <p style="font:600 12px 'Segoe UI',Arial;margin:6px 0">Подпись 12 / 600 — заголовки столбцов, кнопки</p>
+  <p style="font:400 11px 'Segoe UI',Arial;color:#5c6b7a;margin:6px 0">Мелкий 11 / 400 — метаданные</p>
+</section>
+
+<section>
+  <h2>Кнопки и фильтры</h2>
+  <div class="row">
+    <button class="btn">Обычная</button>
+    <button class="btn on">Активная</button>
+    <button class="btn on">Не первый</button>
+    <button class="btn on">после 2011</button>
+  </div>
+</section>
+
+<section>
+  <h2>Плашки и подсветки</h2>
+  <div class="row">
+    <span class="badge new">Новое</span>
+    <span class="badge gone">Снято с публикации</span>
+    <span class="hl g">44,8</span>
+    <span class="hl y">40</span>
+  </div>
+</section>
+
+<section>
+  <h2>Ползунок приоритета</h2>
+  <div class="row"><input type="range" class="srng" min="0" max="4" value="2"></div>
+  <p class="note">5 градаций: Не важно · Существенно · Важно. Залитая часть — зелёная, остаток — серый.</p>
+</section>
+
+<section>
+  <h2>Символы</h2>
+  <div class="row">
+    <div>
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.7l-5.9 3.08 1.13-6.58L2.45 9.54l6.6-.96z" fill="none" stroke="#12202c" stroke-width="1.6"/></svg>
+      <div class="note">звезда (контур)</div>
+    </div>
+    <div>
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.7l-5.9 3.08 1.13-6.58L2.45 9.54l6.6-.96z" fill="#ffd21f" stroke="#12202c" stroke-width="1.6"/></svg>
+      <div class="note">звезда (в избранном)</div>
+    </div>
+    <div>
+      <svg class="pin" viewBox="0 0 28 36"><path d="M14 1.5c6.9 0 12.5 5.4 12.5 12.1 0 8.6-9.4 17.9-12.5 20.9C10.9 31.5 1.5 22.2 1.5 13.6 1.5 6.9 7.1 1.5 14 1.5z" fill="#b6dfa0" stroke="#12202c" stroke-width="1.6"/><text x="14" y="18" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="700" fill="#12202c">9,8</text></svg>
+      <div class="note">булавка (обычная)</div>
+    </div>
+    <div>
+      <svg class="pin" viewBox="0 0 28 36"><path d="M14 1.5c6.9 0 12.5 5.4 12.5 12.1 0 8.6-9.4 17.9-12.5 20.9C10.9 31.5 1.5 22.2 1.5 13.6 1.5 6.9 7.1 1.5 14 1.5z" fill="#ffd21f" stroke="#12202c" stroke-width="1.6"/><text x="14" y="18" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="700" fill="#12202c">9,8</text></svg>
+      <div class="note">булавка (выбранная)</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Иконки</h2>
+  <div class="icons" id="icons"></div>
+</section>
+
+<section>
+  <h2>Экспорт CSS</h2>
+  <p class="note">Здесь собираются значения, выставленные выше. Скопируй блок и передай мне — внесу в проект.</p>
+  <textarea id="out" spellcheck="false"></textarea>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" id="copy">Скопировать</button>
+    <button class="btn" id="reset">Вернуть исходные</button>
+  </div>
+</section>
+
+</main>
+<script>
+var NAMES = {
+  green: 'зелёный (булавки, активные кнопки, плашки)',
+  greenLine: 'дорожка ползунка (незалитая часть)',
+  accent: 'жёлтый (избранное, выбранная булавка)',
+  ink: 'основной текст и обводки',
+  muted: 'вторичный текст',
+  soft: 'подписи и подсказки',
+  line: 'разделители и рамки',
+  bg: 'фон страницы'
+};
+var CUR = {};
+try { CUR = JSON.parse(localStorage.getItem('g31_design') || '{}'); } catch (e) { CUR = {}; }
+var root = document.documentElement;
+
+function cur(name) {
+  if (CUR[name]) return CUR[name];
+  return getComputedStyle(root).getPropertyValue('--' + name.replace(/[A-Z]/g, function (m) { return '-' + m.toLowerCase(); })).trim() || '#000000';
+}
+
+var colors = document.getElementById('colors');
+Object.keys(NAMES).forEach(function (k) {
+  var v = cur(k);
+  var el = document.createElement('div');
+  el.className = 'sw';
+  el.innerHTML = '<div class="chip" style="background:' + v + '"></div>' +
+    '<div class="meta"><input type="color" value="' + v + '">' +
+    '<input type="text" value="' + v + '">' + '</div>' +
+    '<div class="note" style="padding:0 9px 8px">' + NAMES[k] + '</div>';
+  var pick = el.querySelector('input[type=color]');
+  var txt = el.querySelector('input[type=text]');
+  function set(val) {
+    CUR[k] = val;
+    root.style.setProperty('--' + k.replace(/[A-Z]/g, function (m) { return '-' + m.toLowerCase(); }), val);
+    el.querySelector('.chip').style.background = val;
+    pick.value = val; txt.value = val;
+    localStorage.setItem('g31_design', JSON.stringify(CUR));
+    render();
+  }
+  pick.addEventListener('input', function () { set(pick.value); });
+  txt.addEventListener('change', function () { if (/^#[0-9a-f]{6}$/i.test(txt.value)) set(txt.value); });
+  colors.appendChild(el);
+});
+
+var ICONS = (window.ICONS || {});
+var box = document.getElementById('icons');
+Object.keys(ICONS).sort().forEach(function (k) {
+  var d = document.createElement('div');
+  d.className = 'ic';
+  d.innerHTML = ICONS[k] + '<div>' + k + '.svg</div>';
+  box.appendChild(d);
+});
+if (!Object.keys(ICONS).length) box.innerHTML = '<p class="note">Иконки подставляются при публикации страницы.</p>';
+
+function render() {
+  var lines = [':root {'];
+  Object.keys(NAMES).forEach(function (k) {
+    lines.push('  --' + k.replace(/[A-Z]/g, function (m) { return '-' + m.toLowerCase(); }) + ': ' + cur(k) + ';');
+  });
+  lines.push('}');
+  document.getElementById('out').value = lines.join('\n');
+}
+render();
+
+document.getElementById('copy').addEventListener('click', function () {
+  var ta = document.getElementById('out');
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  if (navigator.clipboard) navigator.clipboard.writeText(ta.value).catch(function () {});
+  this.textContent = 'Скопировано';
+  var b = this;
+  setTimeout(function () { b.textContent = 'Скопировать'; }, 1500);
+});
+
+document.getElementById('reset').addEventListener('click', function () {
+  CUR = {};
+  localStorage.removeItem('g31_design');
+  location.reload();
+});
+</script>
+</body></html>
