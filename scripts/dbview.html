@@ -643,6 +643,27 @@ body.mapfs .fsbtn{top:12px;right:12px}
   .map{flex:1 1 auto;height:100vh}
 }
 @media (max-width:899px){ #map{height:245px} }
+
+/* десктоп: шапка таблицы прилипает к верху панели, а не к карте */
+@media (min-width:900px){ #dbtablehead{position:static!important;top:auto!important;box-shadow:none!important} }
+
+/* порядок в панели: настройки → шапка таблицы → список */
+.panel{display:flex;flex-direction:column}
+.panel .setinline{order:1}
+.panel #dbtablehead{order:2}
+.panel #dbtable{order:3}
+@media (min-width:900px){
+  .panel #dbtablehead{position:static!important;top:auto!important;box-shadow:none!important}
+}
+
+/* порядок внутри панели: настройки → шапка таблицы → список */
+.dbbottom{display:flex!important;flex-direction:column}
+.dbbottom .setinline{order:1}
+.dbbottom #dbtablehead{order:2}
+.dbbottom #dbtable{order:3}
+@media (min-width:900px){
+  .dbbottom #dbtablehead{position:static!important;top:auto!important;box-shadow:none!important}
+}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
