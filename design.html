@@ -114,20 +114,20 @@ var PALETTE = [
   {k:'line', n:'рамки и разделители', v:'#e6ecf2'}
 ];
 var DEF = [
-  {id:'hmap', t:'hmap', w:'40px', lab:'миникарта'},
-  {id:'price', t:'price', w:'110px', lab:'заголовок «до 12 млн ₽»'},
-  {id:'area', t:'area', w:'96px', lab:'заголовок «от 40 м²»'},
-  {id:'ppm', t:'ppm', w:'64px', lab:'ползунок ₽/м²'},
-  {id:'walk', t:'walk', w:'34px', lab:'ползунок близости'}
+  {id:'hmap', t:'hmap', w:'34px', lab:'миникарта'},
+  {id:'price', t:'price', w:'auto', lab:'заголовок «до 12 млн ₽»'},
+  {id:'area', t:'area', w:'auto', lab:'заголовок «от 40 м²»'},
+  {id:'ppm', t:'ppm', w:'46px', lab:'ползунок ₽/м²'},
+  {id:'walk', t:'walk', w:'30px', lab:'ползунок близости'}
 ];
 var ST = null;
 try { ST = JSON.parse(localStorage.getItem('g31_head') || 'null'); } catch (e) { ST = null; }
 if (!ST || !ST.items) ST = { items: DEF.map(function (d, i) { return {uid: 'u' + i, t: d.t, w: d.w, off: 0, lab: d.lab}; }), gap: 4, height: 42, width: 430 };
 var KNOWN = ['hmap', 'price', 'area', 'ppm', 'walk', 'spacer'];
-var _bad = !ST.v || ST.v !== 2 || !ST.items || !ST.items.length ||
+var _bad = !ST.v || ST.v !== 3 || !ST.items || !ST.items.length ||
   ST.items.some(function (i) { return KNOWN.indexOf(i.t) < 0; });
 if (_bad) {
-  ST = { v: 2, items: DEF.map(function (d, i) { return {uid: 'u' + i, t: d.t, w: d.w, off: 0, lab: d.lab}; }), gap: 4, height: 42, width: 430 };
+  ST = { v: 3, items: DEF.map(function (d, i) { return {uid: 'u' + i, t: d.t, w: d.w, off: 0, lab: d.lab}; }), gap: 4, height: 42, width: 430 };
   try { localStorage.setItem('g31_head', JSON.stringify(ST)); } catch (e) {}
 }
 
