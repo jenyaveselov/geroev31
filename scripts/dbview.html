@@ -654,7 +654,7 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .panel #dbtablehead{order:2}
 .panel #dbtable{order:3}
 @media (min-width:900px){
-  .panel #dbtablehead{position:static!important;top:auto!important;box-shadow:none!important}
+  .panel #dbtablehead{position:sticky!important;top:0!important}
 }
 
 /* порядок внутри панели: настройки → шапка таблицы → список */
@@ -663,7 +663,7 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .dbbottom #dbtablehead{order:2}
 .dbbottom #dbtable{order:3}
 @media (min-width:900px){
-  .dbbottom #dbtablehead{position:static!important;top:auto!important;box-shadow:none!important}
+  .dbbottom #dbtablehead{position:sticky!important;top:0!important}
 }
 
 /* полноэкранная галерея без затемнения */
@@ -697,7 +697,7 @@ body.mapfs .fsbtn{top:12px;right:12px}
 #pview .pnav.next{right:16px}
 
 @media (min-width:900px){
-  .panel #dbtablehead{position:sticky!important;top:0!important;z-index:8!important;background:#fff!important}
+  .panel #dbtablehead{position:sticky!important;top:0!important;z-index:8!important;background:#fff!important;box-shadow:var(--shadow-plate)!important}
 }
 
 /* меню цен по ширине содержимого — без пустого поля справа */
@@ -718,6 +718,11 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .dblist .trow.fav.fav-last{box-shadow:var(--shadow-plate)}
 .dblist .trow.fav.fav-last::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;
   background:rgba(18,32,44,.10)}
+
+/* мобильная версия: шапка без тени, чтобы не падала на избранные */
+@media (max-width:899px){
+  #dbtablehead, #dbtablehead .thead, .dblist .thead{box-shadow:none!important}
+}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
