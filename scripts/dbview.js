@@ -547,7 +547,7 @@
 
   function focusOnItem(i) {
     if (!ymap || !i || !i.lat || !i.lon) return;
-    ymap.setCenter([i.lat, i.lon], Math.max(ymap.getZoom(), 16), { duration: 400 });
+    ymap.setCenter([i.lat, i.lon], ymap.getZoom(), { duration: 400 });
   }
 
   function select(i, fromPin) {
