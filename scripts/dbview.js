@@ -918,10 +918,10 @@
   function pinSvg(n, sel) {
     var fill = sel ? '#ff9f1c' : '#b6dfa0';
     var col = '#12202c';
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 28 36">' +
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 28 36">' +
       '<path d="M14 1.5c6.9 0 12.5 5.4 12.5 12.1 0 8.6-9.4 17.9-12.5 20.9C10.9 31.5 1.5 22.2 1.5 13.6 1.5 6.9 7.1 1.5 14 1.5z" ' +
       'fill="' + fill + '" stroke="#12202c" stroke-width="1.6"/>' +
-      '<text x="14" y="18" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI,Arial" font-size="9" font-weight="700" fill="' + col + '">' + n + '</text>' +
+      '<text x="14" y="18" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="700" fill="' + col + '">' + n + '</text>' +
       '</svg>';
   }
 
@@ -1077,8 +1077,8 @@
     var pm = new ymaps.Placemark([it.lat, it.lon], { dbid: String(it.id) }, {
       iconLayout: 'default#image',
       iconImageHref: pinHref(pinLabel(it), isSel),
-      iconImageSize: [28, 36],
-      iconImageOffset: [-14, -36],
+      iconImageSize: [34, 44],
+      iconImageOffset: [-17, -44],
       hasBalloon: false,
       hasHint: false,
       zIndex: isSel ? 900 : 100
