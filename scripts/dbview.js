@@ -41,6 +41,9 @@
   var fstate = { new: false, old: false, owner: false };
   var srcFilter = { avito: false, cian: false, domclick: false, '2gis': false };
   var pinned = {};
+  var favs = {};
+  var favOrderPending = true;
+  try { (JSON.parse(localStorage.getItem('g31_favs') || '[]') || []).forEach(function (id) { favs[String(id)] = 1; }); } catch (e) {}
   var priceCap = 12;
   var AREA_MIN = 20, AREA_MAX = 100, AREA_STEP = 10;
   var areaMin = 40;
@@ -288,6 +291,13 @@
     return out;
   }
 
+  function favFirst(list) {
+    if (!Object.keys(favs).length) return list;
+    var fav = [], rest = [];
+    list.forEach(function (i) { (favs[String(i.id)] ? fav : rest).push(i); });
+    return fav.concat(rest);
+  }
+
   function currentList() {
     var list = ranked(db.items);
     if (fstate.owner) {
@@ -307,7 +317,9 @@
         return (fstate.new && a <= 7) || (fstate.old && a > 60);
       });
     }
-    return list.filter(passes);
+    list = list.filter(passes);
+    list = favFirst(list);
+    return list;
   }
 
   function setTopPins() {
@@ -629,8 +641,8 @@
       var headTxt = parts.join(' ');
 
       html += '<div class="' + cls + '" data-id="' + i.id + '">' +
-        '<span class="cnum"><button class="mapbtn' + (isPinned ? ' on' : '') + '" data-pin="' + i.id + '">' +
-        '<span class="mnum"><b>' + pinLabel(i) + '</b></span></button></span>' +
+        '<span class="cnum"><button class="favbtn' + (favs[String(i.id)] ? ' on' : '') + '" data-fav="' + i.id + '">' +
+        starSvg(!!favs[String(i.id)]) + '<span class="fprice">' + pinLabel(i) + '</span></button></span>' +
         '<span class="caddr">' + headTxt + ' <span class="tdot">·</span> ' + i.addr + '</span>' +
         '<span class="cm2">' + hl(num(i.area, 1), aCls) + '</span>' +
         '<span class="cppm">' + hl(String(Math.round(i.ppm / 1000)), pCls) + '</span>' +
@@ -663,6 +675,7 @@
     if (_headEl) _headEl.innerHTML = buildHead();
     var _rows = list.slice(0, shown);
     var _more = list.length > shown ? '<div class="morewrap"><button id="moreBtn">Показать ещё ' + Math.min(60, list.length - shown) + '</button></div>' : '';
+    favOrderPending = false;
     if (!list.length) _more = '<div class="morewrap" style="color:#7b8894;font:14px \'Segoe UI\',Arial">Под эти условия ничего не подошло — ослабьте фильтры.</div>';
     table.innerHTML = buildRows(_rows) + _more;
     var mb = document.getElementById('moreBtn');
@@ -675,7 +688,7 @@
 
     Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
       tr.addEventListener('click', function (e) {
-        if (e.target.closest('.mapbtn')) return;
+        if (e.target.closest('.mapbtn') || e.target.closest('.favbtn')) return;
         var id = tr.getAttribute('data-id');
         var it = db.items.filter(function (x) { return String(x.id) === id; })[0];
         if (!it) return;
@@ -696,6 +709,13 @@
       });
     });
 
+    Array.prototype.forEach.call(table.querySelectorAll('.favbtn'), function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        e.preventDefault();
+        toggleFav(b.getAttribute('data-fav'));
+      });
+    });
     Array.prototype.forEach.call(table.querySelectorAll('.mapbtn'), function (b) {
       b.addEventListener('click', function (e) {
         e.stopPropagation();
@@ -909,6 +929,23 @@
   }
   var ymap = null, ypins = null, ymarks = {};
   var YCENTER = [59.85897, 30.15329];
+
+  function starSvg(on) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.7l-5.9 3.08 1.13-6.58L2.45 9.54l6.6-.96z" ' +
+      'fill="' + (on ? '#ff9b1c' : 'none') + '" stroke="#12202c" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  }
+
+  function toggleFav(id) {
+    id = String(id);
+    if (favs[id]) delete favs[id]; else favs[id] = 1;
+    try { localStorage.setItem('g31_favs', JSON.stringify(Object.keys(favs))); } catch (e) {}
+    var btn = document.querySelector('.favbtn[data-fav="' + id + '"]');
+    if (btn) {
+      btn.classList.toggle('on', !!favs[id]);
+      var svg = btn.querySelector('svg path');
+      if (svg) svg.setAttribute('fill', favs[id] ? '#ff9b1c' : 'none');
+    }
+  }
 
   function pinLabel(it) {
     if (!it || !it.price) return '';
