@@ -494,6 +494,13 @@ def main():
             .replace("__GEO__", json.dumps(geo, ensure_ascii=False)))
 
     open(OUT, "w", encoding="utf-8").write(html)
+    _dp = os.path.join(os.path.dirname(OUT), "design.html")
+    if os.path.exists(_dp):
+        _ds = open(_dp, encoding="utf-8").read()
+        if "__ICONS_JSON__" in _ds:
+            _ds = _ds.replace("__ICONS_JSON__", json.dumps(_icons, ensure_ascii=False))
+            open(_dp, "w", encoding="utf-8").write(_ds)
+
 
     _names = {"walker": "Пешеход", "minimap": "Миникарта", "minimap-on": "Миникарта (активна)", "equalizer": "Эквалайзер"}
     _cells = ""
