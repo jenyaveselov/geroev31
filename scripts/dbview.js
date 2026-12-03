@@ -5391,7 +5391,12 @@
       if (!favRows.length) return;
       var headEl2 = document.getElementById('dbtablehead');
       var headH = headEl2 ? headEl2.getBoundingClientRect().height : 44;
-      var acc = 0;
+      var stickTop = 0;
+      if (headEl2) {
+        var tp = parseFloat(getComputedStyle(headEl2).top);
+        if (!isNaN(tp)) stickTop = tp;
+      }
+      var acc = stickTop;
       Array.prototype.forEach.call(favRows, function (row) {
         row.style.top = Math.round(headH + acc) + 'px';
         acc += row.getBoundingClientRect().height;
