@@ -712,6 +712,11 @@ body.mapfs .fsbtn{top:12px;right:12px}
   padding:1px 0 6px!important;box-sizing:border-box!important}
 .pcmenu:not(.amenu) button{width:100%!important;box-sizing:border-box!important;
   padding:9px 12px!important;text-align:left!important}
+
+/* нижняя избранная карточка бросает тень на таблицу под ней */
+.dblist .trow.fav.fav-last{box-shadow:0 8px 16px -4px rgba(18,32,44,.28)}
+.dblist .trow.fav.fav-last::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:rgba(18,32,44,.10)}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
