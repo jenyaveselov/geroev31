@@ -1,6 +1,8 @@
 (function () {
-  var HEADCOLS = '56px minmax(0,1fr) 44px 68px 34px';
+  var HEADCOLS = '48px 1fr 40px 70px 36px';
   var HEADGAP = 4;
+  var HEADORDER = ['hmap', 'filters', 'area', 'ppm', 'walk'];
+  var HEADHEIGHT = 42;
   var CRITS = [
     { k: 'ppm', name: '₽/метр' },
     { k: 'dist', name: 'Близость' }
@@ -608,18 +610,20 @@
     var _any = Object.keys(pinned).length > 0;
     var _hmap = hmapHtml();
     var _lvlcls = (_any ? ' on' : '');
-    return '<div class="thead" style="grid-template-columns:' + HEADCOLS + ';gap:' + HEADGAP + 'px">' +
-      '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span>' +
-      '<span class="cfilters">' +
+    var parts = {
+      hmap: '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span>',
+      filters: '<span class="cfilters">' +
         '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ ▾</button>' +
-        '<button id="areaBtn" class="pcapbtn">' + areaLabel() + ' ▾</button>' +
-      '</span>' +
-      '<span class="cm2 hlabel">м²</span>' +
-      '<span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' +
-        fractionIcon() + '</button><span class="hlabel">₽/м²</span></span>' +
-      '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' +
-        walkIcon() + '</button></span>' +
-      '</div>';
+        '<button id="areaBtn" class="pcapbtn">' + areaLabel() + ' ▾</button></span>',
+      area: '<span class="cm2 hlabel">м²</span>',
+      ppm: '<span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' +
+        fractionIcon() + '</button><span class="hlabel">₽/м²</span></span>',
+      walk: '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' +
+        walkIcon() + '</button></span>'
+    };
+    var order = HEADORDER.filter(function (k) { return parts[k]; });
+    return '<div class="thead" style="grid-template-columns:' + HEADCOLS + ';gap:' + HEADGAP +
+      'px;min-height:' + HEADHEIGHT + 'px">' + order.map(function (k) { return parts[k]; }).join('') + '</div>';
   }
 
   function buildRows(list) {
