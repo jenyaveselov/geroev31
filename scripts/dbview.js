@@ -2,7 +2,15 @@
 
 
 
+
+
+
+
   var ROWCOLS = '56px minmax(0,1fr) 44px 68px 34px';
+
+
+
+
 
 
 
@@ -10,7 +18,15 @@
 
 
 
+
+
+
+
   var HEADORDER = ['hmap', 'price', 'area', 'ppm', 'walk'];
+
+
+
+
 
 
 
@@ -18,7 +34,15 @@
 
 
 
+
+
+
+
   var HEADHEIGHT = 42;
+
+
+
+
 
 
 
@@ -26,7 +50,15 @@
 
 
 
+
+
+
+
     { k: 'ppm', name: '₽/метр' },
+
+
+
+
 
 
 
@@ -34,7 +66,15 @@
 
 
 
+
+
+
+
   ];
+
+
+
+
 
 
 
@@ -42,7 +82,15 @@
 
 
 
+
+
+
+
     { v: 0, name: 'Не важно', w: 0 },
+
+
+
+
 
 
 
@@ -50,7 +98,15 @@
 
 
 
+
+
+
+
     { v: 2, name: 'Существенно', w: 0.5 },
+
+
+
+
 
 
 
@@ -58,7 +114,15 @@
 
 
 
+
+
+
+
     { v: 4, name: 'Важно', w: 1 }
+
+
+
+
 
 
 
@@ -66,7 +130,15 @@
 
 
 
+
+
+
+
   var DEFAULTS = { dist: 4, ppm: 2, area: 2, owner: 3 };
+
+
+
+
 
 
 
@@ -74,7 +146,15 @@
 
 
 
+
+
+
+
   function walkIcon() {
+
+
+
+
 
 
 
@@ -82,11 +162,27 @@
 
 
 
+
+
+
+
     return (window.ICONS && (window.ICONS[k] || window.ICONS.walker)) || '';
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -98,7 +194,15 @@
 
 
 
+
+
+
+
     var k = 'slider-' + (levels.area + 1);
+
+
+
+
 
 
 
@@ -106,7 +210,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -118,7 +234,15 @@
 
 
 
+
+
+
+
     var k = 'slider-' + (levels.ppm + 1);
+
+
+
+
 
 
 
@@ -126,7 +250,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -138,11 +274,27 @@
 
 
 
+
+
+
+
     return (window.ICONS && window.ICONS.price) || '₽';
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -154,7 +306,19 @@
 
 
 
+
+
+
+
   var MAP_OFF = '<i class="off"></i>';
+
+
+
+
+
+
+
+
 
 
 
@@ -166,7 +330,15 @@
 
 
 
+
+
+
+
   var flt = { noFirst: true, noLast: true, remont: { none: false, cosm: false, euro: false },
+
+
+
+
 
 
 
@@ -174,7 +346,15 @@
 
 
 
+
+
+
+
               mat: { panel: false, brick: false, mono: false } };
+
+
+
+
 
 
 
@@ -182,7 +362,15 @@
 
 
 
+
+
+
+
   var srcFilter = { avito: false, cian: false, domclick: false, '2gis': false };
+
+
+
+
 
 
 
@@ -190,7 +378,15 @@
 
 
 
+
+
+
+
   var favs = {};
+
+
+
+
 
 
 
@@ -198,7 +394,15 @@
 
 
 
+
+
+
+
   var favOrderPending = true;
+
+
+
+
 
 
 
@@ -206,7 +410,15 @@
 
 
 
+
+
+
+
   var priceCap = 12;
+
+
+
+
 
 
 
@@ -214,7 +426,15 @@
 
 
 
+
+
+
+
   var areaMin = 40;
+
+
+
+
 
 
 
@@ -222,7 +442,15 @@
 
 
 
+
+
+
+
   try { var _pc = parseInt(localStorage.getItem('g31_pricecap'), 10); if (_pc >= 5 && _pc <= 15) priceCap = _pc; } catch (e) {}
+
+
+
+
 
 
 
@@ -230,11 +458,23 @@
 
 
 
+
+
+
+
   var pinLevel = 9999;
 
 
 
+
+
+
+
   var table = document.getElementById('dbtable');
+
+
+
+
 
 
 
@@ -246,7 +486,19 @@
 
 
 
+
+
+
+
+
+
+
+
   function loadL() {
+
+
+
+
 
 
 
@@ -254,7 +506,15 @@
 
 
 
+
+
+
+
       var s = JSON.parse(localStorage.getItem('g31_levels2'));
+
+
+
+
 
 
 
@@ -262,7 +522,15 @@
 
 
 
+
+
+
+
         var cl = function (v) { v = +v || 0; return v > 4 ? 4 : (v < 0 ? 0 : v); };
+
+
+
+
 
 
 
@@ -270,7 +538,15 @@
 
 
 
+
+
+
+
       }
+
+
+
+
 
 
 
@@ -278,7 +554,15 @@
 
 
 
+
+
+
+
     return Object.assign({}, DEFAULTS);
+
+
+
+
 
 
 
@@ -286,7 +570,15 @@
 
 
 
+
+
+
+
   function saveL() { try { localStorage.setItem('g31_levels2', JSON.stringify(levels)); } catch (e) {} }
+
+
+
+
 
 
 
@@ -298,7 +590,19 @@
 
 
 
+
+
+
+
+
+
+
+
   function percentile(items, get, higher) {
+
+
+
+
 
 
 
@@ -306,7 +610,15 @@
 
 
 
+
+
+
+
     var n = vals.length;
+
+
+
+
 
 
 
@@ -314,7 +626,15 @@
 
 
 
+
+
+
+
       var lo = 0, hi = n;
+
+
+
+
 
 
 
@@ -322,7 +642,15 @@
 
 
 
+
+
+
+
       var p = n <= 1 ? 0.5 : lo / (n - 1);
+
+
+
+
 
 
 
@@ -330,11 +658,23 @@
 
 
 
+
+
+
+
     };
 
 
 
+
+
+
+
   }
+
+
+
+
 
 
 
@@ -342,7 +682,15 @@
 
 
 
+
+
+
+
     if (!i.first_seen) return 0;
+
+
+
+
 
 
 
@@ -350,7 +698,15 @@
 
 
 
+
+
+
+
   }
+
+
+
+
 
 
 
@@ -358,7 +714,15 @@
 
 
 
+
+
+
+
     var h = i.price_history || [];
+
+
+
+
 
 
 
@@ -366,7 +730,15 @@
 
 
 
+
+
+
+
     var prev = Math.max.apply(null, h.slice(0, -1).map(function (x) { return x.p; }));
+
+
+
+
 
 
 
@@ -374,7 +746,15 @@
 
 
 
+
+
+
+
   }
+
+
+
+
 
 
 
@@ -382,11 +762,23 @@
 
 
 
+
+
+
+
   function floorNum(i) { return parseInt(i.floor, 10) || 0; }
 
 
 
+
+
+
+
   function num(v, d) { return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toString().replace('.', ','); }
+
+
+
+
 
 
 
@@ -398,7 +790,19 @@
 
 
 
+
+
+
+
+
+
+
+
   function ranked(items) {
+
+
+
+
 
 
 
@@ -406,7 +810,15 @@
 
 
 
+
+
+
+
     if (!act.length) return [];
+
+
+
+
 
 
 
@@ -414,7 +826,15 @@
 
 
 
+
+
+
+
     var pPpm = percentile(act, function (i) { return i.ppm; }, false);
+
+
+
+
 
 
 
@@ -422,7 +842,15 @@
 
 
 
+
+
+
+
     var pArea = percentile(act, function (i) { return i.area; }, true);
+
+
+
+
 
 
 
@@ -430,7 +858,15 @@
 
 
 
+
+
+
+
       i._score = 100 * (wOf('dist') * pDist(i.dist) + wOf('ppm') * pPpm(i.ppm) + wOf('area') * pArea(i.area)) / sum;
+
+
+
+
 
 
 
@@ -438,7 +874,15 @@
 
 
 
+
+
+
+
     act.sort(function (a, b) { return b._score - a._score; });
+
+
+
+
 
 
 
@@ -446,11 +890,27 @@
 
 
 
+
+
+
+
     return act;
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -462,7 +922,15 @@
 
 
 
+
+
+
+
     if (flt.noFirst && floorNum(i) === 1) return false;
+
+
+
+
 
 
 
@@ -470,7 +938,15 @@
 
 
 
+
+
+
+
     var y = parseInt(i.year, 10) || 0;
+
+
+
+
 
 
 
@@ -478,7 +954,15 @@
 
 
 
+
+
+
+
     if (anyY && y) {
+
+
+
+
 
 
 
@@ -486,7 +970,15 @@
 
 
 
+
+
+
+
                 (flt.year.mid && y >= 2000 && y <= 2011) ||
+
+
+
+
 
 
 
@@ -494,11 +986,23 @@
 
 
 
+
+
+
+
       if (!okY) return false;
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -506,7 +1010,15 @@
 
 
 
+
+
+
+
     var anyM = flt.mat.panel || flt.mat.brick || flt.mat.mono;
+
+
+
+
 
 
 
@@ -514,7 +1026,15 @@
 
 
 
+
+
+
+
       var okM = (flt.mat.panel && mt.indexOf('панел') === 0) ||
+
+
+
+
 
 
 
@@ -522,7 +1042,15 @@
 
 
 
+
+
+
+
                 (flt.mat.mono && mt.indexOf('монол') === 0);
+
+
+
+
 
 
 
@@ -530,7 +1058,15 @@
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -538,7 +1074,15 @@
 
 
 
+
+
+
+
     var anyR = flt.remont.none || flt.remont.cosm || flt.remont.euro;
+
+
+
+
 
 
 
@@ -546,7 +1090,15 @@
 
 
 
+
+
+
+
       var ok = false;
+
+
+
+
 
 
 
@@ -554,7 +1106,15 @@
 
 
 
+
+
+
+
       if (flt.remont.cosm && rl === 1) ok = true;
+
+
+
+
 
 
 
@@ -562,7 +1122,15 @@
 
 
 
+
+
+
+
       if (!ok) return false;
+
+
+
+
 
 
 
@@ -570,11 +1138,27 @@
 
 
 
+
+
+
+
     return true;
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -586,7 +1170,15 @@
 
 
 
+
+
+
+
     if (i.status === 'gone') return '<span class="dbadge gone">Снято с публикации</span>';
+
+
+
+
 
 
 
@@ -594,7 +1186,15 @@
 
 
 
+
+
+
+
     if (age <= 7) out += '<span class="dbadge new">Новое</span>';
+
+
+
+
 
 
 
@@ -602,7 +1202,15 @@
 
 
 
+
+
+
+
     if (i.owner) out += '<span class="dbadge ownflag">Собственник</span>';
+
+
+
+
 
 
 
@@ -610,7 +1218,15 @@
 
 
 
+
+
+
+
     else if (i.src === 'manual') out += '<span class="dbadge own">вручную</span>';
+
+
+
+
 
 
 
@@ -618,7 +1234,15 @@
 
 
 
+
+
+
+
     if (d > 0) out += '<span class="dbadge drop">−' + Math.round(d / 1000) + '</span>';
+
+
+
+
 
 
 
@@ -626,7 +1250,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -638,7 +1274,15 @@
 
 
 
+
+
+
+
     if (window.__medPpm) return window.__medPpm;
+
+
+
+
 
 
 
@@ -646,7 +1290,15 @@
 
 
 
+
+
+
+
     window.__medPpm = v[Math.floor(v.length / 2)] || 0;
+
+
+
+
 
 
 
@@ -654,7 +1306,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -666,7 +1330,15 @@
 
 
 
+
+
+
+
     var pros = [], cons = [], m = medianPpm();
+
+
+
+
 
 
 
@@ -674,7 +1346,15 @@
 
 
 
+
+
+
+
     else if (i.dist <= 1500) pros.push('в пешей доступности');
+
+
+
+
 
 
 
@@ -686,7 +1366,19 @@
 
 
 
+
+
+
+
+
+
+
+
     if (i.ppm < m * 0.9) pros.push('метр дешевле среднего');
+
+
+
+
 
 
 
@@ -698,7 +1390,19 @@
 
 
 
+
+
+
+
+
+
+
+
     if (i.area >= 55) pros.push('много места');
+
+
+
+
 
 
 
@@ -710,7 +1414,19 @@
 
 
 
+
+
+
+
+
+
+
+
     var f = floorNum(i), ft = floorsTotal(i);
+
+
+
+
 
 
 
@@ -718,7 +1434,15 @@
 
 
 
+
+
+
+
     else if (ft && f === ft) cons.push('последний этаж');
+
+
+
+
 
 
 
@@ -730,11 +1454,27 @@
 
 
 
+
+
+
+
+
+
+
+
     var rl = i.remont_level;
 
 
 
+
+
+
+
     if (rl >= 2) pros.push('хорошая отделка');
+
+
+
+
 
 
 
@@ -746,7 +1486,19 @@
 
 
 
+
+
+
+
+
+
+
+
     if (i.year && +i.year >= 2015) pros.push('новый дом');
+
+
+
+
 
 
 
@@ -758,7 +1510,19 @@
 
 
 
+
+
+
+
+
+
+
+
     var d = dropOf(i);
+
+
+
+
 
 
 
@@ -770,7 +1534,19 @@
 
 
 
+
+
+
+
+
+
+
+
     if (!i.photos || !i.photos.length) cons.push('нет фотографий');
+
+
+
+
 
 
 
@@ -778,7 +1554,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -790,11 +1578,27 @@
 
 
 
+
+
+
+
     return cls ? '<span class="hl ' + cls + '">' + text + '</span>' : text;
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -806,7 +1610,15 @@
 
 
 
+
+
+
+
     var title = (i.rooms ? i.rooms + '-комната, ' : 'Студия, ') + num(i.area, 1) + ' м²';
+
+
+
+
 
 
 
@@ -814,11 +1626,23 @@
 
 
 
+
+
+
+
     var pc = prosCons(i);
 
 
 
+
+
+
+
     var rank = parseInt(i._rank, 10) || 999;
+
+
+
+
 
 
 
@@ -830,7 +1654,19 @@
 
 
 
+
+
+
+
+
+
+
+
     var _m = medianPpm();
+
+
+
+
 
 
 
@@ -838,7 +1674,15 @@
 
 
 
+
+
+
+
     var pCls = i.ppm < _m * 0.9 ? 'g' : (i.ppm > _m * 1.15 ? 'y' : '');
+
+
+
+
 
 
 
@@ -846,7 +1690,15 @@
 
 
 
+
+
+
+
     var areaTxt = hl(num(i.area, 1) + ' м²', aCls);
+
+
+
+
 
 
 
@@ -854,7 +1706,15 @@
 
 
 
+
+
+
+
     if (photos.length) {
+
+
+
+
 
 
 
@@ -862,7 +1722,15 @@
 
 
 
+
+
+
+
       photos.forEach(function (p, k) {
+
+
+
+
 
 
 
@@ -870,7 +1738,15 @@
 
 
 
+
+
+
+
       });
+
+
+
+
 
 
 
@@ -878,7 +1754,15 @@
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -886,7 +1770,15 @@
 
 
 
+
+
+
+
       '<div class="headrow"><div class="headtext">' +
+
+
+
+
 
 
 
@@ -894,7 +1786,15 @@
 
 
 
+
+
+
+
       '<p class="addr">' + i.addr + '</p>' +
+
+
+
+
 
 
 
@@ -902,7 +1802,15 @@
 
 
 
+
+
+
+
       '<p class="meta">' + (i.floor ? i.floor + ' этаж · ' : '') + hl(i.walk + ' мин пешком', dCls) + ' · ' + hl(i.dist + ' м', dCls) +
+
+
+
+
 
 
 
@@ -910,7 +1818,15 @@
 
 
 
+
+
+
+
       '</div>' +
+
+
+
+
 
 
 
@@ -918,7 +1834,15 @@
 
 
 
+
+
+
+
       '<div class="scorebox' + boxCls + '"><span class="sbl">Оценка</span><span class="sbv">' + num(i._score || 0, 1) + '</span></div>' +
+
+
+
+
 
 
 
@@ -926,7 +1850,15 @@
 
 
 
+
+
+
+
       (typeof i.remont_level === 'number'
+
+
+
+
 
 
 
@@ -934,7 +1866,15 @@
 
 
 
+
+
+
+
         : '') +
+
+
+
+
 
 
 
@@ -942,7 +1882,15 @@
 
 
 
+
+
+
+
       (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(', ') + '.</p>' : '') +
+
+
+
+
 
 
 
@@ -950,11 +1898,27 @@
 
 
 
+
+
+
+
     return h;
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -970,7 +1934,19 @@
 
 
 
+
+
+
+
+
+
+
+
   function openPhoto(list, idx) {
+
+
+
+
 
 
 
@@ -978,7 +1954,15 @@
 
 
 
+
+
+
+
     var im = document.getElementById('pviewImg');
+
+
+
+
 
 
 
@@ -986,7 +1970,15 @@
 
 
 
+
+
+
+
     pvList = list || [];
+
+
+
+
 
 
 
@@ -994,7 +1986,15 @@
 
 
 
+
+
+
+
     im.src = pvList[pvIdx] || '';
+
+
+
+
 
 
 
@@ -1002,11 +2002,27 @@
 
 
 
+
+
+
+
     try { history.pushState({ pv: 1 }, ''); } catch (e) {}
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1018,7 +2034,15 @@
 
 
 
+
+
+
+
     var v = document.getElementById('pview');
+
+
+
+
 
 
 
@@ -1026,7 +2050,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1038,7 +2074,15 @@
 
 
 
+
+
+
+
     if (!pvList.length) return;
+
+
+
+
 
 
 
@@ -1046,7 +2090,15 @@
 
 
 
+
+
+
+
     var im = document.getElementById('pviewImg');
+
+
+
+
 
 
 
@@ -1054,7 +2106,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1066,7 +2130,15 @@
 
 
 
+
+
+
+
     var out = [{ src: i.src || '2gis', url: i.url || '' }];
+
+
+
+
 
 
 
@@ -1074,7 +2146,15 @@
 
 
 
+
+
+
+
     db.items.forEach(function (x) {
+
+
+
+
 
 
 
@@ -1082,7 +2162,15 @@
 
 
 
+
+
+
+
       var sameDup = x.dup && String(x.dup) === String(i.id);
+
+
+
+
 
 
 
@@ -1090,7 +2178,15 @@
 
 
 
+
+
+
+
       var sameFlat = a1 && a2 === a1 && Math.abs((x.area || 0) - (i.area || 0)) < 0.3;
+
+
+
+
 
 
 
@@ -1098,7 +2194,15 @@
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -1106,7 +2210,15 @@
 
 
 
+
+
+
+
     return out.filter(function (s) {
+
+
+
+
 
 
 
@@ -1114,7 +2226,15 @@
 
 
 
+
+
+
+
       if (seen[k]) return false;
+
+
+
+
 
 
 
@@ -1122,7 +2242,15 @@
 
 
 
+
+
+
+
       return true;
+
+
+
+
 
 
 
@@ -1130,7 +2258,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1146,7 +2286,19 @@
 
 
 
+
+
+
+
+
+
+
+
   function srcLinks(i) {
+
+
+
+
 
 
 
@@ -1154,7 +2306,15 @@
 
 
 
+
+
+
+
     sourcesOf(i).forEach(function (s) {
+
+
+
+
 
 
 
@@ -1162,7 +2322,15 @@
 
 
 
+
+
+
+
       if (seen[key]) return;
+
+
+
+
 
 
 
@@ -1170,7 +2338,15 @@
 
 
 
+
+
+
+
       out += '<a class="go" href="' + (s.url || '#') + '" target="_blank" rel="noopener">' +
+
+
+
+
 
 
 
@@ -1178,7 +2354,15 @@
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -1186,7 +2370,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1198,7 +2394,15 @@
 
 
 
+
+
+
+
     if (!Object.keys(favs).length) return list;
+
+
+
+
 
 
 
@@ -1206,7 +2410,15 @@
 
 
 
+
+
+
+
     list.forEach(function (i) { (favs[String(i.id)] ? fav : rest).push(i); });
+
+
+
+
 
 
 
@@ -1214,7 +2426,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1226,7 +2450,15 @@
 
 
 
+
+
+
+
     var list = ranked(db.items);
+
+
+
+
 
 
 
@@ -1234,11 +2466,23 @@
 
 
 
+
+
+
+
       list = list.filter(function (i) { return !!i.owner; });
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -1246,7 +2490,15 @@
 
 
 
+
+
+
+
     if (areaMin) list = list.filter(function (i) { return (i.area || 0) >= areaMin; });
+
+
+
+
 
 
 
@@ -1254,11 +2506,23 @@
 
 
 
+
+
+
+
     if (anySrc) {
 
 
 
+
+
+
+
       list = list.filter(function (i) {
+
+
+
+
 
 
 
@@ -1266,11 +2530,23 @@
 
 
 
+
+
+
+
       });
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -1278,7 +2554,15 @@
 
 
 
+
+
+
+
       list = list.filter(function (i) {
+
+
+
+
 
 
 
@@ -1286,7 +2570,15 @@
 
 
 
+
+
+
+
         return (fstate.new && a <= 7) || (fstate.old && a > 60);
+
+
+
+
 
 
 
@@ -1294,7 +2586,15 @@
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -1302,7 +2602,15 @@
 
 
 
+
+
+
+
     var isTop = function (it) {
+
+
+
+
 
 
 
@@ -1310,7 +2618,15 @@
 
 
 
+
+
+
+
       return !!favs[k] || promoted.indexOf(k) >= 0;
+
+
+
+
 
 
 
@@ -1318,7 +2634,15 @@
 
 
 
+
+
+
+
     var extraTop = db.items.filter(function (i) { return isTop(i) && list.indexOf(i) < 0; });
+
+
+
+
 
 
 
@@ -1326,7 +2650,15 @@
 
 
 
+
+
+
+
     var restIn = list.filter(function (i) { return !isTop(i); });
+
+
+
+
 
 
 
@@ -1334,7 +2666,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1346,7 +2690,15 @@
 
 
 
+
+
+
+
     pinned = {};
+
+
+
+
 
 
 
@@ -1354,7 +2706,15 @@
 
 
 
+
+
+
+
     var n = pinLevel >= 9999 ? list.length : pinLevel;
+
+
+
+
 
 
 
@@ -1362,7 +2722,15 @@
 
 
 
+
+
+
+
   }
+
+
+
+
 
 
 
@@ -1370,11 +2738,27 @@
 
 
 
+
+
+
+
     return 'от ' + areaMin + ' м²';
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1386,7 +2770,15 @@
 
 
 
+
+
+
+
     var old = document.querySelector('.pcmenu');
+
+
+
+
 
 
 
@@ -1394,11 +2786,23 @@
 
 
 
+
+
+
+
     var menu = document.createElement('div');
 
 
 
+
+
+
+
     menu.className = 'pcmenu amenu';
+
+
+
+
 
 
 
@@ -1410,7 +2814,19 @@
 
 
 
+
+
+
+
+
+
+
+
     var wrap = document.createElement('div');
+
+
+
+
 
 
 
@@ -1418,7 +2834,15 @@
 
 
 
+
+
+
+
     var track = document.createElement('div');
+
+
+
+
 
 
 
@@ -1426,7 +2850,15 @@
 
 
 
+
+
+
+
     var knob = document.createElement('div');
+
+
+
+
 
 
 
@@ -1434,7 +2866,15 @@
 
 
 
+
+
+
+
     var labels = document.createElement('div');
+
+
+
+
 
 
 
@@ -1446,7 +2886,19 @@
 
 
 
+
+
+
+
+
+
+
+
     wrap.appendChild(track);
+
+
+
+
 
 
 
@@ -1454,7 +2906,15 @@
 
 
 
+
+
+
+
     for (var v = AREA_MAX; v >= AREA_MIN; v -= AREA_STEP) {
+
+
+
+
 
 
 
@@ -1462,7 +2922,15 @@
 
 
 
+
+
+
+
       sp.textContent = String(v);
+
+
+
+
 
 
 
@@ -1470,7 +2938,15 @@
 
 
 
+
+
+
+
       wrap.appendChild(sp);
+
+
+
+
 
 
 
@@ -1478,7 +2954,19 @@
 
 
 
+
+
+
+
     menu.appendChild(wrap);
+
+
+
+
+
+
+
+
 
 
 
@@ -1494,7 +2982,19 @@
 
 
 
+
+
+
+
+
+
+
+
     function paint(v) {
+
+
+
+
 
 
 
@@ -1502,7 +3002,19 @@
 
 
 
+
+
+
+
     }
+
+
+
+
+
+
+
+
 
 
 
@@ -1514,7 +3026,15 @@
 
 
 
+
+
+
+
       var r = wrap.getBoundingClientRect();
+
+
+
+
 
 
 
@@ -1522,7 +3042,15 @@
 
 
 
+
+
+
+
       p = Math.max(0, Math.min(1, p));
+
+
+
+
 
 
 
@@ -1530,7 +3058,15 @@
 
 
 
+
+
+
+
       v = Math.round(v / AREA_STEP) * AREA_STEP;
+
+
+
+
 
 
 
@@ -1538,7 +3074,19 @@
 
 
 
+
+
+
+
     }
+
+
+
+
+
+
+
+
 
 
 
@@ -1550,7 +3098,15 @@
 
 
 
+
+
+
+
       var v = fromY(y);
+
+
+
+
 
 
 
@@ -1558,7 +3114,15 @@
 
 
 
+
+
+
+
       areaMin = v;
+
+
+
+
 
 
 
@@ -1566,7 +3130,15 @@
 
 
 
+
+
+
+
       try { localStorage.setItem('g31_areamin', String(v)); } catch (e) {}
+
+
+
+
 
 
 
@@ -1574,7 +3146,15 @@
 
 
 
+
+
+
+
       tmr = setTimeout(function () { render(); }, 110);
+
+
+
+
 
 
 
@@ -1586,7 +3166,19 @@
 
 
 
+
+
+
+
+
+
+
+
     wrap.addEventListener('pointerdown', function (ev) {
+
+
+
+
 
 
 
@@ -1594,7 +3186,15 @@
 
 
 
+
+
+
+
       drag = true;
+
+
+
+
 
 
 
@@ -1602,11 +3202,23 @@
 
 
 
+
+
+
+
       apply(ev.clientY);
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -1614,7 +3226,15 @@
 
 
 
+
+
+
+
     wrap.addEventListener('pointerup', function () {
+
+
+
+
 
 
 
@@ -1622,7 +3242,15 @@
 
 
 
+
+
+
+
       drag = false;
+
+
+
+
 
 
 
@@ -1630,7 +3258,15 @@
 
 
 
+
+
+
+
       suppressAutoSelect = true;
+
+
+
+
 
 
 
@@ -1638,11 +3274,27 @@
 
 
 
+
+
+
+
     });
 
 
 
+
+
+
+
     wrap.addEventListener('pointercancel', function () { drag = false; });
+
+
+
+
+
+
+
+
 
 
 
@@ -1658,7 +3310,19 @@
 
 
 
+
+
+
+
+
+
+
+
     document.body.appendChild(menu);
+
+
+
+
 
 
 
@@ -1666,7 +3330,15 @@
 
 
 
+
+
+
+
     menu.style.top = Math.round(r.bottom - 1) + 'px';
+
+
+
+
 
 
 
@@ -1674,7 +3346,15 @@
 
 
 
+
+
+
+
     setTimeout(function () {
+
+
+
+
 
 
 
@@ -1682,7 +3362,15 @@
 
 
 
+
+
+
+
         if (!menu.contains(ev.target)) { menu.remove(); document.removeEventListener('click', close); }
+
+
+
+
 
 
 
@@ -1690,11 +3378,27 @@
 
 
 
+
+
+
+
     }, 0);
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1706,7 +3410,15 @@
 
 
 
+
+
+
+
     var old = document.querySelector('.pcmenu');
+
+
+
+
 
 
 
@@ -1714,7 +3426,15 @@
 
 
 
+
+
+
+
     var menu = document.createElement('div');
+
+
+
+
 
 
 
@@ -1722,7 +3442,15 @@
 
 
 
+
+
+
+
     menu.__for = btn;
+
+
+
+
 
 
 
@@ -1730,7 +3458,15 @@
 
 
 
+
+
+
+
       (function (val) {
+
+
+
+
 
 
 
@@ -1738,7 +3474,15 @@
 
 
 
+
+
+
+
         b.textContent = val + ' млн ₽';
+
+
+
+
 
 
 
@@ -1746,7 +3490,15 @@
 
 
 
+
+
+
+
         b.addEventListener('click', function (ev) {
+
+
+
+
 
 
 
@@ -1754,7 +3506,15 @@
 
 
 
+
+
+
+
           priceCap = val;
+
+
+
+
 
 
 
@@ -1762,7 +3522,15 @@
 
 
 
+
+
+
+
           menu.remove();
+
+
+
+
 
 
 
@@ -1770,7 +3538,15 @@
 
 
 
+
+
+
+
         });
+
+
+
+
 
 
 
@@ -1778,7 +3554,15 @@
 
 
 
+
+
+
+
       })(v);
+
+
+
+
 
 
 
@@ -1786,7 +3570,15 @@
 
 
 
+
+
+
+
     document.body.appendChild(menu);
+
+
+
+
 
 
 
@@ -1794,7 +3586,15 @@
 
 
 
+
+
+
+
     menu.style.top = Math.round(r.bottom + 6) + 'px';
+
+
+
+
 
 
 
@@ -1802,7 +3602,15 @@
 
 
 
+
+
+
+
     setTimeout(function () {
+
+
+
+
 
 
 
@@ -1810,7 +3618,15 @@
 
 
 
+
+
+
+
         if (!menu.contains(ev.target)) { menu.remove(); document.removeEventListener('click', close); }
+
+
+
+
 
 
 
@@ -1818,11 +3634,27 @@
 
 
 
+
+
+
+
     }, 0);
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1834,7 +3666,15 @@
 
 
 
+
+
+
+
     shown = 60;
+
+
+
+
 
 
 
@@ -1842,7 +3682,15 @@
 
 
 
+
+
+
+
     suppressAutoSelect = true;
+
+
+
+
 
 
 
@@ -1850,7 +3698,15 @@
 
 
 
+
+
+
+
     render();
+
+
+
+
 
 
 
@@ -1858,7 +3714,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1870,7 +3738,15 @@
 
 
 
+
+
+
+
     var ic = (window.ICONS && window.ICONS.minimap) || '';
+
+
+
+
 
 
 
@@ -1878,7 +3754,15 @@
 
 
 
+
+
+
+
     var _pi = pinLevels.indexOf(pinLevel);
+
+
+
+
 
 
 
@@ -1886,7 +3770,15 @@
 
 
 
+
+
+
+
     var n = _pi;
+
+
+
+
 
 
 
@@ -1894,7 +3786,15 @@
 
 
 
+
+
+
+
       'M5 7.5 11 9.5 11 24.5 5 22.5Z',
+
+
+
+
 
 
 
@@ -1902,7 +3802,15 @@
 
 
 
+
+
+
+
       'M21 7.5 27 9.5 27 24.5 21 22.5Z'
+
+
+
+
 
 
 
@@ -1910,7 +3818,15 @@
 
 
 
+
+
+
+
     var fill = '';
+
+
+
+
 
 
 
@@ -1918,11 +3834,27 @@
 
 
 
+
+
+
+
     return ic.replace(/<svg([^>]*)>/, '<svg$1>' + fill);
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1934,7 +3866,15 @@
 
 
 
+
+
+
+
     var ph = (i.photos || []);
+
+
+
+
 
 
 
@@ -1942,7 +3882,15 @@
 
 
 
+
+
+
+
     var h = '<div class="phblock"><div class="cthumbs">';
+
+
+
+
 
 
 
@@ -1950,7 +3898,15 @@
 
 
 
+
+
+
+
       h += '<img src="' + p + '" data-k="' + k + '" class="' + (k === 0 ? "on" : "") + '">';
+
+
+
+
 
 
 
@@ -1958,11 +3914,27 @@
 
 
 
+
+
+
+
     return h + "</div></div>";
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1974,7 +3946,15 @@
 
 
 
+
+
+
+
     var hist = i.price_history || [];
+
+
+
+
 
 
 
@@ -1982,7 +3962,15 @@
 
 
 
+
+
+
+
     var pts = hist.map(function (x) { return x.p / 1e6; });
+
+
+
+
 
 
 
@@ -1990,7 +3978,15 @@
 
 
 
+
+
+
+
     var span = (max - min) || 0.001;
+
+
+
+
 
 
 
@@ -1998,7 +3994,15 @@
 
 
 
+
+
+
+
     var coords = pts.map(function (v, k) {
+
+
+
+
 
 
 
@@ -2006,7 +4010,15 @@
 
 
 
+
+
+
+
       var y = H - ((v - min) / span) * (H - 6) - 3;
+
+
+
+
 
 
 
@@ -2014,7 +4026,15 @@
 
 
 
+
+
+
+
     }).join(' ');
+
+
+
+
 
 
 
@@ -2022,7 +4042,15 @@
 
 
 
+
+
+
+
     var diff = last - first;
+
+
+
+
 
 
 
@@ -2030,7 +4058,15 @@
 
 
 
+
+
+
+
     var arrow = diff < 0 ? '↓' : (diff > 0 ? '↑' : '=');
+
+
+
+
 
 
 
@@ -2038,7 +4074,15 @@
 
 
 
+
+
+
+
       '<div class="pchead">История цены: ' + num(first, 2) + ' → ' + num(last, 2) + ' млн ' +
+
+
+
+
 
 
 
@@ -2046,7 +4090,15 @@
 
 
 
+
+
+
+
       '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
+
+
+
+
 
 
 
@@ -2054,7 +4106,15 @@
 
 
 
+
+
+
+
       'stroke-linejoin="round" stroke-linecap="round"/></svg>' +
+
+
+
+
 
 
 
@@ -2062,11 +4122,27 @@
 
 
 
+
+
+
+
       '</div>';
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2078,7 +4154,15 @@
 
 
 
+
+
+
+
     var pc = prosCons(i);
+
+
+
+
 
 
 
@@ -2086,7 +4170,15 @@
 
 
 
+
+
+
+
     var pCls = i.ppm < _m * 0.9 ? "g" : (i.ppm > _m * 1.15 ? "y" : "");
+
+
+
+
 
 
 
@@ -2094,7 +4186,15 @@
 
 
 
+
+
+
+
     var repair = typeof i.remont_level === "number"
+
+
+
+
 
 
 
@@ -2102,7 +4202,15 @@
 
 
 
+
+
+
+
       : "";
+
+
+
+
 
 
 
@@ -2110,7 +4218,15 @@
 
 
 
+
+
+
+
     var h = '<div class="dblock">';
+
+
+
+
 
 
 
@@ -2118,7 +4234,15 @@
 
 
 
+
+
+
+
       h += '<div class="cthumbs dthumbs">' + ph.map(function (p, k) {
+
+
+
+
 
 
 
@@ -2126,7 +4250,15 @@
 
 
 
+
+
+
+
       }).join("") + "</div>";
+
+
+
+
 
 
 
@@ -2134,7 +4266,15 @@
 
 
 
+
+
+
+
     h += '<div class="dhead">' +
+
+
+
+
 
 
 
@@ -2142,7 +4282,15 @@
 
 
 
+
+
+
+
           hl(Math.round(i.ppm / 1000) + " тыс. ₽/м²", pCls) + "</span></div>" +
+
+
+
+
 
 
 
@@ -2150,7 +4298,15 @@
 
 
 
+
+
+
+
       '<p class="meta">' + (i.floor ? (i.floors_total ? i.floor + " этаж из " + i.floors_total + " · " : i.floor + " этаж · ") : "") +
+
+
+
+
 
 
 
@@ -2158,7 +4314,15 @@
 
 
 
+
+
+
+
         (i.year && i.material ? " · " : "") +
+
+
+
+
 
 
 
@@ -2166,7 +4330,15 @@
 
 
 
+
+
+
+
         hl(i.walk + " мин пешком", dCls) + " · " + hl(i.dist + " м", dCls) + "</p>" +
+
+
+
+
 
 
 
@@ -2174,7 +4346,15 @@
 
 
 
+
+
+
+
       (repair ? '<span class="tag">' + repair + "</span>" : "") +
+
+
+
+
 
 
 
@@ -2182,7 +4362,15 @@
 
 
 
+
+
+
+
       '<div class="dtext">' +
+
+
+
+
 
 
 
@@ -2190,7 +4378,15 @@
 
 
 
+
+
+
+
         (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(", ") + ".</p>" : "") +
+
+
+
+
 
 
 
@@ -2198,7 +4394,15 @@
 
 
 
+
+
+
+
       priceChart(i) +
+
+
+
+
 
 
 
@@ -2206,7 +4410,15 @@
 
 
 
+
+
+
+
       "</div>";
+
+
+
+
 
 
 
@@ -2214,7 +4426,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2226,7 +4450,15 @@
 
 
 
+
+
+
+
     var el = table.querySelector('.trow[data-id="' + idS + '"]');
+
+
+
+
 
 
 
@@ -2234,7 +4466,15 @@
 
 
 
+
+
+
+
       var lst = currentList();
+
+
+
+
 
 
 
@@ -2242,7 +4482,15 @@
 
 
 
+
+
+
+
       for (var q = 0; q < lst.length; q++) if (String(lst[q].id) === String(idS)) { idx = q; break; }
+
+
+
+
 
 
 
@@ -2250,7 +4498,15 @@
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -2258,7 +4514,15 @@
 
 
 
+
+
+
+
     var head = document.getElementById('dbtablehead');
+
+
+
+
 
 
 
@@ -2266,7 +4530,15 @@
 
 
 
+
+
+
+
     var delta = el.getBoundingClientRect().top - target - 2;
+
+
+
+
 
 
 
@@ -2274,7 +4546,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2286,7 +4570,15 @@
 
 
 
+
+
+
+
     if (!ymap || !i || !i.lat || !i.lon) return;
+
+
+
+
 
 
 
@@ -2294,6 +4586,10 @@
 
 
 
+
+
+
+
   }
 
 
@@ -2302,7 +4598,24 @@
 
 
 
+
+
+
+
+
+
+
+
+  function onPinClick(id) {
+    var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+    if (it) select(it, true);
+  }
+
   function select(i, fromPin) {
+
+
+
+
 
 
 
@@ -2310,7 +4623,15 @@
 
 
 
+
+
+
+
     var idS = String(i.id);
+
+
+
+
 
 
 
@@ -2318,7 +4639,15 @@
 
 
 
+
+
+
+
       selected = i.id;
+
+
+
+
 
 
 
@@ -2326,7 +4655,15 @@
 
 
 
+
+
+
+
       render();
+
+
+
+
 
 
 
@@ -2334,7 +4671,15 @@
 
 
 
+
+
+
+
       if (document.body.classList.contains('mapfs')) showSheet(i);
+
+
+
+
 
 
 
@@ -2342,11 +4687,23 @@
 
 
 
+
+
+
+
       return;
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -2354,7 +4711,15 @@
 
 
 
+
+
+
+
     var top0 = before ? before.getBoundingClientRect().top : null;
+
+
+
+
 
 
 
@@ -2362,7 +4727,15 @@
 
 
 
+
+
+
+
     var below = false;
+
+
+
+
 
 
 
@@ -2370,11 +4743,23 @@
 
 
 
+
+
+
+
       below = !!(prev.compareDocumentPosition(before) & 4);
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -2382,7 +4767,15 @@
 
 
 
+
+
+
+
     render();
+
+
+
+
 
 
 
@@ -2390,7 +4783,15 @@
 
 
 
+
+
+
+
     if (below) { syncPins(); return; }
+
+
+
+
 
 
 
@@ -2398,7 +4799,15 @@
 
 
 
+
+
+
+
       var after = table.querySelector('.trow[data-id="' + idS + '"]');
+
+
+
+
 
 
 
@@ -2406,7 +4815,15 @@
 
 
 
+
+
+
+
         var dy = after.getBoundingClientRect().top - top0;
+
+
+
+
 
 
 
@@ -2414,7 +4831,15 @@
 
 
 
+
+
+
+
       }
+
+
+
+
 
 
 
@@ -2422,11 +4847,27 @@
 
 
 
+
+
+
+
     syncPins();
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2435,27 +4876,52 @@
 
 
   function buildHead() {
+
     var _any = Object.keys(pinned).length > 0;
+
     var _hmap = hmapHtml();
+
     var _lvlcls = (_any ? ' on' : '');
+
     var parts = {
+
       hmap: '<button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button>',
+
       price: '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ ▾</button>',
+
       area: '<button id="areaBtn" class="pcapbtn">' + areaLabel() + ' ▾</button>',
+
       ppm: '<button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' +
+
         fractionIcon() + '</button><span class="hlabel">₽/м²</span>',
+
       walk: '<button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button>'
+
     };
+
     var order = (typeof HEADORDER !== 'undefined' ? HEADORDER : ['hmap', 'price', 'area', 'ppm', 'walk'])
+
       .filter(function (k) { return parts[k]; });
+
     return '<div class="thead">' + order.map(function (k, idx) {
+
       var off = (typeof HEADOFFSETS !== 'undefined' && (HEADOFFSETS[k] || HEADOFFSETS[idx])) || 0;
+
       return '<span class="hcell hc-' + k + '"' + (off ? ' style="transform:translateX(' + off + 'px)"' : '') +
+
         '>' + parts[k] + '</span>';
+
     }).join('') + '</div>';
+
   }
 
+
+
   function buildRows(list) {
+
+
+
+
 
 
 
@@ -2463,7 +4929,15 @@
 
 
 
+
+
+
+
     list.forEach(function (i, k) {
+
+
+
+
 
 
 
@@ -2471,7 +4945,15 @@
 
 
 
+
+
+
+
       var cls = 'trow' + (selected === i.id ? ' sel' : '');
+
+
+
+
 
 
 
@@ -2479,7 +4961,15 @@
 
 
 
+
+
+
+
       var sc = '';
+
+
+
+
 
 
 
@@ -2487,7 +4977,15 @@
 
 
 
+
+
+
+
       var aCls = i.area >= 55 ? 'g' : (i.area < 42 ? 'y' : '');
+
+
+
+
 
 
 
@@ -2495,7 +4993,15 @@
 
 
 
+
+
+
+
       var wCls = i.walk <= 12 ? 'g' : (i.walk >= 30 ? 'y' : '');
+
+
+
+
 
 
 
@@ -2503,7 +5009,15 @@
 
 
 
+
+
+
+
       var bd = badges(i);
+
+
+
+
 
 
 
@@ -2511,7 +5025,15 @@
 
 
 
+
+
+
+
       parts.push('<b class="tscore' + sc + '">' + num(i._score, 1) + '</b>');
+
+
+
+
 
 
 
@@ -2523,7 +5045,19 @@
 
 
 
+
+
+
+
+
+
+
+
       html += '<div class="' + cls + '" data-id="' + i.id + '" style="grid-template-columns:' + ROWCOLS + ';gap:4px">' +
+
+
+
+
 
 
 
@@ -2531,7 +5065,15 @@
 
 
 
+
+
+
+
         starSvg(!!favs[String(i.id)]) + '<span class="fprice">' + pinLabel(i) + '</span></button></span>' +
+
+
+
+
 
 
 
@@ -2539,7 +5081,15 @@
 
 
 
+
+
+
+
         '<span class="cm2">' + hl(num(i.area, 1), aCls) + '</span>' +
+
+
+
+
 
 
 
@@ -2547,7 +5097,15 @@
 
 
 
+
+
+
+
         '<span class="cwalk">' + hl(String(i.walk), wCls) + '</span></div>';
+
+
+
+
 
 
 
@@ -2555,7 +5113,15 @@
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -2563,7 +5129,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2575,7 +5153,15 @@
 
 
 
+
+
+
+
     var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+
+
+
+
 
 
 
@@ -2583,7 +5169,15 @@
 
 
 
+
+
+
+
     if (pinned[String(id)]) {
+
+
+
+
 
 
 
@@ -2591,7 +5185,15 @@
 
 
 
+
+
+
+
     } else {
+
+
+
+
 
 
 
@@ -2599,7 +5201,15 @@
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -2607,11 +5217,27 @@
 
 
 
+
+
+
+
     render();
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2623,7 +5249,15 @@
 
 
 
+
+
+
+
     var list = currentList();
+
+
+
+
 
 
 
@@ -2631,7 +5265,15 @@
 
 
 
+
+
+
+
     if (!selected && list.length && !suppressAutoSelect) selected = list[0].id;
+
+
+
+
 
 
 
@@ -2639,7 +5281,15 @@
 
 
 
+
+
+
+
     var _fc = document.getElementById('foundcount');
+
+
+
+
 
 
 
@@ -2647,7 +5297,15 @@
 
 
 
+
+
+
+
     var _headEl = document.getElementById('dbtablehead');
+
+
+
+
 
 
 
@@ -2655,7 +5313,15 @@
 
 
 
+
+
+
+
     var _rows = list.slice(0, shown);
+
+
+
+
 
 
 
@@ -2663,7 +5329,15 @@
 
 
 
+
+
+
+
     favOrderPending = false;
+
+
+
+
 
 
 
@@ -2671,11 +5345,23 @@
 
 
 
+
+
+
+
     table.innerHTML = buildRows(_rows) + _more;
 
 
 
+
+
+
+
     var mb = document.getElementById('moreBtn');
+
+
+
+
 
 
 
@@ -2687,7 +5373,19 @@
 
 
 
+
+
+
+
+
+
+
+
     var active = db.items.filter(function (i) { return i.status !== 'gone' && !i.dup; }).length;
+
+
+
+
 
 
 
@@ -2695,7 +5393,15 @@
 
 
 
+
+
+
+
     var stamp = tEl ? (tEl.getAttribute('data-stamp') || '') : '';
+
+
+
+
 
 
 
@@ -2707,7 +5413,19 @@
 
 
 
+
+
+
+
+
+
+
+
     Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
+
+
+
+
 
 
 
@@ -2715,7 +5433,15 @@
 
 
 
+
+
+
+
         if (e.target.closest('.mapbtn') || e.target.closest('.favbtn')) return;
+
+
+
+
 
 
 
@@ -2723,7 +5449,15 @@
 
 
 
+
+
+
+
         var it = db.items.filter(function (x) { return String(x.id) === id; })[0];
+
+
+
+
 
 
 
@@ -2731,7 +5465,15 @@
 
 
 
+
+
+
+
         if (String(selected) === String(it.id)) {
+
+
+
+
 
 
 
@@ -2739,7 +5481,15 @@
 
 
 
+
+
+
+
           suppressAutoSelect = true;
+
+
+
+
 
 
 
@@ -2747,7 +5497,15 @@
 
 
 
+
+
+
+
           syncPins();
+
+
+
+
 
 
 
@@ -2755,7 +5513,15 @@
 
 
 
+
+
+
+
         }
+
+
+
+
 
 
 
@@ -2763,11 +5529,23 @@
 
 
 
+
+
+
+
       });
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -2775,7 +5553,15 @@
 
 
 
+
+
+
+
       t.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -2783,7 +5569,15 @@
 
 
 
+
+
+
+
         openPhoto(all, parseInt(t.getAttribute('data-k'), 10) || 0);
+
+
+
+
 
 
 
@@ -2791,7 +5585,19 @@
 
 
 
+
+
+
+
     });
+
+
+
+
+
+
+
+
 
 
 
@@ -2803,11 +5609,23 @@
 
 
 
+
+
+
+
       b.addEventListener('click', function (e) {
 
 
 
+
+
+
+
         e.stopPropagation();
+
+
+
+
 
 
 
@@ -2815,7 +5633,15 @@
 
 
 
+
+
+
+
         toggleFav(b.getAttribute('data-fav'));
+
+
+
+
 
 
 
@@ -2823,7 +5649,15 @@
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -2831,7 +5665,15 @@
 
 
 
+
+
+
+
       b.addEventListener('click', function (e) {
+
+
+
+
 
 
 
@@ -2839,7 +5681,15 @@
 
 
 
+
+
+
+
         togglePin(b.getAttribute('data-pin'));
+
+
+
+
 
 
 
@@ -2847,7 +5697,19 @@
 
 
 
+
+
+
+
     });
+
+
+
+
+
+
+
+
 
 
 
@@ -2859,7 +5721,15 @@
 
 
 
+
+
+
+
     if (wb) wb.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -2867,7 +5737,15 @@
 
 
 
+
+
+
+
       saveL();
+
+
+
+
 
 
 
@@ -2875,11 +5753,27 @@
 
 
 
+
+
+
+
       repinTop();
 
 
 
+
+
+
+
     });
+
+
+
+
+
+
+
+
 
 
 
@@ -2891,7 +5785,19 @@
 
 
 
+
+
+
+
     if (ab) ab.addEventListener('click', function (ev) { ev.stopPropagation(); openAreaMenu(ab); });
+
+
+
+
+
+
+
+
 
 
 
@@ -2903,7 +5809,15 @@
 
 
 
+
+
+
+
     if (ppmZone) ppmZone.addEventListener('click', function (ev) {
+
+
+
+
 
 
 
@@ -2911,7 +5825,15 @@
 
 
 
+
+
+
+
       levels.ppm = (levels.ppm + 1) % 5;
+
+
+
+
 
 
 
@@ -2919,7 +5841,15 @@
 
 
 
+
+
+
+
       buildControls();
+
+
+
+
 
 
 
@@ -2927,7 +5857,19 @@
 
 
 
+
+
+
+
     });
+
+
+
+
+
+
+
+
 
 
 
@@ -2939,7 +5881,19 @@
 
 
 
+
+
+
+
     if (pb) pb.addEventListener('click', function (ev) { ev.stopPropagation(); openPriceMenu(pb); });
+
+
+
+
+
+
+
+
 
 
 
@@ -2951,7 +5905,15 @@
 
 
 
+
+
+
+
     if (hb) hb.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -2959,7 +5921,15 @@
 
 
 
+
+
+
+
       pinLevel = pinLevels[(idx + 1) % pinLevels.length];
+
+
+
+
 
 
 
@@ -2967,7 +5937,15 @@
 
 
 
+
+
+
+
       render();
+
+
+
+
 
 
 
@@ -2975,7 +5953,19 @@
 
 
 
+
+
+
+
     });
+
+
+
+
+
+
+
+
 
 
 
@@ -2987,7 +5977,15 @@
 
 
 
+
+
+
+
       tr.classList.toggle('sel', tr.getAttribute('data-id') === String(selected));
+
+
+
+
 
 
 
@@ -2995,7 +5993,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3007,7 +6017,15 @@
 
 
 
+
+
+
+
     var h = '<div class="seg">';
+
+
+
+
 
 
 
@@ -3015,7 +6033,15 @@
 
 
 
+
+
+
+
       var on = String(it.v) === String(current) ? ' on' : '';
+
+
+
+
 
 
 
@@ -3023,7 +6049,15 @@
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -3031,7 +6065,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3043,7 +6089,15 @@
 
 
 
+
+
+
+
     var box = document.getElementById('dbw');
+
+
+
+
 
 
 
@@ -3051,7 +6105,15 @@
 
 
 
+
+
+
+
     html += '<div class="dbline"><div class="dbname">Этаж</div><div class="toggles">' +
+
+
+
+
 
 
 
@@ -3059,7 +6121,15 @@
 
 
 
+
+
+
+
       '<button type="button" class="tgl' + (flt.noLast ? ' on' : '') + '" data-t="noLast">Не последний</button></div></div>';
+
+
+
+
 
 
 
@@ -3067,7 +6137,15 @@
 
 
 
+
+
+
+
     html += '<div class="dbline"><div class="dbname">Ремонт</div><div class="toggles">' +
+
+
+
+
 
 
 
@@ -3075,7 +6153,15 @@
 
 
 
+
+
+
+
       '<button type="button" class="tgl' + (flt.remont.cosm ? ' on' : '') + '" data-r="cosm">Косметический</button>' +
+
+
+
+
 
 
 
@@ -3083,7 +6169,15 @@
 
 
 
+
+
+
+
     html += '<div class="dbline"><div class="dbname">Год дома</div><div class="toggles">' +
+
+
+
+
 
 
 
@@ -3091,7 +6185,15 @@
 
 
 
+
+
+
+
       '<button type="button" class="tgl' + (flt.year.mid ? ' on' : '') + '" data-y="mid">2000–2011</button>' +
+
+
+
+
 
 
 
@@ -3099,7 +6201,15 @@
 
 
 
+
+
+
+
     html += '<div class="dbline"><div class="dbname">Дом</div><div class="toggles">' +
+
+
+
+
 
 
 
@@ -3107,7 +6217,15 @@
 
 
 
+
+
+
+
       '<button type="button" class="tgl' + (flt.mat.brick ? ' on' : '') + '" data-m="brick">Кирпичный</button>' +
+
+
+
+
 
 
 
@@ -3115,7 +6233,15 @@
 
 
 
+
+
+
+
     html += '<div class="sblock">' +
+
+
+
+
 
 
 
@@ -3123,7 +6249,15 @@
 
 
 
+
+
+
+
     CRITS.forEach(function (c) {
+
+
+
+
 
 
 
@@ -3131,7 +6265,15 @@
 
 
 
+
+
+
+
         '<input type="range" class="srng" min="0" max="4" step="1" data-k="' + c.k + '" value="' + levels[c.k] +
+
+
+
+
 
 
 
@@ -3139,11 +6281,23 @@
 
 
 
+
+
+
+
     });
 
 
 
+
+
+
+
     html += '</div>';
+
+
+
+
 
 
 
@@ -3155,7 +6309,19 @@
 
 
 
+
+
+
+
+
+
+
+
     var rst = box.querySelector('#dbrst');
+
+
+
+
 
 
 
@@ -3163,7 +6329,15 @@
 
 
 
+
+
+
+
       levels = Object.assign({}, DEFAULTS);
+
+
+
+
 
 
 
@@ -3171,7 +6345,15 @@
 
 
 
+
+
+
+
               year: { old: false, mid: false, fresh: true },
+
+
+
+
 
 
 
@@ -3179,7 +6361,15 @@
 
 
 
+
+
+
+
       saveL();
+
+
+
+
 
 
 
@@ -3187,11 +6377,23 @@
 
 
 
+
+
+
+
       repinTop();
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -3199,7 +6401,15 @@
 
 
 
+
+
+
+
       var tmr = null;
+
+
+
+
 
 
 
@@ -3207,7 +6417,15 @@
 
 
 
+
+
+
+
         levels[inp.getAttribute('data-k')] = parseInt(inp.value, 10) || 0;
+
+
+
+
 
 
 
@@ -3215,7 +6433,15 @@
 
 
 
+
+
+
+
         saveL();
+
+
+
+
 
 
 
@@ -3223,11 +6449,23 @@
 
 
 
+
+
+
+
         tmr = setTimeout(function () { render(); syncPins(); }, 120);
 
 
 
+
+
+
+
       });
+
+
+
+
 
 
 
@@ -3235,7 +6473,15 @@
 
 
 
+
+
+
+
         levels[inp.getAttribute('data-k')] = parseInt(inp.value, 10) || 0;
+
+
+
+
 
 
 
@@ -3243,7 +6489,15 @@
 
 
 
+
+
+
+
         selected = null;
+
+
+
+
 
 
 
@@ -3251,7 +6505,15 @@
 
 
 
+
+
+
+
         repinTop();
+
+
+
+
 
 
 
@@ -3259,7 +6521,15 @@
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -3267,7 +6537,15 @@
 
 
 
+
+
+
+
       b.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -3275,7 +6553,15 @@
 
 
 
+
+
+
+
         flt[t] = !flt[t];
+
+
+
+
 
 
 
@@ -3283,7 +6569,15 @@
 
 
 
+
+
+
+
         selected = null;
+
+
+
+
 
 
 
@@ -3291,7 +6585,15 @@
 
 
 
+
+
+
+
         setTopPins();
+
+
+
+
 
 
 
@@ -3299,7 +6601,15 @@
 
 
 
+
+
+
+
         syncPins();
+
+
+
+
 
 
 
@@ -3307,7 +6617,15 @@
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -3315,7 +6633,15 @@
 
 
 
+
+
+
+
       b.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -3323,7 +6649,15 @@
 
 
 
+
+
+
+
         flt.remont[r] = !flt.remont[r];
+
+
+
+
 
 
 
@@ -3331,7 +6665,15 @@
 
 
 
+
+
+
+
         repinTop();
+
+
+
+
 
 
 
@@ -3339,7 +6681,15 @@
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -3347,7 +6697,15 @@
 
 
 
+
+
+
+
       b.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -3355,7 +6713,15 @@
 
 
 
+
+
+
+
         flt.year[k] = !flt.year[k];
+
+
+
+
 
 
 
@@ -3363,7 +6729,15 @@
 
 
 
+
+
+
+
         buildControls();
+
+
+
+
 
 
 
@@ -3371,11 +6745,23 @@
 
 
 
+
+
+
+
       });
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -3383,7 +6769,15 @@
 
 
 
+
+
+
+
       b.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -3391,7 +6785,15 @@
 
 
 
+
+
+
+
         flt.mat[k] = !flt.mat[k];
+
+
+
+
 
 
 
@@ -3399,7 +6801,15 @@
 
 
 
+
+
+
+
         buildControls();
+
+
+
+
 
 
 
@@ -3407,7 +6817,15 @@
 
 
 
+
+
+
+
       });
+
+
+
+
 
 
 
@@ -3415,7 +6833,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3427,7 +6857,15 @@
 
 
 
+
+
+
+
     b.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -3435,7 +6873,15 @@
 
 
 
+
+
+
+
       if (f.indexOf('src:') === 0) {
+
+
+
+
 
 
 
@@ -3443,7 +6889,15 @@
 
 
 
+
+
+
+
         srcFilter[s] = !srcFilter[s];
+
+
+
+
 
 
 
@@ -3451,7 +6905,15 @@
 
 
 
+
+
+
+
       } else {
+
+
+
+
 
 
 
@@ -3459,7 +6921,15 @@
 
 
 
+
+
+
+
         b.classList.toggle('on', fstate[f]);
+
+
+
+
 
 
 
@@ -3467,7 +6937,15 @@
 
 
 
+
+
+
+
       selected = null;
+
+
+
+
 
 
 
@@ -3475,7 +6953,15 @@
 
 
 
+
+
+
+
       setTopPins();
+
+
+
+
 
 
 
@@ -3483,7 +6969,15 @@
 
 
 
+
+
+
+
       syncPins();
+
+
+
+
 
 
 
@@ -3491,7 +6985,19 @@
 
 
 
+
+
+
+
   });
+
+
+
+
+
+
+
+
 
 
 
@@ -3503,7 +7009,15 @@
 
 
 
+
+
+
+
   if (pv) {
+
+
+
+
 
 
 
@@ -3511,7 +7025,15 @@
 
 
 
+
+
+
+
     var px0 = 0, py0 = 0;
+
+
+
+
 
 
 
@@ -3519,7 +7041,15 @@
 
 
 
+
+
+
+
     pv.addEventListener('touchend', function (e) {
+
+
+
+
 
 
 
@@ -3527,7 +7057,15 @@
 
 
 
+
+
+
+
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) shiftPhoto(dx < 0 ? 1 : -1);
+
+
+
+
 
 
 
@@ -3535,7 +7073,15 @@
 
 
 
+
+
+
+
     window.addEventListener('popstate', function () {
+
+
+
+
 
 
 
@@ -3543,7 +7089,15 @@
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -3551,7 +7105,15 @@
 
 
 
+
+
+
+
       if (!pv.classList.contains('on')) return;
+
+
+
+
 
 
 
@@ -3559,7 +7121,15 @@
 
 
 
+
+
+
+
       if (e.key === 'ArrowLeft') shiftPhoto(-1);
+
+
+
+
 
 
 
@@ -3567,11 +7137,27 @@
 
 
 
+
+
+
+
     });
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3583,7 +7169,15 @@
 
 
 
+
+
+
+
   var drawer = document.getElementById('setDrawer');
+
+
+
+
 
 
 
@@ -3591,11 +7185,23 @@
 
 
 
+
+
+
+
   var closeSet = document.getElementById('closeSet');
 
 
 
+
+
+
+
   if (closeSet && drawer) closeSet.addEventListener('click', function () { drawer.classList.remove('on'); });
+
+
+
+
 
 
 
@@ -3607,7 +7213,19 @@
 
 
 
+
+
+
+
+
+
+
+
   var dBtn = document.getElementById('dback');
+
+
+
+
 
 
 
@@ -3615,7 +7233,15 @@
 
 
 
+
+
+
+
   var sBtn = document.getElementById('dshare');
+
+
+
+
 
 
 
@@ -3623,7 +7249,15 @@
 
 
 
+
+
+
+
     var data = { title: document.title, url: location.href };
+
+
+
+
 
 
 
@@ -3631,7 +7265,15 @@
 
 
 
+
+
+
+
     else if (navigator.clipboard) { navigator.clipboard.writeText(location.href); }
+
+
+
+
 
 
 
@@ -3643,7 +7285,19 @@
 
 
 
+
+
+
+
+
+
+
+
   if (window.G31DB) db = window.G31DB;
+
+
+
+
 
 
 
@@ -3651,7 +7305,15 @@
 
 
 
+
+
+
+
     var el = document.getElementById('g31db');
+
+
+
+
 
 
 
@@ -3659,7 +7321,15 @@
 
 
 
+
+
+
+
       try { db = JSON.parse(el.textContent); } catch (e) { db = null; }
+
+
+
+
 
 
 
@@ -3667,11 +7337,23 @@
 
 
 
+
+
+
+
   }
 
 
 
+
+
+
+
   var ymap = null, ypins = null, ymarks = {};
+
+
+
+
 
 
 
@@ -3683,7 +7365,19 @@
 
 
 
+
+
+
+
+
+
+
+
   function starSvg(on) {
+
+
+
+
 
 
 
@@ -3691,11 +7385,27 @@
 
 
 
+
+
+
+
       'fill="' + (on ? '#ffd21f' : 'none') + '" stroke="#12202c" stroke-width="0.9" stroke-linejoin="round"/></svg>';
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3707,7 +7417,15 @@
 
 
 
+
+
+
+
     id = String(id);
+
+
+
+
 
 
 
@@ -3715,7 +7433,15 @@
 
 
 
+
+
+
+
     if (adding) { favs[id] = 1; if (promoted.indexOf(id) < 0) promoted.unshift(id); }
+
+
+
+
 
 
 
@@ -3723,7 +7449,15 @@
 
 
 
+
+
+
+
       delete favs[id];
+
+
+
+
 
 
 
@@ -3731,11 +7465,23 @@
 
 
 
+
+
+
+
       if (pi >= 0) promoted.splice(pi, 1);
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -3743,7 +7489,15 @@
 
 
 
+
+
+
+
     render(); syncPins(); return;
+
+
+
+
 
 
 
@@ -3751,7 +7505,15 @@
 
 
 
+
+
+
+
     if (btn) {
+
+
+
+
 
 
 
@@ -3759,7 +7521,15 @@
 
 
 
+
+
+
+
       var svg = btn.querySelector('svg path');
+
+
+
+
 
 
 
@@ -3767,11 +7537,27 @@
 
 
 
+
+
+
+
     }
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3783,7 +7569,15 @@
 
 
 
+
+
+
+
     if (!it || !it.price) return '';
+
+
+
+
 
 
 
@@ -3791,7 +7585,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3803,7 +7609,15 @@
 
 
 
+
+
+
+
     var fill = sel ? '#ffd21f' : '#b6dfa0';
+
+
+
+
 
 
 
@@ -3811,7 +7625,15 @@
 
 
 
+
+
+
+
     return '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 28 36">' +
+
+
+
+
 
 
 
@@ -3819,7 +7641,15 @@
 
 
 
+
+
+
+
       'fill="' + fill + '" stroke="#12202c" stroke-width="1.6"/>' +
+
+
+
+
 
 
 
@@ -3827,11 +7657,27 @@
 
 
 
+
+
+
+
       '</svg>';
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3843,11 +7689,27 @@
 
 
 
+
+
+
+
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pinSvg(n, sel));
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3859,7 +7721,15 @@
 
 
 
+
+
+
+
     var map = document.getElementById('map');
+
+
+
+
 
 
 
@@ -3867,7 +7737,15 @@
 
 
 
+
+
+
+
     var b = document.createElement('button');
+
+
+
+
 
 
 
@@ -3875,7 +7753,15 @@
 
 
 
+
+
+
+
     b.className = 'fsbtn';
+
+
+
+
 
 
 
@@ -3883,7 +7769,15 @@
 
 
 
+
+
+
+
     b.innerHTML = '&#9974;';
+
+
+
+
 
 
 
@@ -3891,7 +7785,15 @@
 
 
 
+
+
+
+
     map.appendChild(b);
+
+
+
+
 
 
 
@@ -3899,7 +7801,15 @@
 
 
 
+
+
+
+
       if (e.key === 'Escape' && document.body.classList.contains('mapfs')) toggleMapFs();
+
+
+
+
 
 
 
@@ -3907,7 +7817,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3919,7 +7841,15 @@
 
 
 
+
+
+
+
     document.body.classList.toggle('mapfs');
+
+
+
+
 
 
 
@@ -3927,7 +7857,15 @@
 
 
 
+
+
+
+
     var b = document.getElementById('fsBtn');
+
+
+
+
 
 
 
@@ -3935,7 +7873,15 @@
 
 
 
+
+
+
+
     if (!on) { hideSheet(); }
+
+
+
+
 
 
 
@@ -3943,7 +7889,15 @@
 
 
 
+
+
+
+
     if (on && selected != null) {
+
+
+
+
 
 
 
@@ -3951,7 +7905,15 @@
 
 
 
+
+
+
+
       if (it && it.lat && it.lon) {
+
+
+
+
 
 
 
@@ -3959,7 +7921,15 @@
 
 
 
+
+
+
+
           ymap.setCenter([it.lat, it.lon], ymap.getZoom(), { duration: 200 });
+
+
+
+
 
 
 
@@ -3967,7 +7937,15 @@
 
 
 
+
+
+
+
         }, 120);
+
+
+
+
 
 
 
@@ -3975,11 +7953,27 @@
 
 
 
+
+
+
+
     }
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3991,7 +7985,15 @@
 
 
 
+
+
+
+
     hideSheet();
+
+
+
+
 
 
 
@@ -3999,7 +8001,15 @@
 
 
 
+
+
+
+
       selected = null;
+
+
+
+
 
 
 
@@ -4007,7 +8017,15 @@
 
 
 
+
+
+
+
       render();
+
+
+
+
 
 
 
@@ -4015,11 +8033,27 @@
 
 
 
+
+
+
+
     }
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4031,7 +8065,15 @@
 
 
 
+
+
+
+
     var sh = document.getElementById('pinsheet');
+
+
+
+
 
 
 
@@ -4039,7 +8081,15 @@
 
 
 
+
+
+
+
       sh = document.createElement('div');
+
+
+
+
 
 
 
@@ -4047,7 +8097,15 @@
 
 
 
+
+
+
+
       sh.className = 'pinsheet';
+
+
+
+
 
 
 
@@ -4055,7 +8113,15 @@
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -4063,7 +8129,15 @@
 
 
 
+
+
+
+
     sh.classList.add('on');
+
+
+
+
 
 
 
@@ -4071,7 +8145,15 @@
 
 
 
+
+
+
+
     var cl = document.getElementById('psClose');
+
+
+
+
 
 
 
@@ -4079,7 +8161,15 @@
 
 
 
+
+
+
+
     var wrap = sh.querySelector('.dthumbs');
+
+
+
+
 
 
 
@@ -4087,7 +8177,15 @@
 
 
 
+
+
+
+
       wrap.addEventListener('click', function (e) {
+
+
+
+
 
 
 
@@ -4095,7 +8193,15 @@
 
 
 
+
+
+
+
         if (!img) return;
+
+
+
+
 
 
 
@@ -4103,7 +8209,15 @@
 
 
 
+
+
+
+
         var imgs = wrap.querySelectorAll('img');
+
+
+
+
 
 
 
@@ -4111,7 +8225,15 @@
 
 
 
+
+
+
+
         if (k < imgs.length - 1) {
+
+
+
+
 
 
 
@@ -4119,7 +8241,15 @@
 
 
 
+
+
+
+
         } else {
+
+
+
+
 
 
 
@@ -4127,7 +8257,15 @@
 
 
 
+
+
+
+
         }
+
+
+
+
 
 
 
@@ -4135,11 +8273,27 @@
 
 
 
+
+
+
+
     }
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4151,7 +8305,15 @@
 
 
 
+
+
+
+
     var sh = document.getElementById('pinsheet');
+
+
+
+
 
 
 
@@ -4159,7 +8321,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4171,7 +8345,15 @@
 
 
 
+
+
+
+
     if (!ymap) return null;
+
+
+
+
 
 
 
@@ -4179,7 +8361,15 @@
 
 
 
+
+
+
+
     var proj = ymap.options.get('projection');
+
+
+
+
 
 
 
@@ -4187,7 +8377,15 @@
 
 
 
+
+
+
+
     var best = null, bestD = 24;
+
+
+
+
 
 
 
@@ -4195,7 +8393,15 @@
 
 
 
+
+
+
+
       var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+
+
+
+
 
 
 
@@ -4203,7 +8409,15 @@
 
 
 
+
+
+
+
       var g2 = proj.toGlobalPixels([it.lat, it.lon], zoom);
+
+
+
+
 
 
 
@@ -4211,7 +8425,15 @@
 
 
 
+
+
+
+
       if (d < bestD) { bestD = d; best = id; }
+
+
+
+
 
 
 
@@ -4219,7 +8441,15 @@
 
 
 
+
+
+
+
     window.__dbgHit = (best || '-') + '|' + Math.round(bestD) + '|' + Object.keys(pinned).length;
+
+
+
+
 
 
 
@@ -4227,7 +8457,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4239,7 +8481,15 @@
 
 
 
+
+
+
+
     if (!window.ymaps || !document.getElementById('map')) return;
+
+
+
+
 
 
 
@@ -4247,7 +8497,15 @@
 
 
 
+
+
+
+
       var el = document.getElementById('map');
+
+
+
+
 
 
 
@@ -4255,7 +8513,15 @@
 
 
 
+
+
+
+
       ymap = new ymaps.Map(el, {
+
+
+
+
 
 
 
@@ -4263,7 +8529,15 @@
 
 
 
+
+
+
+
         zoom: 13,
+
+
+
+
 
 
 
@@ -4271,7 +8545,15 @@
 
 
 
+
+
+
+
         suppressMapOpenBlock: true
+
+
+
+
 
 
 
@@ -4279,7 +8561,15 @@
 
 
 
+
+
+
+
       ypins = new ymaps.GeoObjectCollection();
+
+
+
+
 
 
 
@@ -4287,7 +8577,15 @@
 
 
 
+
+
+
+
       buildMapUi();
+
+
+
+
 
 
 
@@ -4295,7 +8593,15 @@
 
 
 
+
+
+
+
         var el0 = ymap.container.getElement();
+
+
+
+
 
 
 
@@ -4303,7 +8609,15 @@
 
 
 
+
+
+
+
         el0.addEventListener('pointerdown', function (ev) { down = true; dx = ev.clientX; dy = ev.clientY; }, true);
+
+
+
+
 
 
 
@@ -4311,7 +8625,15 @@
 
 
 
+
+
+
+
           if (!down) return;
+
+
+
+
 
 
 
@@ -4319,7 +8641,15 @@
 
 
 
+
+
+
+
           if (Math.abs(ev.clientX - dx) + Math.abs(ev.clientY - dy) > 12) return;
+
+
+
+
 
 
 
@@ -4327,7 +8657,15 @@
 
 
 
+
+
+
+
           if (id) { ev.stopPropagation(); onPinClick(id); }
+
+
+
+
 
 
 
@@ -4335,7 +8673,15 @@
 
 
 
+
+
+
+
       })();
+
+
+
+
 
 
 
@@ -4343,7 +8689,15 @@
 
 
 
+
+
+
+
       fitPins();
+
+
+
+
 
 
 
@@ -4351,7 +8705,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4363,7 +8729,15 @@
 
 
 
+
+
+
+
     if (!ymap) return;
+
+
+
+
 
 
 
@@ -4371,7 +8745,15 @@
 
 
 
+
+
+
+
     Object.keys(pinned).forEach(function (id) {
+
+
+
+
 
 
 
@@ -4379,7 +8761,15 @@
 
 
 
+
+
+
+
       if (it && it.lat && it.lon) pts.push([it.lat, it.lon]);
+
+
+
+
 
 
 
@@ -4387,7 +8777,15 @@
 
 
 
+
+
+
+
     if (!pts.length) { ymap.setCenter(YCENTER, 13); return; }
+
+
+
+
 
 
 
@@ -4395,7 +8793,15 @@
 
 
 
+
+
+
+
     var lats = pts.map(function (p) { return p[0]; }), lons = pts.map(function (p) { return p[1]; });
+
+
+
+
 
 
 
@@ -4403,11 +8809,27 @@
 
 
 
+
+
+
+
                     [Math.max.apply(null, lats), Math.max.apply(null, lons)]], { checkZoomRange: true, zoomMargin: 24 });
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4419,7 +8841,15 @@
 
 
 
+
+
+
+
     var pm = new ymaps.Placemark([it.lat, it.lon], { dbid: String(it.id) }, {
+
+
+
+
 
 
 
@@ -4427,7 +8857,15 @@
 
 
 
+
+
+
+
       iconImageHref: pinHref(pinLabel(it), isSel),
+
+
+
+
 
 
 
@@ -4435,7 +8873,15 @@
 
 
 
+
+
+
+
       iconImageOffset: [-17, -44],
+
+
+
+
 
 
 
@@ -4443,7 +8889,15 @@
 
 
 
+
+
+
+
       hasHint: false,
+
+
+
+
 
 
 
@@ -4451,7 +8905,15 @@
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -4459,7 +8921,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4471,7 +8945,15 @@
 
 
 
+
+
+
+
     if (!ymap || !ypins) return;
+
+
+
+
 
 
 
@@ -4479,7 +8961,15 @@
 
 
 
+
+
+
+
     Object.keys(pinned).forEach(function (id) { want[id] = 1; });
+
+
+
+
 
 
 
@@ -4491,7 +8981,19 @@
 
 
 
+
+
+
+
+
+
+
+
     Object.keys(ymarks).forEach(function (id) {
+
+
+
+
 
 
 
@@ -4499,7 +9001,15 @@
 
 
 
+
+
+
+
         ypins.remove(ymarks[id]);
+
+
+
+
 
 
 
@@ -4507,11 +9017,27 @@
 
 
 
+
+
+
+
       }
 
 
 
+
+
+
+
     });
+
+
+
+
+
+
+
+
 
 
 
@@ -4523,7 +9049,15 @@
 
 
 
+
+
+
+
       var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+
+
+
+
 
 
 
@@ -4531,7 +9065,15 @@
 
 
 
+
+
+
+
       var isSel = String(selected) === String(id);
+
+
+
+
 
 
 
@@ -4539,7 +9081,15 @@
 
 
 
+
+
+
+
       if (cur) {
+
+
+
+
 
 
 
@@ -4547,7 +9097,15 @@
 
 
 
+
+
+
+
         delete ymarks[id];
+
+
+
+
 
 
 
@@ -4555,7 +9113,15 @@
 
 
 
+
+
+
+
       var pm = makePlacemark(it, isSel);
+
+
+
+
 
 
 
@@ -4563,7 +9129,15 @@
 
 
 
+
+
+
+
       ypins.add(pm);
+
+
+
+
 
 
 
@@ -4571,7 +9145,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4583,7 +9169,15 @@
 
 
 
+
+
+
+
     buildControls();
+
+
+
+
 
 
 
@@ -4591,7 +9185,15 @@
 
 
 
+
+
+
+
     initMap();
+
+
+
+
 
 
 
@@ -4599,11 +9201,23 @@
 
 
 
+
+
+
+
     setTimeout(loadDetail, 250);
 
 
 
+
+
+
+
   }
+
+
+
+
 
 
 
@@ -4611,7 +9225,15 @@
 
 
 
+
+
+
+
   function loadDetail() {
+
+
+
+
 
 
 
@@ -4619,7 +9241,15 @@
 
 
 
+
+
+
+
     detailLoaded = true;
+
+
+
+
 
 
 
@@ -4627,7 +9257,15 @@
 
 
 
+
+
+
+
     fetch(_base + 'scripts/dbdetail.json', { cache: 'default' })
+
+
+
+
 
 
 
@@ -4635,7 +9273,15 @@
 
 
 
+
+
+
+
       .then(function (detail) {
+
+
+
+
 
 
 
@@ -4643,7 +9289,15 @@
 
 
 
+
+
+
+
           var d = detail[String(it.id)];
+
+
+
+
 
 
 
@@ -4651,7 +9305,15 @@
 
 
 
+
+
+
+
             if (d.photos) it.photos = d.photos;
+
+
+
+
 
 
 
@@ -4659,7 +9321,15 @@
 
 
 
+
+
+
+
           }
+
+
+
+
 
 
 
@@ -4667,7 +9337,15 @@
 
 
 
+
+
+
+
         render();
+
+
+
+
 
 
 
@@ -4675,7 +9353,15 @@
 
 
 
+
+
+
+
       })
+
+
+
+
 
 
 
@@ -4683,7 +9369,19 @@
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4695,7 +9393,15 @@
 
 
 
+
+
+
+
     setTopPins();
+
+
+
+
 
 
 
@@ -4703,7 +9409,15 @@
 
 
 
+
+
+
+
     render();
+
+
+
+
 
 
 
@@ -4715,11 +9429,31 @@
 
 
 
+
+
+
+
+
+
+
+
   if (db) startApp();
 
 
 
+
+
+
+
 })();
+
+
+
+
+
+
+
+
 
 
 
