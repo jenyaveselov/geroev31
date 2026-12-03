@@ -54,8 +54,8 @@ textarea{width:100%;height:120px;border:1px solid var(--line);border-radius:10px
   <div id="hlist"></div>
   <div class="row" style="margin:8px 0">
     <button class="btn" id="addsp">+ Распорка</button>
-    <button class="btn" id="addfilters">+ Фильтры цены/площади</button>
-    <button class="btn" id="addarea">+ Подпись «м²»</button>
+    <button class="btn" id="addprice">+ Заголовок «до 12 млн ₽»</button>
+    <button class="btn" id="addarea">+ Заголовок «от 40 м²»</button>
     <button class="btn" id="addppm">+ Ползунок ₽/м²</button>
     <button class="btn" id="addwalk">+ Ползунок близости</button>
     <button class="btn" id="addhmap">+ Миникарта</button>
@@ -100,11 +100,11 @@ var PALETTE = [
   {k:'line', n:'рамки и разделители', v:'#e6ecf2'}
 ];
 var DEF = [
-  {id:'hmap', t:'hmap', w:'48px', lab:'миникарта'},
-  {id:'filters', t:'filters', w:'1fr', lab:'фильтры цены/площади'},
-  {id:'area', t:'area', w:'40px', lab:'подпись «м²»'},
-  {id:'ppm', t:'ppm', w:'70px', lab:'ползунок ₽/м²'},
-  {id:'walk', t:'walk', w:'36px', lab:'ползунок близости'}
+  {id:'hmap', t:'hmap', w:'40px', lab:'миникарта'},
+  {id:'price', t:'price', w:'110px', lab:'заголовок «до 12 млн ₽»'},
+  {id:'area', t:'area', w:'96px', lab:'заголовок «от 40 м²»'},
+  {id:'ppm', t:'ppm', w:'64px', lab:'ползунок ₽/м²'},
+  {id:'walk', t:'walk', w:'34px', lab:'ползунок близости'}
 ];
 var ST = null;
 try { ST = JSON.parse(localStorage.getItem('g31_head') || 'null'); } catch (e) { ST = null; }
@@ -124,8 +124,8 @@ function icon(name, fallback) {
 function cellHtml(it) {
   var t = it.t;
   if (t === 'hmap') return '<span class="cnum"><button class="hmap">' + icon('minimap') + '</button></span>';
-  if (t === 'filters') return '<span class="cfilters"><button class="pcapbtn">до 12 млн ₽ ▾</button><button class="pcapbtn">от 40 м² ▾</button></span>';
-  if (t === 'area') return '<span class="cm2 hlabel">м²</span>';
+  if (t === 'price') return '<button class="pcapbtn">до 12 млн ₽ ▾</button>';
+  if (t === 'area') return '<button class="pcapbtn">от 40 м² ▾</button>';
   if (t === 'ppm') return '<span class="cppm"><button class="areabtn">' + icon('slider-3', 'slider-1') + '</button><span class="hlabel">₽/м²</span></span>';
   if (t === 'walk') return '<span class="cwalk walkh"><button class="walkbtn">' + icon('walker-5', 'walker-1') + '</button></span>';
   if (t === 'spacer') return '<span class="spacer"></span>';
@@ -150,12 +150,16 @@ function applyToFrame() {
 
   /* пересобираем содержимое шапки по нашей модели */
   th.innerHTML = ST.items.map(function (i) { return cellHtml(i); }).join('');
-  th.style.display = 'grid';
-  th.style.gridTemplateColumns = ST.items.map(function (i) { return i.w || '1fr'; }).join(' ');
+  th.style.display = 'flex';
+  th.style.gridTemplateColumns = '';
   th.style.gap = ST.gap + 'px';
   th.style.minHeight = ST.height + 'px';
   th.style.alignItems = 'center';
   th.style.padding = '6px 8px';
+  [].forEach.call(th.children, function (el, k) {
+    el.style.marginLeft = (ST.items[k] && ST.items[k].t === 'ppm') ? 'auto' : '';
+    el.style.minWidth = (ST.items[k] && ST.items[k].w) || '';
+  });
 
   [].forEach.call(th.children, function (el, k) {
     var off = ST.items[k].off || 0;
@@ -193,8 +197,8 @@ function add(type, lab, w) {
 }
 
 document.getElementById('addsp').addEventListener('click', function () { add('spacer', 'распорка', '20px'); });
-document.getElementById('addfilters').addEventListener('click', function () { add('filters', 'фильтры', '1fr'); });
-document.getElementById('addarea').addEventListener('click', function () { add('area', 'подпись «м²»', '40px'); });
+document.getElementById('addprice').addEventListener('click', function () { add('price', 'заголовок цены', '110px'); });
+document.getElementById('addarea').addEventListener('click', function () { add('area', 'заголовок «от 40 м²»', '96px'); });
 document.getElementById('addppm').addEventListener('click', function () { add('ppm', 'ползунок ₽/м²', '70px'); });
 document.getElementById('addwalk').addEventListener('click', function () { add('walk', 'ползунок близости', '36px'); });
 document.getElementById('addhmap').addEventListener('click', function () { add('hmap', 'миникарта', '48px'); });
