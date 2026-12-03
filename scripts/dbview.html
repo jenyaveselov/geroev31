@@ -620,6 +620,11 @@ body.mapfs .fsbtn{top:12px;right:12px}
 /* карточка выбранного объявления: светло-серый фон на всю карточку */
 .dblist .dblock{background:#f6f8fa!important;border-radius:0 0 10px 10px}
 .dblist .dblock .dtext,.dblist .dblock .dhead,.dblist .dblock .meta{background:transparent!important}
+
+/* без серых полос у активной карточки */
+.dblist .dblock{border:0!important;box-shadow:none!important}
+.dblist .trow.sel{border:0!important}
+.dblist .trow.sel + .dblock{border-top:0!important}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
