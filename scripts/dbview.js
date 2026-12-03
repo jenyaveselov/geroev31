@@ -938,9 +938,13 @@
     id = String(id);
     var adding = !favs[id];
     if (adding) { favs[id] = 1; if (promoted.indexOf(id) < 0) promoted.unshift(id); }
-    else { delete favs[id]; }
+    else {
+      delete favs[id];
+      var pi = promoted.indexOf(id);
+      if (pi >= 0) promoted.splice(pi, 1);
+    }
     try { localStorage.setItem('g31_favs', JSON.stringify(Object.keys(favs))); } catch (e) {}
-    if (adding) { render(); syncPins(); return; }
+    render(); syncPins(); return;
     var btn = document.querySelector('.favbtn[data-fav="' + id + '"]');
     if (btn) {
       btn.classList.toggle('on', !!favs[id]);
@@ -955,7 +959,7 @@
   }
 
   function pinSvg(n, sel) {
-    var fill = sel ? '#ffd21f' : '#b6dfa0';
+    var fill = sel ? '#ffd21f' : '#e2f3d6';
     var col = '#12202c';
     return '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 28 36">' +
       '<path d="M14 1.5c6.9 0 12.5 5.4 12.5 12.1 0 8.6-9.4 17.9-12.5 20.9C10.9 31.5 1.5 22.2 1.5 13.6 1.5 6.9 7.1 1.5 14 1.5z" ' +
