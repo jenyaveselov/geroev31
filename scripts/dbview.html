@@ -625,6 +625,11 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .dblist .dblock{border:0!important;box-shadow:none!important}
 .dblist .trow.sel{border:0!important}
 .dblist .trow.sel + .dblock{border-top:0!important}
+
+/* нет серой линии рядом с активной карточкой */
+.dblist .trow:has(+ .trow.sel){border-bottom:0!important}
+.dblist .trow.sel + .dblock + .trow{border-top:0!important;border-bottom:1px solid #f0f3f6}
+.dblist .dblock{border-bottom:0!important}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
