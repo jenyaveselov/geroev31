@@ -1085,22 +1085,6 @@
       ypins = new ymaps.GeoObjectCollection();
       ymap.geoObjects.add(ypins);
       buildMapUi();
-      ymap.events.add('click', function (e) {
-        var coords = e.get('coords');
-        if (!coords) return;
-        var zoom = ymap.getZoom();
-        var proj = ymap.options.get('projection');
-        var gp = proj.toGlobalPixels(coords, zoom);
-        var best = null, bestD = 26;
-        Object.keys(pinned).forEach(function (id) {
-          var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
-          if (!it || !it.lat) return;
-          var p2 = proj.toGlobalPixels([it.lat, it.lon], zoom);
-          var d = Math.hypot(p2[0] - gp[0], p2[1] - gp[1]);
-          if (d < bestD) { bestD = d; best = id; }
-        });
-        if (best) onPinClick(best);
-      });
       syncPins();
       fitPins();
     });
