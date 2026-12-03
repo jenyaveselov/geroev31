@@ -706,6 +706,12 @@ body.mapfs .fsbtn{top:12px;right:12px}
 /* избранные карточки остаются под шапкой при прокрутке */
 .dblist .trow.fav{position:sticky;z-index:6;background:#fff}
 .dblist .trow.fav.sel{background:#f6f8fa}
+
+/* меню цен: ширина строго по контенту, отступы слева и справа одинаковые */
+.pcmenu:not(.amenu){width:max-content!important;min-width:0!important;max-width:none!important;
+  padding:1px 0 6px!important;box-sizing:border-box!important}
+.pcmenu:not(.amenu) button{width:100%!important;box-sizing:border-box!important;
+  padding:9px 12px!important;text-align:left!important}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
