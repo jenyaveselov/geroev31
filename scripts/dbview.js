@@ -1,4 +1,6 @@
 (function () {
+  var HEADCOLS = '56px minmax(0,1fr) 44px 68px 34px';
+  var HEADGAP = 4;
   var CRITS = [
     { k: 'ppm', name: '₽/метр' },
     { k: 'dist', name: 'Близость' }
@@ -606,7 +608,7 @@
     var _any = Object.keys(pinned).length > 0;
     var _hmap = hmapHtml();
     var _lvlcls = (_any ? ' on' : '');
-    return '<div class="thead">' +
+    return '<div class="thead" style="grid-template-columns:' + HEADCOLS + ';gap:' + HEADGAP + 'px">' +
       '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span>' +
       '<span class="cfilters">' +
         '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ ▾</button>' +
@@ -637,9 +639,9 @@
       parts.push('<b class="tscore' + sc + '">' + num(i._score, 1) + '</b>');
       var headTxt = parts.join(' ');
 
-      html += '<div class="' + cls + '" data-id="' + i.id + '">' +
+      html += '<div class="' + cls + '" data-id="' + i.id + '" style="grid-template-columns:' + HEADCOLS + ';gap:' + HEADGAP + 'px">' +
         '<span class="cnum"><button class="favbtn' + (favs[String(i.id)] ? ' on' : '') + '" data-fav="' + i.id + '">' +
-        starSvg(!!favs[String(i.id)]) + '</button><span class="fprice">' + pinLabel(i) + '</span></span>' +
+        starSvg(!!favs[String(i.id)]) + '<span class="fprice">' + pinLabel(i) + '</span></button></span>' +
         '<span class="caddr">' + headTxt + ' <span class="tdot">·</span> ' + i.addr + '</span>' +
         '<span class="cm2">' + hl(num(i.area, 1), aCls) + '</span>' +
         '<span class="cppm">' + hl(String(Math.round(i.ppm / 1000)), pCls) + '</span>' +
