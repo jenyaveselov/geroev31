@@ -932,7 +932,7 @@
 
   function starSvg(on) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.7l-5.9 3.08 1.13-6.58L2.45 9.54l6.6-.96z" ' +
-      'fill="' + (on ? '#ff9b1c' : 'none') + '" stroke="#12202c" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+      'fill="' + (on ? '#ffc61a' : 'none') + '" stroke="#12202c" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   }
 
   function toggleFav(id) {
@@ -943,7 +943,7 @@
     if (btn) {
       btn.classList.toggle('on', !!favs[id]);
       var svg = btn.querySelector('svg path');
-      if (svg) svg.setAttribute('fill', favs[id] ? '#ff9b1c' : 'none');
+      if (svg) svg.setAttribute('fill', favs[id] ? '#ffc61a' : 'none');
     }
   }
 
@@ -953,7 +953,7 @@
   }
 
   function pinSvg(n, sel) {
-    var fill = sel ? '#ff9f1c' : '#b6dfa0';
+    var fill = sel ? '#ffc61a' : '#b6dfa0';
     var col = '#12202c';
     return '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 28 36">' +
       '<path d="M14 1.5c6.9 0 12.5 5.4 12.5 12.1 0 8.6-9.4 17.9-12.5 20.9C10.9 31.5 1.5 22.2 1.5 13.6 1.5 6.9 7.1 1.5 14 1.5z" ' +
