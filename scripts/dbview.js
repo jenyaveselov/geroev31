@@ -1085,6 +1085,18 @@
       ypins = new ymaps.GeoObjectCollection();
       ymap.geoObjects.add(ypins);
       buildMapUi();
+      (function () {
+        var el0 = ymap.container.getElement();
+        var dx = 0, dy = 0, down = false;
+        el0.addEventListener('pointerdown', function (ev) { down = true; dx = ev.clientX; dy = ev.clientY; }, true);
+        el0.addEventListener('click', function (ev) {
+          if (!down) return;
+          down = false;
+          if (Math.abs(ev.clientX - dx) + Math.abs(ev.clientY - dy) > 12) return;
+          var id = nearestPinAt(ev.clientX, ev.clientY);
+          if (id) { ev.stopPropagation(); onPinClick(id); }
+        }, true);
+      })();
       syncPins();
       fitPins();
     });
@@ -1113,10 +1125,6 @@
       hasBalloon: false,
       hasHint: false,
       zIndex: isSel ? 900 : 100
-    });
-    pm.events.add('click', function (e) {
-      if (e && e.get) { var de = e.get('domEvent'); if (de) de.stopPropagation(); }
-      onPinClick(it.id);
     });
     return pm;
   }
