@@ -135,6 +135,47 @@ textarea{width:100%;height:150px;border:1px solid var(--line);border-radius:10px
   </div>
 </section>
 
+
+<section>
+  <h2>Шапка таблицы и колонки</h2>
+  <p class="note">Ширины пяти колонок: звезда+цена · адрес · м² · ₽/м² · близость. Можно писать px или 1fr.</p>
+  <div class="row" id="cols" style="margin:8px 0"></div>
+  <div class="row"><label class="note">Отступ между колонками, px: <input id="gap" type="number" value="4" min="0" max="20" style="width:60px;border:1px solid #e6ecf2;border-radius:6px;padding:4px 6px"></label></div>
+  <textarea id="headout" spellcheck="false" style="height:70px;margin-top:8px"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn" id="copyhead">Скопировать</button></div>
+</section>
+<script>
+var DEF = ['56px','1fr','44px','68px','34px'];
+var LAB = ['звезда+цена','адрес','м²','₽/м²','близость'];
+var colsBox = document.getElementById('cols');
+var saved = [];
+try { saved = JSON.parse(localStorage.getItem('g31_cols') || '[]'); } catch (e) { saved = []; }
+DEF.forEach(function (d, i) {
+  var inp = document.createElement('input');
+  inp.value = saved[i] || d;
+  inp.style.cssText = 'width:70px;border:1px solid #e6ecf2;border-radius:6px;padding:5px 6px;font:12px monospace';
+  inp.addEventListener('input', out);
+  var wrap = document.createElement('div');
+  wrap.innerHTML = '<div class="note">' + LAB[i] + '</div>';
+  wrap.appendChild(inp);
+  colsBox.appendChild(wrap);
+});
+function out() {
+  var vals = [].map.call(colsBox.querySelectorAll('input'), function (i) { return i.value.trim() || '1fr'; });
+  var gap = document.getElementById('gap').value || 4;
+  localStorage.setItem('g31_cols', JSON.stringify(vals));
+  document.getElementById('headout').value =
+    "var HEADCOLS = '" + vals.join(' ') + "';\nvar HEADGAP = " + gap + ";";
+}
+document.getElementById('gap').addEventListener('input', out);
+document.getElementById('copyhead').addEventListener('click', function () {
+  var ta = document.getElementById('headout');
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  if (navigator.clipboard) navigator.clipboard.writeText(ta.value).catch(function () {});
+});
+out();
+</script>
 </main>
 <script>
 var NAMES = {
