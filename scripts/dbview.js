@@ -4983,7 +4983,7 @@
 
 
 
-      var cls = 'trow' + (selected === i.id ? ' sel' : '');
+      var cls = 'trow' + (selected === i.id ? ' sel' : '') + (favs[String(i.id)] ? ' fav' : '');
 
 
 
@@ -5384,6 +5384,19 @@
 
 
     table.innerHTML = buildRows(_rows) + _more;
+
+    /* избранные: закрепляем под шапкой, друг под другом */
+    (function () {
+      var favRows = table.querySelectorAll('.trow.fav');
+      if (!favRows.length) return;
+      var headEl2 = document.getElementById('dbtablehead');
+      var headH = headEl2 ? headEl2.getBoundingClientRect().height : 44;
+      var acc = 0;
+      Array.prototype.forEach.call(favRows, function (row) {
+        row.style.top = Math.round(headH + acc) + 'px';
+        acc += row.getBoundingClientRect().height;
+      });
+    })();
 
 
 
