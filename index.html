@@ -782,7 +782,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var ROWCOLS = '56px minmax(0,1fr) 44px 68px 34px';
+
+
+
+
 
 
 
@@ -790,7 +798,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var HEADORDER = ['hmap', 'price', 'area', 'ppm', 'walk'];
+
+
+
+
 
 
 
@@ -798,7 +814,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var HEADHEIGHT = 42;
+
+
+
+
 
 
 
@@ -806,7 +830,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     { k: 'ppm', name: '₽/метр' },
+
+
+
+
 
 
 
@@ -814,7 +846,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   ];
+
+
+
+
 
 
 
@@ -822,7 +862,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     { v: 0, name: 'Не важно', w: 0 },
+
+
+
+
 
 
 
@@ -830,7 +878,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     { v: 2, name: 'Существенно', w: 0.5 },
+
+
+
+
 
 
 
@@ -838,7 +894,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     { v: 4, name: 'Важно', w: 1 }
+
+
+
+
 
 
 
@@ -846,7 +910,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var DEFAULTS = { dist: 4, ppm: 2, area: 2, owner: 3 };
+
+
+
+
 
 
 
@@ -854,7 +926,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   function walkIcon() {
+
+
+
+
 
 
 
@@ -862,11 +942,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     return (window.ICONS && (window.ICONS[k] || window.ICONS.walker)) || '';
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -878,7 +974,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var k = 'slider-' + (levels.area + 1);
+
+
+
+
 
 
 
@@ -886,7 +990,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -898,7 +1014,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var k = 'slider-' + (levels.ppm + 1);
+
+
+
+
 
 
 
@@ -906,7 +1030,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -918,11 +1054,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     return (window.ICONS && window.ICONS.price) || '₽';
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -934,7 +1086,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var MAP_OFF = '<i class="off"></i>';
+
+
+
+
+
+
+
+
 
 
 
@@ -946,7 +1110,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var flt = { noFirst: true, noLast: true, remont: { none: false, cosm: false, euro: false },
+
+
+
+
 
 
 
@@ -954,7 +1126,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
               mat: { panel: false, brick: false, mono: false } };
+
+
+
+
 
 
 
@@ -962,7 +1142,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var srcFilter = { avito: false, cian: false, domclick: false, '2gis': false };
+
+
+
+
 
 
 
@@ -970,7 +1158,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var favs = {};
+
+
+
+
 
 
 
@@ -978,7 +1174,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var favOrderPending = true;
+
+
+
+
 
 
 
@@ -986,7 +1190,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var priceCap = 12;
+
+
+
+
 
 
 
@@ -994,7 +1206,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var areaMin = 40;
+
+
+
+
 
 
 
@@ -1002,7 +1222,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   try { var _pc = parseInt(localStorage.getItem('g31_pricecap'), 10); if (_pc >= 5 && _pc <= 15) priceCap = _pc; } catch (e) {}
+
+
+
+
 
 
 
@@ -1010,11 +1238,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var pinLevel = 9999;
 
 
 
+
+
+
+
   var table = document.getElementById('dbtable');
+
+
+
+
 
 
 
@@ -1026,7 +1266,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
   function loadL() {
+
+
+
+
 
 
 
@@ -1034,7 +1286,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var s = JSON.parse(localStorage.getItem('g31_levels2'));
+
+
+
+
 
 
 
@@ -1042,7 +1302,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         var cl = function (v) { v = +v || 0; return v > 4 ? 4 : (v < 0 ? 0 : v); };
+
+
+
+
 
 
 
@@ -1050,7 +1318,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       }
+
+
+
+
 
 
 
@@ -1058,7 +1334,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     return Object.assign({}, DEFAULTS);
+
+
+
+
 
 
 
@@ -1066,7 +1350,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   function saveL() { try { localStorage.setItem('g31_levels2', JSON.stringify(levels)); } catch (e) {} }
+
+
+
+
 
 
 
@@ -1078,7 +1370,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
   function percentile(items, get, higher) {
+
+
+
+
 
 
 
@@ -1086,7 +1390,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var n = vals.length;
+
+
+
+
 
 
 
@@ -1094,7 +1406,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var lo = 0, hi = n;
+
+
+
+
 
 
 
@@ -1102,7 +1422,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var p = n <= 1 ? 0.5 : lo / (n - 1);
+
+
+
+
 
 
 
@@ -1110,11 +1438,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     };
 
 
 
+
+
+
+
   }
+
+
+
+
 
 
 
@@ -1122,7 +1462,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (!i.first_seen) return 0;
+
+
+
+
 
 
 
@@ -1130,7 +1478,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
 
 
 
@@ -1138,7 +1494,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var h = i.price_history || [];
+
+
+
+
 
 
 
@@ -1146,7 +1510,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var prev = Math.max.apply(null, h.slice(0, -1).map(function (x) { return x.p; }));
+
+
+
+
 
 
 
@@ -1154,7 +1526,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
 
 
 
@@ -1162,11 +1542,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   function floorNum(i) { return parseInt(i.floor, 10) || 0; }
 
 
 
+
+
+
+
   function num(v, d) { return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toString().replace('.', ','); }
+
+
+
+
 
 
 
@@ -1178,7 +1570,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
   function ranked(items) {
+
+
+
+
 
 
 
@@ -1186,7 +1590,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (!act.length) return [];
+
+
+
+
 
 
 
@@ -1194,7 +1606,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var pPpm = percentile(act, function (i) { return i.ppm; }, false);
+
+
+
+
 
 
 
@@ -1202,7 +1622,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var pArea = percentile(act, function (i) { return i.area; }, true);
+
+
+
+
 
 
 
@@ -1210,7 +1638,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       i._score = 100 * (wOf('dist') * pDist(i.dist) + wOf('ppm') * pPpm(i.ppm) + wOf('area') * pArea(i.area)) / sum;
+
+
+
+
 
 
 
@@ -1218,7 +1654,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     act.sort(function (a, b) { return b._score - a._score; });
+
+
+
+
 
 
 
@@ -1226,11 +1670,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     return act;
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1242,7 +1702,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (flt.noFirst && floorNum(i) === 1) return false;
+
+
+
+
 
 
 
@@ -1250,7 +1718,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var y = parseInt(i.year, 10) || 0;
+
+
+
+
 
 
 
@@ -1258,7 +1734,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (anyY && y) {
+
+
+
+
 
 
 
@@ -1266,7 +1750,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
                 (flt.year.mid && y >= 2000 && y <= 2011) ||
+
+
+
+
 
 
 
@@ -1274,11 +1766,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (!okY) return false;
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -1286,7 +1790,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var anyM = flt.mat.panel || flt.mat.brick || flt.mat.mono;
+
+
+
+
 
 
 
@@ -1294,7 +1806,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var okM = (flt.mat.panel && mt.indexOf('панел') === 0) ||
+
+
+
+
 
 
 
@@ -1302,7 +1822,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
                 (flt.mat.mono && mt.indexOf('монол') === 0);
+
+
+
+
 
 
 
@@ -1310,7 +1838,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -1318,7 +1854,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var anyR = flt.remont.none || flt.remont.cosm || flt.remont.euro;
+
+
+
+
 
 
 
@@ -1326,7 +1870,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var ok = false;
+
+
+
+
 
 
 
@@ -1334,7 +1886,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (flt.remont.cosm && rl === 1) ok = true;
+
+
+
+
 
 
 
@@ -1342,7 +1902,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (!ok) return false;
+
+
+
+
 
 
 
@@ -1350,11 +1918,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     return true;
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1366,7 +1950,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (i.status === 'gone') return '<span class="dbadge gone">Снято с публикации</span>';
+
+
+
+
 
 
 
@@ -1374,7 +1966,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (age <= 7) out += '<span class="dbadge new">Новое</span>';
+
+
+
+
 
 
 
@@ -1382,7 +1982,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (i.owner) out += '<span class="dbadge ownflag">Собственник</span>';
+
+
+
+
 
 
 
@@ -1390,7 +1998,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     else if (i.src === 'manual') out += '<span class="dbadge own">вручную</span>';
+
+
+
+
 
 
 
@@ -1398,7 +2014,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (d > 0) out += '<span class="dbadge drop">−' + Math.round(d / 1000) + '</span>';
+
+
+
+
 
 
 
@@ -1406,7 +2030,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1418,7 +2054,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (window.__medPpm) return window.__medPpm;
+
+
+
+
 
 
 
@@ -1426,7 +2070,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     window.__medPpm = v[Math.floor(v.length / 2)] || 0;
+
+
+
+
 
 
 
@@ -1434,7 +2086,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1446,7 +2110,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var pros = [], cons = [], m = medianPpm();
+
+
+
+
 
 
 
@@ -1454,7 +2126,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     else if (i.dist <= 1500) pros.push('в пешей доступности');
+
+
+
+
 
 
 
@@ -1466,7 +2146,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     if (i.ppm < m * 0.9) pros.push('метр дешевле среднего');
+
+
+
+
 
 
 
@@ -1478,7 +2170,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     if (i.area >= 55) pros.push('много места');
+
+
+
+
 
 
 
@@ -1490,7 +2194,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     var f = floorNum(i), ft = floorsTotal(i);
+
+
+
+
 
 
 
@@ -1498,7 +2214,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     else if (ft && f === ft) cons.push('последний этаж');
+
+
+
+
 
 
 
@@ -1510,11 +2234,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     var rl = i.remont_level;
 
 
 
+
+
+
+
     if (rl >= 2) pros.push('хорошая отделка');
+
+
+
+
 
 
 
@@ -1526,7 +2266,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     if (i.year && +i.year >= 2015) pros.push('новый дом');
+
+
+
+
 
 
 
@@ -1538,7 +2290,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     var d = dropOf(i);
+
+
+
+
 
 
 
@@ -1550,7 +2314,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     if (!i.photos || !i.photos.length) cons.push('нет фотографий');
+
+
+
+
 
 
 
@@ -1558,7 +2334,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1570,11 +2358,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     return cls ? '<span class="hl ' + cls + '">' + text + '</span>' : text;
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1586,7 +2390,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var title = (i.rooms ? i.rooms + '-комната, ' : 'Студия, ') + num(i.area, 1) + ' м²';
+
+
+
+
 
 
 
@@ -1594,11 +2406,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var pc = prosCons(i);
 
 
 
+
+
+
+
     var rank = parseInt(i._rank, 10) || 999;
+
+
+
+
 
 
 
@@ -1610,7 +2434,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     var _m = medianPpm();
+
+
+
+
 
 
 
@@ -1618,7 +2454,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var pCls = i.ppm < _m * 0.9 ? 'g' : (i.ppm > _m * 1.15 ? 'y' : '');
+
+
+
+
 
 
 
@@ -1626,7 +2470,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var areaTxt = hl(num(i.area, 1) + ' м²', aCls);
+
+
+
+
 
 
 
@@ -1634,7 +2486,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (photos.length) {
+
+
+
+
 
 
 
@@ -1642,7 +2502,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       photos.forEach(function (p, k) {
+
+
+
+
 
 
 
@@ -1650,7 +2518,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       });
+
+
+
+
 
 
 
@@ -1658,7 +2534,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -1666,7 +2550,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '<div class="headrow"><div class="headtext">' +
+
+
+
+
 
 
 
@@ -1674,7 +2566,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '<p class="addr">' + i.addr + '</p>' +
+
+
+
+
 
 
 
@@ -1682,7 +2582,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '<p class="meta">' + (i.floor ? i.floor + ' этаж · ' : '') + hl(i.walk + ' мин пешком', dCls) + ' · ' + hl(i.dist + ' м', dCls) +
+
+
+
+
 
 
 
@@ -1690,7 +2598,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '</div>' +
+
+
+
+
 
 
 
@@ -1698,7 +2614,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '<div class="scorebox' + boxCls + '"><span class="sbl">Оценка</span><span class="sbv">' + num(i._score || 0, 1) + '</span></div>' +
+
+
+
+
 
 
 
@@ -1706,7 +2630,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       (typeof i.remont_level === 'number'
+
+
+
+
 
 
 
@@ -1714,7 +2646,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         : '') +
+
+
+
+
 
 
 
@@ -1722,7 +2662,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(', ') + '.</p>' : '') +
+
+
+
+
 
 
 
@@ -1730,11 +2678,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     return h;
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1750,7 +2714,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
   function openPhoto(list, idx) {
+
+
+
+
 
 
 
@@ -1758,7 +2734,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var im = document.getElementById('pviewImg');
+
+
+
+
 
 
 
@@ -1766,7 +2750,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     pvList = list || [];
+
+
+
+
 
 
 
@@ -1774,7 +2766,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     im.src = pvList[pvIdx] || '';
+
+
+
+
 
 
 
@@ -1782,11 +2782,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     try { history.pushState({ pv: 1 }, ''); } catch (e) {}
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1798,7 +2814,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var v = document.getElementById('pview');
+
+
+
+
 
 
 
@@ -1806,7 +2830,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1818,7 +2854,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (!pvList.length) return;
+
+
+
+
 
 
 
@@ -1826,7 +2870,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var im = document.getElementById('pviewImg');
+
+
+
+
 
 
 
@@ -1834,7 +2886,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1846,7 +2910,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var out = [{ src: i.src || '2gis', url: i.url || '' }];
+
+
+
+
 
 
 
@@ -1854,7 +2926,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     db.items.forEach(function (x) {
+
+
+
+
 
 
 
@@ -1862,7 +2942,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var sameDup = x.dup && String(x.dup) === String(i.id);
+
+
+
+
 
 
 
@@ -1870,7 +2958,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var sameFlat = a1 && a2 === a1 && Math.abs((x.area || 0) - (i.area || 0)) < 0.3;
+
+
+
+
 
 
 
@@ -1878,7 +2974,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -1886,7 +2990,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     return out.filter(function (s) {
+
+
+
+
 
 
 
@@ -1894,7 +3006,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (seen[k]) return false;
+
+
+
+
 
 
 
@@ -1902,7 +3022,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       return true;
+
+
+
+
 
 
 
@@ -1910,7 +3038,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1926,7 +3066,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
   function srcLinks(i) {
+
+
+
+
 
 
 
@@ -1934,7 +3086,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     sourcesOf(i).forEach(function (s) {
+
+
+
+
 
 
 
@@ -1942,7 +3102,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (seen[key]) return;
+
+
+
+
 
 
 
@@ -1950,7 +3118,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       out += '<a class="go" href="' + (s.url || '#') + '" target="_blank" rel="noopener">' +
+
+
+
+
 
 
 
@@ -1958,7 +3134,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -1966,7 +3150,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -1978,7 +3174,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (!Object.keys(favs).length) return list;
+
+
+
+
 
 
 
@@ -1986,7 +3190,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     list.forEach(function (i) { (favs[String(i.id)] ? fav : rest).push(i); });
+
+
+
+
 
 
 
@@ -1994,7 +3206,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2006,7 +3230,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var list = ranked(db.items);
+
+
+
+
 
 
 
@@ -2014,11 +3246,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       list = list.filter(function (i) { return !!i.owner; });
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -2026,7 +3270,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (areaMin) list = list.filter(function (i) { return (i.area || 0) >= areaMin; });
+
+
+
+
 
 
 
@@ -2034,11 +3286,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (anySrc) {
 
 
 
+
+
+
+
       list = list.filter(function (i) {
+
+
+
+
 
 
 
@@ -2046,11 +3310,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       });
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -2058,7 +3334,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       list = list.filter(function (i) {
+
+
+
+
 
 
 
@@ -2066,7 +3350,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         return (fstate.new && a <= 7) || (fstate.old && a > 60);
+
+
+
+
 
 
 
@@ -2074,7 +3366,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -2082,7 +3382,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var isTop = function (it) {
+
+
+
+
 
 
 
@@ -2090,7 +3398,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       return !!favs[k] || promoted.indexOf(k) >= 0;
+
+
+
+
 
 
 
@@ -2098,7 +3414,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var extraTop = db.items.filter(function (i) { return isTop(i) && list.indexOf(i) < 0; });
+
+
+
+
 
 
 
@@ -2106,7 +3430,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var restIn = list.filter(function (i) { return !isTop(i); });
+
+
+
+
 
 
 
@@ -2114,7 +3446,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2126,7 +3470,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     pinned = {};
+
+
+
+
 
 
 
@@ -2134,7 +3486,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var n = pinLevel >= 9999 ? list.length : pinLevel;
+
+
+
+
 
 
 
@@ -2142,7 +3502,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
 
 
 
@@ -2150,11 +3518,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     return 'от ' + areaMin + ' м²';
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2166,7 +3550,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var old = document.querySelector('.pcmenu');
+
+
+
+
 
 
 
@@ -2174,11 +3566,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var menu = document.createElement('div');
 
 
 
+
+
+
+
     menu.className = 'pcmenu amenu';
+
+
+
+
 
 
 
@@ -2190,7 +3594,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     var wrap = document.createElement('div');
+
+
+
+
 
 
 
@@ -2198,7 +3614,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var track = document.createElement('div');
+
+
+
+
 
 
 
@@ -2206,7 +3630,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var knob = document.createElement('div');
+
+
+
+
 
 
 
@@ -2214,7 +3646,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var labels = document.createElement('div');
+
+
+
+
 
 
 
@@ -2226,7 +3666,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     wrap.appendChild(track);
+
+
+
+
 
 
 
@@ -2234,7 +3686,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     for (var v = AREA_MAX; v >= AREA_MIN; v -= AREA_STEP) {
+
+
+
+
 
 
 
@@ -2242,7 +3702,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       sp.textContent = String(v);
+
+
+
+
 
 
 
@@ -2250,7 +3718,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       wrap.appendChild(sp);
+
+
+
+
 
 
 
@@ -2258,7 +3734,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     menu.appendChild(wrap);
+
+
+
+
+
+
+
+
 
 
 
@@ -2274,7 +3762,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     function paint(v) {
+
+
+
+
 
 
 
@@ -2282,7 +3782,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }
+
+
+
+
+
+
+
+
 
 
 
@@ -2294,7 +3806,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var r = wrap.getBoundingClientRect();
+
+
+
+
 
 
 
@@ -2302,7 +3822,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       p = Math.max(0, Math.min(1, p));
+
+
+
+
 
 
 
@@ -2310,7 +3838,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       v = Math.round(v / AREA_STEP) * AREA_STEP;
+
+
+
+
 
 
 
@@ -2318,7 +3854,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }
+
+
+
+
+
+
+
+
 
 
 
@@ -2330,7 +3878,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var v = fromY(y);
+
+
+
+
 
 
 
@@ -2338,7 +3894,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       areaMin = v;
+
+
+
+
 
 
 
@@ -2346,7 +3910,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       try { localStorage.setItem('g31_areamin', String(v)); } catch (e) {}
+
+
+
+
 
 
 
@@ -2354,7 +3926,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       tmr = setTimeout(function () { render(); }, 110);
+
+
+
+
 
 
 
@@ -2366,7 +3946,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     wrap.addEventListener('pointerdown', function (ev) {
+
+
+
+
 
 
 
@@ -2374,7 +3966,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       drag = true;
+
+
+
+
 
 
 
@@ -2382,11 +3982,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       apply(ev.clientY);
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -2394,7 +4006,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     wrap.addEventListener('pointerup', function () {
+
+
+
+
 
 
 
@@ -2402,7 +4022,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       drag = false;
+
+
+
+
 
 
 
@@ -2410,7 +4038,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       suppressAutoSelect = true;
+
+
+
+
 
 
 
@@ -2418,11 +4054,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
 
 
 
+
+
+
+
     wrap.addEventListener('pointercancel', function () { drag = false; });
+
+
+
+
+
+
+
+
 
 
 
@@ -2438,7 +4090,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     document.body.appendChild(menu);
+
+
+
+
 
 
 
@@ -2446,7 +4110,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     menu.style.top = Math.round(r.bottom - 1) + 'px';
+
+
+
+
 
 
 
@@ -2454,7 +4126,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     setTimeout(function () {
+
+
+
+
 
 
 
@@ -2462,7 +4142,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         if (!menu.contains(ev.target)) { menu.remove(); document.removeEventListener('click', close); }
+
+
+
+
 
 
 
@@ -2470,11 +4158,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }, 0);
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2486,7 +4190,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var old = document.querySelector('.pcmenu');
+
+
+
+
 
 
 
@@ -2494,7 +4206,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var menu = document.createElement('div');
+
+
+
+
 
 
 
@@ -2502,7 +4222,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     menu.__for = btn;
+
+
+
+
 
 
 
@@ -2510,7 +4238,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       (function (val) {
+
+
+
+
 
 
 
@@ -2518,7 +4254,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         b.textContent = val + ' млн ₽';
+
+
+
+
 
 
 
@@ -2526,7 +4270,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         b.addEventListener('click', function (ev) {
+
+
+
+
 
 
 
@@ -2534,7 +4286,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
           priceCap = val;
+
+
+
+
 
 
 
@@ -2542,7 +4302,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
           menu.remove();
+
+
+
+
 
 
 
@@ -2550,7 +4318,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         });
+
+
+
+
 
 
 
@@ -2558,7 +4334,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       })(v);
+
+
+
+
 
 
 
@@ -2566,7 +4350,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     document.body.appendChild(menu);
+
+
+
+
 
 
 
@@ -2574,7 +4366,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     menu.style.top = Math.round(r.bottom + 6) + 'px';
+
+
+
+
 
 
 
@@ -2582,7 +4382,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     setTimeout(function () {
+
+
+
+
 
 
 
@@ -2590,7 +4398,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         if (!menu.contains(ev.target)) { menu.remove(); document.removeEventListener('click', close); }
+
+
+
+
 
 
 
@@ -2598,11 +4414,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }, 0);
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2614,7 +4446,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     shown = 60;
+
+
+
+
 
 
 
@@ -2622,7 +4462,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     suppressAutoSelect = true;
+
+
+
+
 
 
 
@@ -2630,7 +4478,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     render();
+
+
+
+
 
 
 
@@ -2638,7 +4494,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2650,7 +4518,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var ic = (window.ICONS && window.ICONS.minimap) || '';
+
+
+
+
 
 
 
@@ -2658,7 +4534,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var _pi = pinLevels.indexOf(pinLevel);
+
+
+
+
 
 
 
@@ -2666,7 +4550,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var n = _pi;
+
+
+
+
 
 
 
@@ -2674,7 +4566,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       'M5 7.5 11 9.5 11 24.5 5 22.5Z',
+
+
+
+
 
 
 
@@ -2682,7 +4582,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       'M21 7.5 27 9.5 27 24.5 21 22.5Z'
+
+
+
+
 
 
 
@@ -2690,7 +4598,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var fill = '';
+
+
+
+
 
 
 
@@ -2698,11 +4614,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     return ic.replace(/<svg([^>]*)>/, '<svg$1>' + fill);
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2714,7 +4646,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var ph = (i.photos || []);
+
+
+
+
 
 
 
@@ -2722,7 +4662,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var h = '<div class="phblock"><div class="cthumbs">';
+
+
+
+
 
 
 
@@ -2730,7 +4678,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       h += '<img src="' + p + '" data-k="' + k + '" class="' + (k === 0 ? "on" : "") + '">';
+
+
+
+
 
 
 
@@ -2738,11 +4694,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     return h + "</div></div>";
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2754,7 +4726,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var hist = i.price_history || [];
+
+
+
+
 
 
 
@@ -2762,7 +4742,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var pts = hist.map(function (x) { return x.p / 1e6; });
+
+
+
+
 
 
 
@@ -2770,7 +4758,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var span = (max - min) || 0.001;
+
+
+
+
 
 
 
@@ -2778,7 +4774,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var coords = pts.map(function (v, k) {
+
+
+
+
 
 
 
@@ -2786,7 +4790,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var y = H - ((v - min) / span) * (H - 6) - 3;
+
+
+
+
 
 
 
@@ -2794,7 +4806,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }).join(' ');
+
+
+
+
 
 
 
@@ -2802,7 +4822,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var diff = last - first;
+
+
+
+
 
 
 
@@ -2810,7 +4838,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var arrow = diff < 0 ? '↓' : (diff > 0 ? '↑' : '=');
+
+
+
+
 
 
 
@@ -2818,7 +4854,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '<div class="pchead">История цены: ' + num(first, 2) + ' → ' + num(last, 2) + ' млн ' +
+
+
+
+
 
 
 
@@ -2826,7 +4870,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
+
+
+
+
 
 
 
@@ -2834,7 +4886,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       'stroke-linejoin="round" stroke-linecap="round"/></svg>' +
+
+
+
+
 
 
 
@@ -2842,11 +4902,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '</div>';
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -2858,7 +4934,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var pc = prosCons(i);
+
+
+
+
 
 
 
@@ -2866,7 +4950,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var pCls = i.ppm < _m * 0.9 ? "g" : (i.ppm > _m * 1.15 ? "y" : "");
+
+
+
+
 
 
 
@@ -2874,7 +4966,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var repair = typeof i.remont_level === "number"
+
+
+
+
 
 
 
@@ -2882,7 +4982,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       : "";
+
+
+
+
 
 
 
@@ -2890,7 +4998,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var h = '<div class="dblock">';
+
+
+
+
 
 
 
@@ -2898,7 +5014,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       h += '<div class="cthumbs dthumbs">' + ph.map(function (p, k) {
+
+
+
+
 
 
 
@@ -2906,7 +5030,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       }).join("") + "</div>";
+
+
+
+
 
 
 
@@ -2914,7 +5046,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     h += '<div class="dhead">' +
+
+
+
+
 
 
 
@@ -2922,7 +5062,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
           hl(Math.round(i.ppm / 1000) + " тыс. ₽/м²", pCls) + "</span></div>" +
+
+
+
+
 
 
 
@@ -2930,7 +5078,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '<p class="meta">' + (i.floor ? (i.floors_total ? i.floor + " этаж из " + i.floors_total + " · " : i.floor + " этаж · ") : "") +
+
+
+
+
 
 
 
@@ -2938,7 +5094,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         (i.year && i.material ? " · " : "") +
+
+
+
+
 
 
 
@@ -2946,7 +5110,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         hl(i.walk + " мин пешком", dCls) + " · " + hl(i.dist + " м", dCls) + "</p>" +
+
+
+
+
 
 
 
@@ -2954,7 +5126,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       (repair ? '<span class="tag">' + repair + "</span>" : "") +
+
+
+
+
 
 
 
@@ -2962,7 +5142,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '<div class="dtext">' +
+
+
+
+
 
 
 
@@ -2970,7 +5158,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         (pc.cons.length ? '<p class="why"><b>Минусы:</b> ' + pc.cons.join(", ") + ".</p>" : "") +
+
+
+
+
 
 
 
@@ -2978,7 +5174,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       priceChart(i) +
+
+
+
+
 
 
 
@@ -2986,7 +5190,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       "</div>";
+
+
+
+
 
 
 
@@ -2994,7 +5206,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3006,7 +5230,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var el = table.querySelector('.trow[data-id="' + idS + '"]');
+
+
+
+
 
 
 
@@ -3014,7 +5246,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var lst = currentList();
+
+
+
+
 
 
 
@@ -3022,7 +5262,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       for (var q = 0; q < lst.length; q++) if (String(lst[q].id) === String(idS)) { idx = q; break; }
+
+
+
+
 
 
 
@@ -3030,7 +5278,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -3038,7 +5294,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var head = document.getElementById('dbtablehead');
+
+
+
+
 
 
 
@@ -3046,7 +5310,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var delta = el.getBoundingClientRect().top - target - 2;
+
+
+
+
 
 
 
@@ -3054,7 +5326,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3066,7 +5350,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (!ymap || !i || !i.lat || !i.lon) return;
+
+
+
+
 
 
 
@@ -3074,6 +5366,10 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
 
 
@@ -3082,7 +5378,24 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
+  function onPinClick(id) {
+    var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+    if (it) select(it, true);
+  }
+
   function select(i, fromPin) {
+
+
+
+
 
 
 
@@ -3090,7 +5403,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var idS = String(i.id);
+
+
+
+
 
 
 
@@ -3098,7 +5419,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       selected = i.id;
+
+
+
+
 
 
 
@@ -3106,7 +5435,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       render();
+
+
+
+
 
 
 
@@ -3114,7 +5451,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (document.body.classList.contains('mapfs')) showSheet(i);
+
+
+
+
 
 
 
@@ -3122,11 +5467,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       return;
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -3134,7 +5491,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var top0 = before ? before.getBoundingClientRect().top : null;
+
+
+
+
 
 
 
@@ -3142,7 +5507,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var below = false;
+
+
+
+
 
 
 
@@ -3150,11 +5523,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       below = !!(prev.compareDocumentPosition(before) & 4);
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -3162,7 +5547,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     render();
+
+
+
+
 
 
 
@@ -3170,7 +5563,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (below) { syncPins(); return; }
+
+
+
+
 
 
 
@@ -3178,7 +5579,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var after = table.querySelector('.trow[data-id="' + idS + '"]');
+
+
+
+
 
 
 
@@ -3186,7 +5595,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         var dy = after.getBoundingClientRect().top - top0;
+
+
+
+
 
 
 
@@ -3194,7 +5611,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       }
+
+
+
+
 
 
 
@@ -3202,11 +5627,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     syncPins();
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3215,27 +5656,52 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
   function buildHead() {
+
     var _any = Object.keys(pinned).length > 0;
+
     var _hmap = hmapHtml();
+
     var _lvlcls = (_any ? ' on' : '');
+
     var parts = {
+
       hmap: '<button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button>',
+
       price: '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ ▾</button>',
+
       area: '<button id="areaBtn" class="pcapbtn">' + areaLabel() + ' ▾</button>',
+
       ppm: '<button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' +
+
         fractionIcon() + '</button><span class="hlabel">₽/м²</span>',
+
       walk: '<button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button>'
+
     };
+
     var order = (typeof HEADORDER !== 'undefined' ? HEADORDER : ['hmap', 'price', 'area', 'ppm', 'walk'])
+
       .filter(function (k) { return parts[k]; });
+
     return '<div class="thead">' + order.map(function (k, idx) {
+
       var off = (typeof HEADOFFSETS !== 'undefined' && (HEADOFFSETS[k] || HEADOFFSETS[idx])) || 0;
+
       return '<span class="hcell hc-' + k + '"' + (off ? ' style="transform:translateX(' + off + 'px)"' : '') +
+
         '>' + parts[k] + '</span>';
+
     }).join('') + '</div>';
+
   }
 
+
+
   function buildRows(list) {
+
+
+
+
 
 
 
@@ -3243,7 +5709,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     list.forEach(function (i, k) {
+
+
+
+
 
 
 
@@ -3251,7 +5725,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var cls = 'trow' + (selected === i.id ? ' sel' : '');
+
+
+
+
 
 
 
@@ -3259,7 +5741,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var sc = '';
+
+
+
+
 
 
 
@@ -3267,7 +5757,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var aCls = i.area >= 55 ? 'g' : (i.area < 42 ? 'y' : '');
+
+
+
+
 
 
 
@@ -3275,7 +5773,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var wCls = i.walk <= 12 ? 'g' : (i.walk >= 30 ? 'y' : '');
+
+
+
+
 
 
 
@@ -3283,7 +5789,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var bd = badges(i);
+
+
+
+
 
 
 
@@ -3291,7 +5805,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       parts.push('<b class="tscore' + sc + '">' + num(i._score, 1) + '</b>');
+
+
+
+
 
 
 
@@ -3303,7 +5825,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
       html += '<div class="' + cls + '" data-id="' + i.id + '" style="grid-template-columns:' + ROWCOLS + ';gap:4px">' +
+
+
+
+
 
 
 
@@ -3311,7 +5845,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         starSvg(!!favs[String(i.id)]) + '<span class="fprice">' + pinLabel(i) + '</span></button></span>' +
+
+
+
+
 
 
 
@@ -3319,7 +5861,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         '<span class="cm2">' + hl(num(i.area, 1), aCls) + '</span>' +
+
+
+
+
 
 
 
@@ -3327,7 +5877,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         '<span class="cwalk">' + hl(String(i.walk), wCls) + '</span></div>';
+
+
+
+
 
 
 
@@ -3335,7 +5893,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -3343,7 +5909,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3355,7 +5933,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+
+
+
+
 
 
 
@@ -3363,7 +5949,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (pinned[String(id)]) {
+
+
+
+
 
 
 
@@ -3371,7 +5965,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     } else {
+
+
+
+
 
 
 
@@ -3379,7 +5981,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -3387,11 +5997,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     render();
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3403,7 +6029,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var list = currentList();
+
+
+
+
 
 
 
@@ -3411,7 +6045,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (!selected && list.length && !suppressAutoSelect) selected = list[0].id;
+
+
+
+
 
 
 
@@ -3419,7 +6061,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var _fc = document.getElementById('foundcount');
+
+
+
+
 
 
 
@@ -3427,7 +6077,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var _headEl = document.getElementById('dbtablehead');
+
+
+
+
 
 
 
@@ -3435,7 +6093,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var _rows = list.slice(0, shown);
+
+
+
+
 
 
 
@@ -3443,7 +6109,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     favOrderPending = false;
+
+
+
+
 
 
 
@@ -3451,11 +6125,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     table.innerHTML = buildRows(_rows) + _more;
 
 
 
+
+
+
+
     var mb = document.getElementById('moreBtn');
+
+
+
+
 
 
 
@@ -3467,7 +6153,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     var active = db.items.filter(function (i) { return i.status !== 'gone' && !i.dup; }).length;
+
+
+
+
 
 
 
@@ -3475,7 +6173,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var stamp = tEl ? (tEl.getAttribute('data-stamp') || '') : '';
+
+
+
+
 
 
 
@@ -3487,7 +6193,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
+
+
+
+
 
 
 
@@ -3495,7 +6213,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         if (e.target.closest('.mapbtn') || e.target.closest('.favbtn')) return;
+
+
+
+
 
 
 
@@ -3503,7 +6229,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         var it = db.items.filter(function (x) { return String(x.id) === id; })[0];
+
+
+
+
 
 
 
@@ -3511,7 +6245,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         if (String(selected) === String(it.id)) {
+
+
+
+
 
 
 
@@ -3519,7 +6261,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
           suppressAutoSelect = true;
+
+
+
+
 
 
 
@@ -3527,7 +6277,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
           syncPins();
+
+
+
+
 
 
 
@@ -3535,7 +6293,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         }
+
+
+
+
 
 
 
@@ -3543,11 +6309,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       });
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -3555,7 +6333,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       t.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -3563,7 +6349,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         openPhoto(all, parseInt(t.getAttribute('data-k'), 10) || 0);
+
+
+
+
 
 
 
@@ -3571,7 +6365,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
+
+
+
+
 
 
 
@@ -3583,11 +6389,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       b.addEventListener('click', function (e) {
 
 
 
+
+
+
+
         e.stopPropagation();
+
+
+
+
 
 
 
@@ -3595,7 +6413,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         toggleFav(b.getAttribute('data-fav'));
+
+
+
+
 
 
 
@@ -3603,7 +6429,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -3611,7 +6445,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       b.addEventListener('click', function (e) {
+
+
+
+
 
 
 
@@ -3619,7 +6461,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         togglePin(b.getAttribute('data-pin'));
+
+
+
+
 
 
 
@@ -3627,7 +6477,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
+
+
+
+
 
 
 
@@ -3639,7 +6501,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (wb) wb.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -3647,7 +6517,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       saveL();
+
+
+
+
 
 
 
@@ -3655,11 +6533,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       repinTop();
 
 
 
+
+
+
+
     });
+
+
+
+
+
+
+
+
 
 
 
@@ -3671,7 +6565,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (ab) ab.addEventListener('click', function (ev) { ev.stopPropagation(); openAreaMenu(ab); });
+
+
+
+
+
+
+
+
 
 
 
@@ -3683,7 +6589,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (ppmZone) ppmZone.addEventListener('click', function (ev) {
+
+
+
+
 
 
 
@@ -3691,7 +6605,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       levels.ppm = (levels.ppm + 1) % 5;
+
+
+
+
 
 
 
@@ -3699,7 +6621,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       buildControls();
+
+
+
+
 
 
 
@@ -3707,7 +6637,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
+
+
+
+
 
 
 
@@ -3719,7 +6661,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (pb) pb.addEventListener('click', function (ev) { ev.stopPropagation(); openPriceMenu(pb); });
+
+
+
+
+
+
+
+
 
 
 
@@ -3731,7 +6685,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (hb) hb.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -3739,7 +6701,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       pinLevel = pinLevels[(idx + 1) % pinLevels.length];
+
+
+
+
 
 
 
@@ -3747,7 +6717,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       render();
+
+
+
+
 
 
 
@@ -3755,7 +6733,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
+
+
+
+
 
 
 
@@ -3767,7 +6757,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       tr.classList.toggle('sel', tr.getAttribute('data-id') === String(selected));
+
+
+
+
 
 
 
@@ -3775,7 +6773,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3787,7 +6797,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var h = '<div class="seg">';
+
+
+
+
 
 
 
@@ -3795,7 +6813,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var on = String(it.v) === String(current) ? ' on' : '';
+
+
+
+
 
 
 
@@ -3803,7 +6829,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -3811,7 +6845,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -3823,7 +6869,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var box = document.getElementById('dbw');
+
+
+
+
 
 
 
@@ -3831,7 +6885,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     html += '<div class="dbline"><div class="dbname">Этаж</div><div class="toggles">' +
+
+
+
+
 
 
 
@@ -3839,7 +6901,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '<button type="button" class="tgl' + (flt.noLast ? ' on' : '') + '" data-t="noLast">Не последний</button></div></div>';
+
+
+
+
 
 
 
@@ -3847,7 +6917,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     html += '<div class="dbline"><div class="dbname">Ремонт</div><div class="toggles">' +
+
+
+
+
 
 
 
@@ -3855,7 +6933,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '<button type="button" class="tgl' + (flt.remont.cosm ? ' on' : '') + '" data-r="cosm">Косметический</button>' +
+
+
+
+
 
 
 
@@ -3863,7 +6949,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     html += '<div class="dbline"><div class="dbname">Год дома</div><div class="toggles">' +
+
+
+
+
 
 
 
@@ -3871,7 +6965,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '<button type="button" class="tgl' + (flt.year.mid ? ' on' : '') + '" data-y="mid">2000–2011</button>' +
+
+
+
+
 
 
 
@@ -3879,7 +6981,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     html += '<div class="dbline"><div class="dbname">Дом</div><div class="toggles">' +
+
+
+
+
 
 
 
@@ -3887,7 +6997,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '<button type="button" class="tgl' + (flt.mat.brick ? ' on' : '') + '" data-m="brick">Кирпичный</button>' +
+
+
+
+
 
 
 
@@ -3895,7 +7013,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     html += '<div class="sblock">' +
+
+
+
+
 
 
 
@@ -3903,7 +7029,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     CRITS.forEach(function (c) {
+
+
+
+
 
 
 
@@ -3911,7 +7045,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         '<input type="range" class="srng" min="0" max="4" step="1" data-k="' + c.k + '" value="' + levels[c.k] +
+
+
+
+
 
 
 
@@ -3919,11 +7061,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
 
 
 
+
+
+
+
     html += '</div>';
+
+
+
+
 
 
 
@@ -3935,7 +7089,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     var rst = box.querySelector('#dbrst');
+
+
+
+
 
 
 
@@ -3943,7 +7109,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       levels = Object.assign({}, DEFAULTS);
+
+
+
+
 
 
 
@@ -3951,7 +7125,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
               year: { old: false, mid: false, fresh: true },
+
+
+
+
 
 
 
@@ -3959,7 +7141,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       saveL();
+
+
+
+
 
 
 
@@ -3967,11 +7157,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       repinTop();
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -3979,7 +7181,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var tmr = null;
+
+
+
+
 
 
 
@@ -3987,7 +7197,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         levels[inp.getAttribute('data-k')] = parseInt(inp.value, 10) || 0;
+
+
+
+
 
 
 
@@ -3995,7 +7213,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         saveL();
+
+
+
+
 
 
 
@@ -4003,11 +7229,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         tmr = setTimeout(function () { render(); syncPins(); }, 120);
 
 
 
+
+
+
+
       });
+
+
+
+
 
 
 
@@ -4015,7 +7253,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         levels[inp.getAttribute('data-k')] = parseInt(inp.value, 10) || 0;
+
+
+
+
 
 
 
@@ -4023,7 +7269,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         selected = null;
+
+
+
+
 
 
 
@@ -4031,7 +7285,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         repinTop();
+
+
+
+
 
 
 
@@ -4039,7 +7301,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -4047,7 +7317,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       b.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -4055,7 +7333,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         flt[t] = !flt[t];
+
+
+
+
 
 
 
@@ -4063,7 +7349,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         selected = null;
+
+
+
+
 
 
 
@@ -4071,7 +7365,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         setTopPins();
+
+
+
+
 
 
 
@@ -4079,7 +7381,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         syncPins();
+
+
+
+
 
 
 
@@ -4087,7 +7397,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -4095,7 +7413,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       b.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -4103,7 +7429,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         flt.remont[r] = !flt.remont[r];
+
+
+
+
 
 
 
@@ -4111,7 +7445,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         repinTop();
+
+
+
+
 
 
 
@@ -4119,7 +7461,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -4127,7 +7477,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       b.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -4135,7 +7493,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         flt.year[k] = !flt.year[k];
+
+
+
+
 
 
 
@@ -4143,7 +7509,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         buildControls();
+
+
+
+
 
 
 
@@ -4151,11 +7525,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       });
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -4163,7 +7549,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       b.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -4171,7 +7565,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         flt.mat[k] = !flt.mat[k];
+
+
+
+
 
 
 
@@ -4179,7 +7581,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         buildControls();
+
+
+
+
 
 
 
@@ -4187,7 +7597,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       });
+
+
+
+
 
 
 
@@ -4195,7 +7613,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4207,7 +7637,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     b.addEventListener('click', function () {
+
+
+
+
 
 
 
@@ -4215,7 +7653,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (f.indexOf('src:') === 0) {
+
+
+
+
 
 
 
@@ -4223,7 +7669,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         srcFilter[s] = !srcFilter[s];
+
+
+
+
 
 
 
@@ -4231,7 +7685,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       } else {
+
+
+
+
 
 
 
@@ -4239,7 +7701,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         b.classList.toggle('on', fstate[f]);
+
+
+
+
 
 
 
@@ -4247,7 +7717,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       selected = null;
+
+
+
+
 
 
 
@@ -4255,7 +7733,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       setTopPins();
+
+
+
+
 
 
 
@@ -4263,7 +7749,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       syncPins();
+
+
+
+
 
 
 
@@ -4271,7 +7765,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   });
+
+
+
+
+
+
+
+
 
 
 
@@ -4283,7 +7789,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   if (pv) {
+
+
+
+
 
 
 
@@ -4291,7 +7805,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var px0 = 0, py0 = 0;
+
+
+
+
 
 
 
@@ -4299,7 +7821,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     pv.addEventListener('touchend', function (e) {
+
+
+
+
 
 
 
@@ -4307,7 +7837,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) shiftPhoto(dx < 0 ? 1 : -1);
+
+
+
+
 
 
 
@@ -4315,7 +7853,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     window.addEventListener('popstate', function () {
+
+
+
+
 
 
 
@@ -4323,7 +7869,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -4331,7 +7885,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (!pv.classList.contains('on')) return;
+
+
+
+
 
 
 
@@ -4339,7 +7901,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (e.key === 'ArrowLeft') shiftPhoto(-1);
+
+
+
+
 
 
 
@@ -4347,11 +7917,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4363,7 +7949,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var drawer = document.getElementById('setDrawer');
+
+
+
+
 
 
 
@@ -4371,11 +7965,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var closeSet = document.getElementById('closeSet');
 
 
 
+
+
+
+
   if (closeSet && drawer) closeSet.addEventListener('click', function () { drawer.classList.remove('on'); });
+
+
+
+
 
 
 
@@ -4387,7 +7993,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
   var dBtn = document.getElementById('dback');
+
+
+
+
 
 
 
@@ -4395,7 +8013,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   var sBtn = document.getElementById('dshare');
+
+
+
+
 
 
 
@@ -4403,7 +8029,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var data = { title: document.title, url: location.href };
+
+
+
+
 
 
 
@@ -4411,7 +8045,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     else if (navigator.clipboard) { navigator.clipboard.writeText(location.href); }
+
+
+
+
 
 
 
@@ -4423,7 +8065,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
   if (window.G31DB) db = window.G31DB;
+
+
+
+
 
 
 
@@ -4431,7 +8085,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var el = document.getElementById('g31db');
+
+
+
+
 
 
 
@@ -4439,7 +8101,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       try { db = JSON.parse(el.textContent); } catch (e) { db = null; }
+
+
+
+
 
 
 
@@ -4447,11 +8117,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
 
 
 
+
+
+
+
   var ymap = null, ypins = null, ymarks = {};
+
+
+
+
 
 
 
@@ -4463,7 +8145,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
   function starSvg(on) {
+
+
+
+
 
 
 
@@ -4471,11 +8165,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       'fill="' + (on ? '#ffd21f' : 'none') + '" stroke="#12202c" stroke-width="0.9" stroke-linejoin="round"/></svg>';
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4487,7 +8197,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     id = String(id);
+
+
+
+
 
 
 
@@ -4495,7 +8213,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (adding) { favs[id] = 1; if (promoted.indexOf(id) < 0) promoted.unshift(id); }
+
+
+
+
 
 
 
@@ -4503,7 +8229,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       delete favs[id];
+
+
+
+
 
 
 
@@ -4511,11 +8245,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (pi >= 0) promoted.splice(pi, 1);
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -4523,7 +8269,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     render(); syncPins(); return;
+
+
+
+
 
 
 
@@ -4531,7 +8285,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (btn) {
+
+
+
+
 
 
 
@@ -4539,7 +8301,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var svg = btn.querySelector('svg path');
+
+
+
+
 
 
 
@@ -4547,11 +8317,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4563,7 +8349,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (!it || !it.price) return '';
+
+
+
+
 
 
 
@@ -4571,7 +8365,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4583,7 +8389,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var fill = sel ? '#ffd21f' : '#b6dfa0';
+
+
+
+
 
 
 
@@ -4591,7 +8405,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     return '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 28 36">' +
+
+
+
+
 
 
 
@@ -4599,7 +8421,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       'fill="' + fill + '" stroke="#12202c" stroke-width="1.6"/>' +
+
+
+
+
 
 
 
@@ -4607,11 +8437,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       '</svg>';
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4623,11 +8469,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pinSvg(n, sel));
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4639,7 +8501,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var map = document.getElementById('map');
+
+
+
+
 
 
 
@@ -4647,7 +8517,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var b = document.createElement('button');
+
+
+
+
 
 
 
@@ -4655,7 +8533,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     b.className = 'fsbtn';
+
+
+
+
 
 
 
@@ -4663,7 +8549,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     b.innerHTML = '&#9974;';
+
+
+
+
 
 
 
@@ -4671,7 +8565,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     map.appendChild(b);
+
+
+
+
 
 
 
@@ -4679,7 +8581,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (e.key === 'Escape' && document.body.classList.contains('mapfs')) toggleMapFs();
+
+
+
+
 
 
 
@@ -4687,7 +8597,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4699,7 +8621,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     document.body.classList.toggle('mapfs');
+
+
+
+
 
 
 
@@ -4707,7 +8637,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var b = document.getElementById('fsBtn');
+
+
+
+
 
 
 
@@ -4715,7 +8653,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (!on) { hideSheet(); }
+
+
+
+
 
 
 
@@ -4723,7 +8669,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (on && selected != null) {
+
+
+
+
 
 
 
@@ -4731,7 +8685,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (it && it.lat && it.lon) {
+
+
+
+
 
 
 
@@ -4739,7 +8701,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
           ymap.setCenter([it.lat, it.lon], ymap.getZoom(), { duration: 200 });
+
+
+
+
 
 
 
@@ -4747,7 +8717,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         }, 120);
+
+
+
+
 
 
 
@@ -4755,11 +8733,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4771,7 +8765,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     hideSheet();
+
+
+
+
 
 
 
@@ -4779,7 +8781,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       selected = null;
+
+
+
+
 
 
 
@@ -4787,7 +8797,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       render();
+
+
+
+
 
 
 
@@ -4795,11 +8813,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4811,7 +8845,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var sh = document.getElementById('pinsheet');
+
+
+
+
 
 
 
@@ -4819,7 +8861,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       sh = document.createElement('div');
+
+
+
+
 
 
 
@@ -4827,7 +8877,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       sh.className = 'pinsheet';
+
+
+
+
 
 
 
@@ -4835,7 +8893,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }
+
+
+
+
 
 
 
@@ -4843,7 +8909,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     sh.classList.add('on');
+
+
+
+
 
 
 
@@ -4851,7 +8925,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var cl = document.getElementById('psClose');
+
+
+
+
 
 
 
@@ -4859,7 +8941,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var wrap = sh.querySelector('.dthumbs');
+
+
+
+
 
 
 
@@ -4867,7 +8957,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       wrap.addEventListener('click', function (e) {
+
+
+
+
 
 
 
@@ -4875,7 +8973,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         if (!img) return;
+
+
+
+
 
 
 
@@ -4883,7 +8989,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         var imgs = wrap.querySelectorAll('img');
+
+
+
+
 
 
 
@@ -4891,7 +9005,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         if (k < imgs.length - 1) {
+
+
+
+
 
 
 
@@ -4899,7 +9021,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         } else {
+
+
+
+
 
 
 
@@ -4907,7 +9037,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         }
+
+
+
+
 
 
 
@@ -4915,11 +9053,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     }
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4931,7 +9085,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var sh = document.getElementById('pinsheet');
+
+
+
+
 
 
 
@@ -4939,7 +9101,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -4951,7 +9125,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (!ymap) return null;
+
+
+
+
 
 
 
@@ -4959,7 +9141,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var proj = ymap.options.get('projection');
+
+
+
+
 
 
 
@@ -4967,7 +9157,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var best = null, bestD = 24;
+
+
+
+
 
 
 
@@ -4975,7 +9173,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+
+
+
+
 
 
 
@@ -4983,7 +9189,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var g2 = proj.toGlobalPixels([it.lat, it.lon], zoom);
+
+
+
+
 
 
 
@@ -4991,7 +9205,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (d < bestD) { bestD = d; best = id; }
+
+
+
+
 
 
 
@@ -4999,7 +9221,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     window.__dbgHit = (best || '-') + '|' + Math.round(bestD) + '|' + Object.keys(pinned).length;
+
+
+
+
 
 
 
@@ -5007,7 +9237,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -5019,7 +9261,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (!window.ymaps || !document.getElementById('map')) return;
+
+
+
+
 
 
 
@@ -5027,7 +9277,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var el = document.getElementById('map');
+
+
+
+
 
 
 
@@ -5035,7 +9293,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       ymap = new ymaps.Map(el, {
+
+
+
+
 
 
 
@@ -5043,7 +9309,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         zoom: 13,
+
+
+
+
 
 
 
@@ -5051,7 +9325,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         suppressMapOpenBlock: true
+
+
+
+
 
 
 
@@ -5059,7 +9341,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       ypins = new ymaps.GeoObjectCollection();
+
+
+
+
 
 
 
@@ -5067,7 +9357,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       buildMapUi();
+
+
+
+
 
 
 
@@ -5075,7 +9373,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         var el0 = ymap.container.getElement();
+
+
+
+
 
 
 
@@ -5083,7 +9389,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         el0.addEventListener('pointerdown', function (ev) { down = true; dx = ev.clientX; dy = ev.clientY; }, true);
+
+
+
+
 
 
 
@@ -5091,7 +9405,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
           if (!down) return;
+
+
+
+
 
 
 
@@ -5099,7 +9421,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
           if (Math.abs(ev.clientX - dx) + Math.abs(ev.clientY - dy) > 12) return;
+
+
+
+
 
 
 
@@ -5107,7 +9437,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
           if (id) { ev.stopPropagation(); onPinClick(id); }
+
+
+
+
 
 
 
@@ -5115,7 +9453,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       })();
+
+
+
+
 
 
 
@@ -5123,7 +9469,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       fitPins();
+
+
+
+
 
 
 
@@ -5131,7 +9485,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -5143,7 +9509,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (!ymap) return;
+
+
+
+
 
 
 
@@ -5151,7 +9525,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     Object.keys(pinned).forEach(function (id) {
+
+
+
+
 
 
 
@@ -5159,7 +9541,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (it && it.lat && it.lon) pts.push([it.lat, it.lon]);
+
+
+
+
 
 
 
@@ -5167,7 +9557,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (!pts.length) { ymap.setCenter(YCENTER, 13); return; }
+
+
+
+
 
 
 
@@ -5175,7 +9573,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var lats = pts.map(function (p) { return p[0]; }), lons = pts.map(function (p) { return p[1]; });
+
+
+
+
 
 
 
@@ -5183,11 +9589,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
                     [Math.max.apply(null, lats), Math.max.apply(null, lons)]], { checkZoomRange: true, zoomMargin: 24 });
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -5199,7 +9621,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     var pm = new ymaps.Placemark([it.lat, it.lon], { dbid: String(it.id) }, {
+
+
+
+
 
 
 
@@ -5207,7 +9637,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       iconImageHref: pinHref(pinLabel(it), isSel),
+
+
+
+
 
 
 
@@ -5215,7 +9653,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       iconImageOffset: [-17, -44],
+
+
+
+
 
 
 
@@ -5223,7 +9669,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       hasHint: false,
+
+
+
+
 
 
 
@@ -5231,7 +9685,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     });
+
+
+
+
 
 
 
@@ -5239,7 +9701,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -5251,7 +9725,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     if (!ymap || !ypins) return;
+
+
+
+
 
 
 
@@ -5259,7 +9741,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     Object.keys(pinned).forEach(function (id) { want[id] = 1; });
+
+
+
+
 
 
 
@@ -5271,7 +9761,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
     Object.keys(ymarks).forEach(function (id) {
+
+
+
+
 
 
 
@@ -5279,7 +9781,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         ypins.remove(ymarks[id]);
+
+
+
+
 
 
 
@@ -5287,11 +9797,27 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       }
 
 
 
+
+
+
+
     });
+
+
+
+
+
+
+
+
 
 
 
@@ -5303,7 +9829,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+
+
+
+
 
 
 
@@ -5311,7 +9845,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var isSel = String(selected) === String(id);
+
+
+
+
 
 
 
@@ -5319,7 +9861,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       if (cur) {
+
+
+
+
 
 
 
@@ -5327,7 +9877,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         delete ymarks[id];
+
+
+
+
 
 
 
@@ -5335,7 +9893,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       var pm = makePlacemark(it, isSel);
+
+
+
+
 
 
 
@@ -5343,7 +9909,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       ypins.add(pm);
+
+
+
+
 
 
 
@@ -5351,7 +9925,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -5363,7 +9949,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     buildControls();
+
+
+
+
 
 
 
@@ -5371,7 +9965,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     initMap();
+
+
+
+
 
 
 
@@ -5379,11 +9981,23 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     setTimeout(loadDetail, 250);
 
 
 
+
+
+
+
   }
+
+
+
+
 
 
 
@@ -5391,7 +10005,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   function loadDetail() {
+
+
+
+
 
 
 
@@ -5399,7 +10021,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     detailLoaded = true;
+
+
+
+
 
 
 
@@ -5407,7 +10037,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     fetch(_base + 'scripts/dbdetail.json', { cache: 'default' })
+
+
+
+
 
 
 
@@ -5415,7 +10053,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       .then(function (detail) {
+
+
+
+
 
 
 
@@ -5423,7 +10069,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
           var d = detail[String(it.id)];
+
+
+
+
 
 
 
@@ -5431,7 +10085,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
             if (d.photos) it.photos = d.photos;
+
+
+
+
 
 
 
@@ -5439,7 +10101,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
           }
+
+
+
+
 
 
 
@@ -5447,7 +10117,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
         render();
+
+
+
+
 
 
 
@@ -5455,7 +10133,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
       })
+
+
+
+
 
 
 
@@ -5463,7 +10149,19 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -5475,7 +10173,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     setTopPins();
+
+
+
+
 
 
 
@@ -5483,7 +10189,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
     render();
+
+
+
+
 
 
 
@@ -5495,11 +10209,31 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
 
 
+
+
+
+
+
+
+
+
   if (db) startApp();
 
 
 
+
+
+
+
 })();
+
+
+
+
+
+
+
+
 
 
 
