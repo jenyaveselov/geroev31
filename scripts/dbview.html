@@ -677,6 +677,23 @@ body.mapfs .fsbtn{top:12px;right:12px}
   text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(18,32,44,.25)}
 .pview .pnav.prev{left:14px}
 .pview .pnav.next{right:14px}
+
+/* ---------- галерея поверх всего экрана ---------- */
+#pview{position:fixed!important;inset:0!important;z-index:2147483000!important;
+  display:none;align-items:center;justify-content:center;background:transparent!important;
+  transform:none!important;filter:none!important;will-change:auto!important;pointer-events:auto}
+#pview.on{display:flex!important}
+#pview img{max-width:96vw!important;max-height:92vh!important;width:auto!important;height:auto!important;
+  object-fit:contain;border-radius:10px;background:#fff;
+  box-shadow:0 18px 60px rgba(18,32,44,.45),0 0 0 1px rgba(18,32,44,.08)}
+#pview .pclose{position:fixed;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:0;
+  background:#fff;color:#12202c;font:22px/42px "Segoe UI",Arial;text-align:center;cursor:pointer;
+  box-shadow:0 6px 20px rgba(18,32,44,.28);z-index:2}
+#pview .pnav{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
+  border:0;background:#fff;color:#12202c;font:24px/46px "Segoe UI",Arial;text-align:center;cursor:pointer;
+  box-shadow:0 6px 20px rgba(18,32,44,.28);z-index:2}
+#pview .pnav.prev{left:16px}
+#pview .pnav.next{right:16px}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
