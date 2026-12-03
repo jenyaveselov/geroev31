@@ -697,6 +697,24 @@ body.mapfs .fsbtn{top:12px;right:12px}
   font:700 11px "Segoe UI",Arial;color:#12202c;letter-spacing:-.3px;padding-top:3px;pointer-events:none}
 .favbtn.on .fprice{color:#12202c}
 .hdrop{right:auto;left:-238px;padding-left:0}
+
+.dblist .thead,.dblist .trow{display:grid;grid-template-columns:64px minmax(0,1fr) 44px 66px 34px;
+  align-items:center;gap:4px}
+.dblist .thead{padding:6px 8px}
+.dblist .trow{padding:10px 8px}
+.dblist .cnum,.dblist .cm2,.dblist .cppm,.dblist .cwalk,.dblist .cmln{width:auto;flex:none}
+.dblist .cfilters{display:flex;align-items:center;gap:8px;min-width:0}
+.dblist .pcapbtn{position:static;transform:none;background:none;border:0;padding:0;
+  font:600 11.5px "Segoe UI",Arial;color:#12202c;white-space:nowrap;cursor:pointer}
+.dblist .cppm{display:flex;align-items:center;gap:0;justify-content:flex-start;overflow:visible}
+.dblist .cppm .hlabel{margin-left:-14px;font-size:10px}
+.dblist .cm2.hlabel{text-align:right;padding-right:6px;font:600 12px "Segoe UI",Arial;color:#12202c}
+.dblist .cwalk{display:flex;justify-content:flex-end}
+.dblist .cnum{display:flex;align-items:center;gap:4px}
+.dblist .fprice{font:700 11px "Segoe UI",Arial;color:#12202c}
+.favbtn{width:28px;height:28px}
+.favbtn svg{width:28px;height:28px}
+.dblist .hppm,.dblist .hdrop{position:static!important;transform:none!important;display:contents}
 </style>
 <span id="dbtitle" data-stamp="03.12 04:53" hidden></span>
 
@@ -1322,27 +1340,17 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
     var _hmap = hmapHtml();
     var _lvlcls = (_any ? ' on' : '');
     return '<div class="thead">' +
-      '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span><span class="caddr"></span>' +
-      '<span class="cm2"><div class="hdrop">' +
-      '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ <span class="pchev">▾</span></button>' +
-      '<button id="areaBtn" class="pcapbtn abtn">' + areaLabel() + ' <span class="pchev">▾</span></button>' +
-      '</div></span>' +
-      '<span class="cppm"><div class="hppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' + fractionIcon() + '</button><span class="hlabel">₽/м²</span></div></span>' +
-      '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button></span></div>';
-  }
-
-  function onPinClick(id) {
-    var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
-    if (!it) return;
-    if (String(selected) === String(it.id)) {
-      selected = null;
-      suppressAutoSelect = true;
-      render();
-      syncPins();
-      if (document.body.classList.contains('mapfs')) hideSheet();
-      return;
-    }
-    select(it, true);
+      '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span>' +
+      '<span class="cfilters">' +
+        '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ ▾</button>' +
+        '<button id="areaBtn" class="pcapbtn">' + areaLabel() + ' ▾</button>' +
+      '</span>' +
+      '<span class="cm2 hlabel">м²</span>' +
+      '<span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' +
+        fractionIcon() + '</button><span class="hlabel">₽/м²</span></span>' +
+      '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' +
+        walkIcon() + '</button></span>' +
+      '</div>';
   }
 
   function buildRows(list) {
@@ -1364,7 +1372,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-03","target":{"lat":59.8589707,"lon"
 
       html += '<div class="' + cls + '" data-id="' + i.id + '">' +
         '<span class="cnum"><button class="favbtn' + (favs[String(i.id)] ? ' on' : '') + '" data-fav="' + i.id + '">' +
-        starSvg(!!favs[String(i.id)]) + '<span class="fprice">' + pinLabel(i) + '</span></button></span>' +
+        starSvg(!!favs[String(i.id)]) + '</button><span class="fprice">' + pinLabel(i) + '</span></span>' +
         '<span class="caddr">' + headTxt + ' <span class="tdot">·</span> ' + i.addr + '</span>' +
         '<span class="cm2">' + hl(num(i.area, 1), aCls) + '</span>' +
         '<span class="cppm">' + hl(String(Math.round(i.ppm / 1000)), pCls) + '</span>' +
