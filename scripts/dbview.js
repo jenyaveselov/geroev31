@@ -42,6 +42,7 @@
   var srcFilter = { avito: false, cian: false, domclick: false, '2gis': false };
   var pinned = {};
   var favs = {};
+  var promoted = [];
   var favOrderPending = true;
   try { (JSON.parse(localStorage.getItem('g31_favs') || '[]') || []).forEach(function (id) { favs[String(id)] = 1; }); } catch (e) {}
   var priceCap = 12;
@@ -318,8 +319,14 @@
       });
     }
     list = list.filter(passes);
-    var favItems = db.items.filter(function (i) { return favs[String(i.id)] && list.indexOf(i) < 0; });
-    return favItems.concat(list);
+    var isTop = function (it) {
+      var k = String(it.id);
+      return !!favs[k] || promoted.indexOf(k) >= 0;
+    };
+    var extraTop = db.items.filter(function (i) { return isTop(i) && list.indexOf(i) < 0; });
+    var topIn = list.filter(isTop);
+    var restIn = list.filter(function (i) { return !isTop(i); });
+    return extraTop.concat(topIn).concat(restIn);
   }
 
   function setTopPins() {
@@ -922,18 +929,21 @@
 
   function starSvg(on) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.7l-5.9 3.08 1.13-6.58L2.45 9.54l6.6-.96z" ' +
-      'fill="' + (on ? '#ffc61a' : 'none') + '" stroke="#12202c" stroke-width="0.9" stroke-linejoin="round"/></svg>';
+      'fill="' + (on ? '#ffd21f' : 'none') + '" stroke="#12202c" stroke-width="0.9" stroke-linejoin="round"/></svg>';
   }
 
   function toggleFav(id) {
     id = String(id);
-    if (favs[id]) delete favs[id]; else favs[id] = 1;
+    var adding = !favs[id];
+    if (adding) { favs[id] = 1; if (promoted.indexOf(id) < 0) promoted.unshift(id); }
+    else { delete favs[id]; }
     try { localStorage.setItem('g31_favs', JSON.stringify(Object.keys(favs))); } catch (e) {}
+    if (adding) { render(); syncPins(); return; }
     var btn = document.querySelector('.favbtn[data-fav="' + id + '"]');
     if (btn) {
       btn.classList.toggle('on', !!favs[id]);
       var svg = btn.querySelector('svg path');
-      if (svg) svg.setAttribute('fill', favs[id] ? '#ffc61a' : 'none');
+      if (svg) svg.setAttribute('fill', favs[id] ? '#ffd21f' : 'none');
     }
   }
 
@@ -943,7 +953,7 @@
   }
 
   function pinSvg(n, sel) {
-    var fill = sel ? '#ffc61a' : '#b6dfa0';
+    var fill = sel ? '#ffd21f' : '#b6dfa0';
     var col = '#12202c';
     return '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 28 36">' +
       '<path d="M14 1.5c6.9 0 12.5 5.4 12.5 12.1 0 8.6-9.4 17.9-12.5 20.9C10.9 31.5 1.5 22.2 1.5 13.6 1.5 6.9 7.1 1.5 14 1.5z" ' +
