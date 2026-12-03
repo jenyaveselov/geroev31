@@ -513,17 +513,12 @@
           hl(Math.round(i.ppm / 1000) + " тыс. ₽/м²", pCls) + "</span></div>" +
       '</div>' +
       '<p class="meta">' + (i.floor ? (i.floors_total ? i.floor + " этаж из " + i.floors_total + " · " : i.floor + " этаж · ") : "") +
-      (i.year || i.material ? (i.year ? i.year + " год" : "") + (i.year && i.material ? " · " : "") + (i.material || "") + " · " : "") +
+      (i.year || i.material ? (i.year ? i.year + " года" : "") +
+        (i.year && i.material ? " · " : "") +
+        (i.material ? i.material.charAt(0).toUpperCase() + i.material.slice(1) : "") + " · " : "") +
         hl(i.walk + " мин пешком", dCls) + " · " + hl(i.dist + " м", dCls) + "</p>" +
       (i.owner ? '<span class="tag ownertag">Собственник</span> ' : "") +
       (repair ? '<span class="tag">' + repair + "</span>" : "") +
-      ((i.year || i.material)
-        ? '<div class="dhouse">' +
-          (i.year ? '<span>Год постройки: <b>' + i.year + '</b></span>' : '') +
-          (i.year && i.material ? '<span class="dsep">·</span>' : '') +
-          (i.material ? '<span>Дом: <b>' + i.material + '</b></span>' : '') +
-          '</div>'
-        : '') +
       (repair ? '' : '') +
       '<div class="dtext">' +
         (pc.pros.length ? '<p class="why"><b>Плюсы:</b> ' + pc.pros.join(", ") + ".</p>" : "") +
