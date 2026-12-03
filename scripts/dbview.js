@@ -600,27 +600,17 @@
     var _hmap = hmapHtml();
     var _lvlcls = (_any ? ' on' : '');
     return '<div class="thead">' +
-      '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span><span class="caddr"></span>' +
-      '<span class="cm2"><div class="hdrop">' +
-      '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ <span class="pchev">▾</span></button>' +
-      '<button id="areaBtn" class="pcapbtn abtn">' + areaLabel() + ' <span class="pchev">▾</span></button>' +
-      '</div></span>' +
-      '<span class="cppm"><div class="hppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' + fractionIcon() + '</button><span class="hlabel">₽/м²</span></div></span>' +
-      '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' + walkIcon() + '</button></span></div>';
-  }
-
-  function onPinClick(id) {
-    var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
-    if (!it) return;
-    if (String(selected) === String(it.id)) {
-      selected = null;
-      suppressAutoSelect = true;
-      render();
-      syncPins();
-      if (document.body.classList.contains('mapfs')) hideSheet();
-      return;
-    }
-    select(it, true);
+      '<span class="cnum"><button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button></span>' +
+      '<span class="cfilters">' +
+        '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ ▾</button>' +
+        '<button id="areaBtn" class="pcapbtn">' + areaLabel() + ' ▾</button>' +
+      '</span>' +
+      '<span class="cm2 hlabel">м²</span>' +
+      '<span class="cppm"><button id="ppmBtn" class="areabtn" aria-label="важность цены за метр">' +
+        fractionIcon() + '</button><span class="hlabel">₽/м²</span></span>' +
+      '<span class="cwalk walkh"><button id="walkBtn" class="walkbtn" aria-label="важность близости">' +
+        walkIcon() + '</button></span>' +
+      '</div>';
   }
 
   function buildRows(list) {
@@ -642,7 +632,7 @@
 
       html += '<div class="' + cls + '" data-id="' + i.id + '">' +
         '<span class="cnum"><button class="favbtn' + (favs[String(i.id)] ? ' on' : '') + '" data-fav="' + i.id + '">' +
-        starSvg(!!favs[String(i.id)]) + '<span class="fprice">' + pinLabel(i) + '</span></button></span>' +
+        starSvg(!!favs[String(i.id)]) + '</button><span class="fprice">' + pinLabel(i) + '</span></span>' +
         '<span class="caddr">' + headTxt + ' <span class="tdot">·</span> ' + i.addr + '</span>' +
         '<span class="cm2">' + hl(num(i.area, 1), aCls) + '</span>' +
         '<span class="cppm">' + hl(String(Math.round(i.ppm / 1000)), pCls) + '</span>' +
