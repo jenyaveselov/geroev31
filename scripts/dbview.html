@@ -664,6 +664,19 @@ body.mapfs .fsbtn{top:12px;right:12px}
 @media (min-width:900px){
   .dbbottom #dbtablehead{position:static!important;top:auto!important;box-shadow:none!important}
 }
+
+/* полноэкранная галерея без затемнения */
+.pview{background:transparent!important;z-index:9000!important}
+.pview img{max-width:94vw!important;max-height:92vh!important;border-radius:10px;
+  box-shadow:0 12px 44px rgba(18,32,44,.35);background:#fff}
+.pview .pclose{position:fixed;top:14px;right:14px;width:40px;height:40px;border-radius:50%;
+  border:0;background:rgba(255,255,255,.92);color:#12202c;font:20px/40px "Segoe UI",Arial;
+  text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(18,32,44,.25)}
+.pview .pnav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  border:0;background:rgba(255,255,255,.92);color:#12202c;font:20px/44px "Segoe UI",Arial;
+  text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(18,32,44,.25)}
+.pview .pnav.prev{left:14px}
+.pview .pnav.next{right:14px}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
@@ -678,7 +691,7 @@ body.mapfs .fsbtn{top:12px;right:12px}
 </div>
   <div class="dblist" id="dbtable"></div>
 </div>
-<div id="pview" class="pview"><img id="pviewImg" alt=""></div>
+<div id="pview" class="pview"><img id="pviewImg" alt=""><button class="pclose" id="pviewClose" aria-label="закрыть">&times;</button><button class="pnav prev" id="pviewPrev" aria-label="назад">&#8249;</button><button class="pnav next" id="pviewNext" aria-label="вперёд">&#8250;</button></div>
 
 <script>
 __DBJS__
