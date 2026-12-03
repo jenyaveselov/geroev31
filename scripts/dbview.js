@@ -4608,7 +4608,16 @@
 
   function onPinClick(id) {
     var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
-    if (it) select(it, true);
+    if (!it) return;
+    if (String(selected) === String(id)) {
+      selected = null;
+      suppressAutoSelect = true;
+      render();
+      syncPins();
+      if (document.body.classList.contains('mapfs')) hideSheet();
+      return;
+    }
+    select(it, true);
   }
 
   function select(i, fromPin) {
