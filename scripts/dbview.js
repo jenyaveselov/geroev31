@@ -550,6 +550,11 @@
     if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: 'smooth' });
   }
 
+  function focusOnItem(i) {
+    if (!ymap || !i || !i.lat || !i.lon) return;
+    ymap.setCenter([i.lat, i.lon], Math.max(ymap.getZoom(), 16), { duration: 400 });
+  }
+
   function select(i, fromPin) {
     if (!i) return;
     var idS = String(i.id);
@@ -571,6 +576,7 @@
     }
     selected = i.id;
     render();
+    focusOnItem(i);
     if (below) { syncPins(); return; }
     if (top0 !== null) {
       var after = table.querySelector('.trow[data-id="' + idS + '"]');
@@ -578,9 +584,6 @@
         var dy = after.getBoundingClientRect().top - top0;
         if (Math.abs(dy) > 1) window.scrollBy(0, dy);
       }
-    }
-    if (ymap && i.lat && i.lon) {
-      ymap.setCenter([i.lat, i.lon], Math.max(ymap.getZoom(), 16), { duration: 400 });
     }
     syncPins();
   }
