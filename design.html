@@ -33,6 +33,7 @@ textarea{width:100%;height:120px;border:1px solid var(--line);border-radius:10px
 #pv .hcell{display:flex;align-items:center;gap:3px}
 #pv .pcapbtn{background:none;border:0;padding:0;font:600 11.5px "Segoe UI",Arial;color:#12202c;white-space:nowrap}
 #pv .hlabel{margin-left:-13px;font:600 10px "Segoe UI",Arial;color:#12202c}
+#pv .hcell{white-space:nowrap}
 #pv svg{width:26px;height:26px;display:block}
 #pv .cnum{display:flex;align-items:center}
 
@@ -40,6 +41,7 @@ textarea{width:100%;height:120px;border:1px solid var(--line);border-radius:10px
 #pv .hmap,#pv .areabtn,#pv .walkbtn{display:flex;align-items:center}
 #pv .pcapbtn{font:600 11.5px "Segoe UI",Arial;color:#12202c;white-space:nowrap}
 #pv .hlabel{margin-left:-13px;font:600 10px "Segoe UI",Arial;color:#12202c}
+#pv .hcell{white-space:nowrap}
 #pv .cnum svg,#pv svg{display:block}
 </style></head>
 <body>
@@ -175,7 +177,7 @@ function renderPreview() {
   box.style.padding = '6px 8px';
   box.innerHTML = ST.items.map(function (it) {
     var st = 'transform:translateX(' + (it.off || 0) + 'px);min-width:' + (it.w || 'auto') + ';';
-    if (it.t === 'ppm') st += 'margin-left:auto;';
+    if (it.t === 'area') st += 'margin-left:auto;';
     return '<span class="hcell" style="' + st + '">' + cellHtml(it) + '</span>';
   }).join('');
 }
