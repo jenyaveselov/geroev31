@@ -591,15 +591,15 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .dblist .trow .cnum .favbtn{justify-content:flex-start!important;margin:0}
 
 /* подложка выпадашки цены — как у площади */
-.pcmenu{background:#fff!important;border:0!important;border-top:0!important;
+.pcmenu:not(.amenu){background:#fff!important;border:0!important;border-top:0!important;
   border-radius:0 0 10px 10px!important;box-shadow:0 10px 18px rgba(18,32,44,.14)!important;padding:6px 0!important}
-.pcmenu button{border-radius:0!important;padding:9px 14px!important;font:12px "Segoe UI",Arial!important;color:#12202c}
-.pcmenu button.on{background:#eef3f7;font-weight:600;border-radius:0!important}
+.pcmenu:not(.amenu) button{border-radius:0!important;padding:9px 14px!important;font:12px "Segoe UI",Arial!important;color:#12202c}
+.pcmenu:not(.amenu) button.on{background:#eef3f7;font-weight:600;border-radius:0!important}
 
 /* подложка цены: без обводки и тени, фон сливается с шапкой */
-.pcmenu{border:0!important;box-shadow:none!important;border-radius:0 0 10px 10px!important;
+.pcmenu:not(.amenu){border:0!important;box-shadow:none!important;border-radius:0 0 10px 10px!important;
   background:#fff!important;margin:0!important}
-.pcmenu button{border-radius:0!important}
+.pcmenu:not(.amenu) button{border-radius:0!important}
 .pcmenu:not(.amenu){margin-top:9px!important}
 
 .dblist .trow .cnum{margin-left:-5px!important;gap:5px!important;padding-left:2px}
