@@ -1,10 +1,10 @@
 (function () {
 
-  var HEADCOLS = '48px 1fr 70px 36px';
+  var HEADCOLS = '48px 1fr 40px 70px 36px';
 
   var HEADGAP = 4;
 
-  var HEADORDER = ['hmap', 'filters', 'ppm', 'walk'];
+  var HEADORDER = ['hmap', 'filters', 'area', 'ppm', 'walk'];
 
   var HEADOFFSETS = {};
 
