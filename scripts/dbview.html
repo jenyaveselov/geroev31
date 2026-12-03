@@ -630,6 +630,12 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .dblist .trow:has(+ .trow.sel){border-bottom:0!important}
 .dblist .trow.sel + .dblock + .trow{border-top:0!important;border-bottom:1px solid #f0f3f6}
 .dblist .dblock{border-bottom:0!important}
+
+/* вернуть разделители строк (в т.ч. рядом с активной карточкой) */
+.dblist .trow{border-bottom:1px solid #f0f3f6!important}
+.dblist .trow:has(+ .trow.sel){border-bottom:1px solid #f0f3f6!important}
+.dblist .trow.sel + .dblock + .trow{border-top:0!important;border-bottom:1px solid #f0f3f6!important}
+.dblist .dblock{border-bottom:0!important}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
