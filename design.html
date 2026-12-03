@@ -221,7 +221,8 @@ var HPARTS = [
 ];
 var HSTATE = null;
 try { HSTATE = JSON.parse(localStorage.getItem('g31_header') || 'null'); } catch (e) { HSTATE = null; }
-if (!HSTATE) HSTATE = { parts: HPARTS.map(function (p) { return p.id; }), widths: HPARTS.reduce(function (o, p) { o[p.id] = p.w; return o; }, {}), gap: 4, height: 42 };
+if (!HSTATE) HSTATE = { parts: HPARTS.map(function (p) { return p.id; }), widths: HPARTS.reduce(function (o, p) { o[p.id] = p.w; return o; }, {}), offsets: {}, gap: 4, height: 42 };
+if (!HSTATE.offsets) HSTATE.offsets = {};
 
 var list = document.getElementById('hlist');
 
@@ -238,11 +239,13 @@ function drawList() {
     row.innerHTML =
       '<span style="flex:1;font:600 12px Segoe UI,Arial">' + (i + 1) + '. ' + labelOf(id) + '</span>' +
       '<input data-id="' + id + '" class="w" value="' + (HSTATE.widths[id] || '1fr') + '" style="width:74px;border:1px solid #e6ecf2;border-radius:6px;padding:4px 6px;font:12px monospace">' +
+      '<input data-id="' + id + '" class="off" value="' + (HSTATE.offsets[id] || 0) + '" title="сдвиг, px" style="width:56px;border:1px solid #e6ecf2;border-radius:6px;padding:4px 6px;font:12px monospace">' +
       '<button class="btn up" style="padding:4px 9px">↑</button>' +
       '<button class="btn dn" style="padding:4px 9px">↓</button>';
     row.querySelector('.up').addEventListener('click', function () { swap(i, i - 1); });
     row.querySelector('.dn').addEventListener('click', function () { swap(i, i + 1); });
     row.querySelector('.w').addEventListener('input', function (e) { HSTATE.widths[id] = e.target.value.trim() || '1fr'; sync(); });
+    row.querySelector('.off').addEventListener('input', function (e) { HSTATE.offsets[id] = parseInt(e.target.value, 10) || 0; sync(); });
     list.appendChild(row);
   });
 }
@@ -266,7 +269,10 @@ function sync() {
   var cols = HSTATE.parts.map(function (id) { return HSTATE.widths[id] || '1fr'; }).join(' ');
   var prev = document.getElementById('hprev');
   prev.innerHTML = '<div style="display:grid;grid-template-columns:' + cols + ';gap:' + HSTATE.gap + 'px;align-items:center;min-height:' + HSTATE.height + 'px">' +
-    HSTATE.parts.map(function (id) { return '<div>' + partHtml(id) + '</div>'; }).join('') + '</div>';
+    HSTATE.parts.map(function (id) {
+      var off = HSTATE.offsets[id] || 0;
+      return '<div style="transform:translateX(' + off + 'px)">' + partHtml(id) + '</div>';
+    }).join('') + '</div>';
 
   var out = ['/* шапка таблицы */',
     "var HEADCOLS = '" + cols + "';",
