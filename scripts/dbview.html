@@ -77,7 +77,7 @@
 
 .dblist{font:11px "Segoe UI",Arial;background:#fff;width:100%}
 .dblist .thead,.dblist .trow{display:flex;align-items:center;gap:5px;padding:9px 8px;border-bottom:1px solid #f0f3f6}
-.dblist .thead{padding:6px 8px;color:#8b98a5;border-bottom:1px solid #e6ecf2;position:sticky;top:0;background:#fff;z-index:2}
+.dblist .thead{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 64px 34px;align-items:center;gap:10px;padding:6px 8px}
 .dblist .trow.top10{padding-top:14px;padding-bottom:14px}
 .dblist .trow.sel{background:#e6e9ec}
 .dblist .cnum{width:20px;font-weight:700;flex:0 0 auto}
@@ -553,8 +553,7 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .favbtn.on .fprice{color:#12202c}
 .hdrop{right:auto;left:-238px;padding-left:0}
 
-.dblist .trow{display:grid;grid-template-columns:64px minmax(0,1fr) 44px 66px 34px;
-  align-items:center;gap:4px}
+.dblist .trow{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 64px 34px;align-items:center;gap:10px;padding:10px 8px}
 .dblist .thead{padding:6px 8px}
 .dblist .trow{padding:10px 8px}
 .dblist .cnum,.dblist .cm2,.dblist .cppm,.dblist .cwalk,.dblist .cmln{width:auto;flex:none}
@@ -575,6 +574,13 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .dblist .thead .pcapbtn{position:static;transform:none;background:none;border:0;padding:0;
   font:600 11.5px "Segoe UI",Arial;color:#12202c;white-space:nowrap;cursor:pointer}
 .dblist .thead .hlabel{margin-left:-13px;font:600 10px "Segoe UI",Arial;color:#12202c}
+
+/* выравнивание ячеек на уровне сетки — не перебивается правилами содержимого */
+.dblist .trow .cm2,.dblist .trow .cppm,.dblist .trow .cwalk{justify-self:end;text-align:right}
+.dblist .trow .cnum,.dblist .trow .caddr{justify-self:start;text-align:left}
+.dblist .thead .hc-area,.dblist .thead .hc-ppm,.dblist .thead .hc-walk{justify-self:end}
+.dblist .thead .hc-hmap,.dblist .thead .hc-price{justify-self:start}
+.dblist .trow .cm2 .hl,.dblist .trow .cppm .hl,.dblist .trow .cwalk .hl{display:inline-block}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
