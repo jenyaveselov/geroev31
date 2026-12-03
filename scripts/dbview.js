@@ -5397,9 +5397,11 @@
         if (!isNaN(tp)) stickTop = tp;
       }
       var acc = stickTop;
-      Array.prototype.forEach.call(favRows, function (row) {
+      Array.prototype.forEach.call(favRows, function (row, k) {
+        row.classList.remove('fav-last');
         row.style.top = Math.round(headH + acc) + 'px';
         acc += row.getBoundingClientRect().height;
+        if (k === favRows.length - 1) row.classList.add('fav-last');
       });
     })();
 
