@@ -5805,7 +5805,7 @@
 
 
 
-    var ppmZone = document.querySelector('#dbtablehead .cppm') || document.querySelector('.thead .cppm');
+    var ppmZone = document.querySelector('#dbtablehead .hc-ppm') || document.querySelector('.thead .hc-ppm');
 
 
 
