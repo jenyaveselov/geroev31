@@ -1942,7 +1942,25 @@
 
 
 
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.id) return;
+    if (t.id === 'pviewClose') { closePhoto(); return; }
+    if (t.id === 'pviewPrev' || t.id === 'pviewNext') {
+      if (!pvList.length) return;
+      pvIdx = (pvIdx + (t.id === 'pviewNext' ? 1 : -1) + pvList.length) % pvList.length;
+      var im = document.getElementById('pviewImg');
+      if (im) im.src = pvList[pvIdx];
+    }
+  });
+
+  function ensureGalleryOnTop() {
+    var v = document.getElementById('pview');
+    if (v && v.parentElement !== document.body) document.body.appendChild(v);
+  }
+
   function openPhoto(list, idx) {
+    ensureGalleryOnTop();
 
 
 
@@ -4518,31 +4536,27 @@
 
 
 
-    var head = document.getElementById('dbtablehead');
-
-
-
-
-
-
-
-    var target = head ? head.getBoundingClientRect().bottom : 245;
-
-
-
-
-
-
-
-    var delta = el.getBoundingClientRect().top - target - 2;
-
-
-
-
-
-
-
-    if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: 'smooth' });
+    var scroller = null, walk = el.parentElement;
+    while (walk && walk !== document.body) {
+      var st = getComputedStyle(walk);
+      if (/(auto|scroll)/.test(st.overflowY) && walk.scrollHeight > walk.clientHeight + 4) { scroller = walk; break; }
+      walk = walk.parentElement;
+    }
+    if (scroller) {
+      /* десктоп: карточка прилипает к верху панели, прокрутка без анимации */
+      var boxTop = scroller.getBoundingClientRect().top;
+      var d0 = el.getBoundingClientRect().top - boxTop;
+      scroller.scrollTo({ top: scroller.scrollTop + d0, behavior: 'auto' });
+      requestAnimationFrame(function () {
+        var d1 = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+        if (Math.abs(d1) > 1) scroller.scrollTo({ top: scroller.scrollTop + d1, behavior: 'auto' });
+      });
+    } else {
+      var head = document.getElementById('dbtablehead');
+      var target = head ? head.getBoundingClientRect().bottom : 245;
+      var delta = el.getBoundingClientRect().top - target - 2;
+      if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: 'smooth' });
+    }
 
 
 
