@@ -595,6 +595,12 @@ body.mapfs .fsbtn{top:12px;right:12px}
   border-radius:0 0 10px 10px!important;box-shadow:0 10px 18px rgba(18,32,44,.14)!important;padding:6px 0!important}
 .pcmenu button{border-radius:0!important;padding:9px 14px!important;font:12px "Segoe UI",Arial!important;color:#12202c}
 .pcmenu button.on{background:#eef3f7;font-weight:600;border-radius:0!important}
+
+/* подложка цены: без обводки и тени, фон сливается с шапкой */
+.pcmenu{border:0!important;box-shadow:none!important;border-radius:0 0 10px 10px!important;
+  background:#fff!important;margin:0!important}
+.pcmenu button{border-radius:0!important}
+.pcmenu:not(.amenu){margin-top:9px!important}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
