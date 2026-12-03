@@ -4549,16 +4549,28 @@
       /* цель: низ шапки таблицы, если она видна; иначе верх панели */
       var boxTop = scroller.getBoundingClientRect().top;
       var target = boxTop;
-      if (headBottom !== null && headBottom > boxTop && headBottom < scroller.getBoundingClientRect().bottom) {
+      var scrollerBottom = scroller.getBoundingClientRect().bottom;
+      if (headBottom !== null && headBottom > boxTop && headBottom < scrollerBottom) {
         target = headBottom;
+      }
+      var lastFav = document.querySelector('.trow.fav.fav-last');
+      if (lastFav) {
+        var lfBottom = lastFav.getBoundingClientRect().bottom;
+        if (lfBottom > target && lfBottom < scrollerBottom - 40) target = lfBottom;
       }
       var d0 = el.getBoundingClientRect().top - target;
       scroller.scrollTo({ top: scroller.scrollTop + d0, behavior: 'auto' });
       requestAnimationFrame(function () {
         var hb = document.getElementById('dbtablehead');
-        var t2 = scroller.getBoundingClientRect().top;
+        var scB = scroller.getBoundingClientRect();
+        var t2 = scB.top;
         var hbBottom = hb ? hb.getBoundingClientRect().bottom : null;
-        if (hbBottom !== null && hbBottom > t2 && hbBottom < scroller.getBoundingClientRect().bottom) t2 = hbBottom;
+        if (hbBottom !== null && hbBottom > t2 && hbBottom < scB.bottom) t2 = hbBottom;
+        var lf = document.querySelector('.trow.fav.fav-last');
+        if (lf) {
+          var lb = lf.getBoundingClientRect().bottom;
+          if (lb > t2 && lb < scB.bottom - 40) t2 = lb;
+        }
         var d1 = el.getBoundingClientRect().top - t2;
         if (Math.abs(d1) > 1) scroller.scrollTo({ top: scroller.scrollTop + d1, behavior: 'auto' });
       });
