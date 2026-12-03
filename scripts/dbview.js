@@ -4542,13 +4542,24 @@
       if (/(auto|scroll)/.test(st.overflowY) && walk.scrollHeight > walk.clientHeight + 4) { scroller = walk; break; }
       walk = walk.parentElement;
     }
+    var headEl = document.getElementById('dbtablehead');
+    var headBottom = headEl ? headEl.getBoundingClientRect().bottom : null;
+
     if (scroller) {
-      /* десктоп: карточка прилипает к верху панели, прокрутка без анимации */
+      /* цель: низ шапки таблицы, если она видна; иначе верх панели */
       var boxTop = scroller.getBoundingClientRect().top;
-      var d0 = el.getBoundingClientRect().top - boxTop;
+      var target = boxTop;
+      if (headBottom !== null && headBottom > boxTop && headBottom < scroller.getBoundingClientRect().bottom) {
+        target = headBottom;
+      }
+      var d0 = el.getBoundingClientRect().top - target;
       scroller.scrollTo({ top: scroller.scrollTop + d0, behavior: 'auto' });
       requestAnimationFrame(function () {
-        var d1 = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+        var hb = document.getElementById('dbtablehead');
+        var t2 = scroller.getBoundingClientRect().top;
+        var hbBottom = hb ? hb.getBoundingClientRect().bottom : null;
+        if (hbBottom !== null && hbBottom > t2 && hbBottom < scroller.getBoundingClientRect().bottom) t2 = hbBottom;
+        var d1 = el.getBoundingClientRect().top - t2;
         if (Math.abs(d1) > 1) scroller.scrollTo({ top: scroller.scrollTop + d1, behavior: 'auto' });
       });
     } else {
@@ -7516,7 +7527,9 @@
 
 
 
-    render(); syncPins(); return;
+    render(); syncPins();
+    if (adding) { scrollToSelected(id); }
+    return;
 
 
 
