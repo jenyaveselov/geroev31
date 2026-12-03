@@ -2,6 +2,7 @@
   var HEADCOLS = '48px 1fr 40px 70px 36px';
   var HEADGAP = 0;
   var HEADORDER = ['hmap', 'filters', 'area', 'ppm', 'walk'];
+  var HEADOFFSETS = {};
   var HEADHEIGHT = 42;
   var CRITS = [
     { k: 'ppm', name: '₽/метр' },
@@ -623,7 +624,11 @@
     };
     var order = HEADORDER.filter(function (k) { return parts[k]; });
     return '<div class="thead" style="grid-template-columns:' + HEADCOLS + ';gap:' + HEADGAP +
-      'px;min-height:' + HEADHEIGHT + 'px">' + order.map(function (k) { return parts[k]; }).join('') + '</div>';
+      'px;min-height:' + HEADHEIGHT + 'px">' + order.map(function (k, idx) {
+        var off = HEADOFFSETS[idx] || HEADOFFSETS[k] || 0;
+        return '<span class="hcell"' + (off ? ' style="transform:translateX(' + off + 'px)"' : '') + '>' +
+          parts[k] + '</span>';
+      }).join('') + '</div>';
   }
 
   function buildRows(list) {
