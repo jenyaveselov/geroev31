@@ -191,6 +191,7 @@ out();
   <h3>Экспорт</h3>
   <textarea id="hout" spellcheck="false" style="height:130px"></textarea>
   <div class="row" style="margin-top:8px">
+    <button class="btn" id="hpublish" style="background:#ffd21f;border-color:#ffd21f">Опубликовать</button>
     <button class="btn" id="hcopy">Скопировать</button>
     <button class="btn" id="hdownload">Скачать файл</button>
     <button class="btn" id="hreset">Сбросить</button>
@@ -295,7 +296,7 @@ document.getElementById('hreset').addEventListener('click', function () {
 });
 
 document.getElementById('hpublish-note').textContent =
-  'Страница статическая и не может сама изменить сайт. Скопируй блок или скачай header.js и пришли мне — внесу в проект за одну правку.';
+  'Кнопка «Опубликовать» отправляет раскладку в локальный сервер (python tools/publish_header.py) — он внесёт правку в проект и выложит на сайт. Без сервера используй «Скопировать» или «Скачать файл».';
 
 drawList();
 sync();
@@ -379,6 +380,30 @@ document.getElementById('reset').addEventListener('click', function () {
   CUR = {};
   localStorage.removeItem('g31_design');
   location.reload();
+});
+</script>
+
+<script>
+document.getElementById('hpublish').addEventListener('click', function () {
+  var b = this, note = document.getElementById('hpublish-note');
+  b.textContent = 'Публикую…';
+  note.textContent = '';
+  fetch('http://127.0.0.1:8765/publish', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      cols: HSTATE.parts.map(function (id) { return HSTATE.widths[id] || '1fr'; }).join(' '),
+      gap: HSTATE.gap,
+      order: HSTATE.parts,
+      height: HSTATE.height
+    })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    b.textContent = 'Опубликовать';
+    note.textContent = j.ok ? ('Готово: ' + j.result) : ('Ошибка: ' + j.error);
+  }).catch(function (e) {
+    b.textContent = 'Опубликовать';
+    note.textContent = 'Сервер не отвечает. Запусти на компьютере: python tools/publish_header.py';
+  });
 });
 </script>
 </body></html>
