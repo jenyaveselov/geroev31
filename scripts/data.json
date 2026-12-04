@@ -29,7 +29,7 @@
    "https://images.cdn-cian.ru/images/kvartira-sanktpeterburg-geroev-prospekt-2950373359-1.jpg",
    "https://images.cdn-cian.ru/images/kvartira-sanktpeterburg-geroev-prospekt-2950367448-1.jpg"
   ],
-  "sold": false
+  "sold": true
  },
  {
   "n": 2,
@@ -61,7 +61,7 @@
    "https://img.dmclk.ru/s1200x800q80/vitrina/8e/c6/8ec6de58cdb05a5f5ff26e72c42e95d6f2adcbc6.jpg",
    "https://img.dmclk.ru/s1200x800q80/vitrina/5f/d9/5fd9d82d22968ddf1aa2cc1e75a9dc8788b6df41.jpg"
   ],
-  "sold": false
+  "sold": true
  },
  {
   "n": 3,
@@ -93,7 +93,7 @@
    "https://images.cdn-cian.ru/images/kvartira-sanktpeterburg-leninskiy-prospekt-3024336858-1.jpg",
    "https://images.cdn-cian.ru/images/kvartira-sanktpeterburg-leninskiy-prospekt-3024336860-1.jpg"
   ],
-  "sold": false
+  "sold": true
  },
  {
   "n": 4,
@@ -157,7 +157,7 @@
    "https://images.cdn-cian.ru/images/kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749658-1.jpg",
    "https://images.cdn-cian.ru/images/kvartira-sanktpeterburg-ulica-marshala-zaharova-3019749664-1.jpg"
   ],
-  "sold": false
+  "sold": true
  },
  {
   "n": 6,
@@ -253,7 +253,7 @@
    "https://images.cdn-cian.ru/images/kvartira-sanktpeterburg-ulica-marshala-zaharova-2993282606-1.jpg",
    "https://images.cdn-cian.ru/images/kvartira-sanktpeterburg-ulica-marshala-zaharova-2991718392-1.jpg"
   ],
-  "sold": false
+  "sold": true
  },
  {
   "n": 9,
@@ -317,7 +317,7 @@
    "https://img.dmclk.ru/s1200x800q80/vitrina/owner/ae/fc/aefc1f97a68943c1bf655f2afcc000ee.jpg",
    "https://img.dmclk.ru/s1200x800q80/vitrina/owner/12/7a/127a31f5e84a4464a1066cefd363ab47.jpg"
   ],
-  "sold": false
+  "sold": true
  },
  {
   "n": 11,
@@ -381,7 +381,7 @@
    "https://img.dmclk.ru/s1200x800q80/vitrina/owner/9c/06/9c062ce714b3427bbaf73d584cc43e86.jpg",
    "https://img.dmclk.ru/s1200x800q80/vitrina/owner/aa/de/aade12268fc349979cf80fb0f0d2ca7d.jpg"
   ],
-  "sold": false
+  "sold": true
  },
  {
   "n": 13,
@@ -466,6 +466,6 @@
   "lon": 30.171538,
   "url": "https://spb.domclick.ru/card/sale__flat__2082476508",
   "photos": [],
-  "sold": false
+  "sold": true
  }
 ]
