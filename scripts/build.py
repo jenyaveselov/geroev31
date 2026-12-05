@@ -384,7 +384,7 @@ def main():
     # Ядро: всё, что нужно таблице/карте/фильтрам. Без фото и ссылок — они лениво.
     _core_keep = ("id", "addr", "area", "rooms", "floor", "floors_total", "price", "ppm", "dist", "walk",
                   "lat", "lon", "src", "owner", "status", "dup", "first_seen", "last_seen",
-                  "gone_at", "price_history", "remont_level")
+                  "gone_at", "price_history", "remont_level", "recent")
 
     # --- год постройки и материал дома: из описания + уже известных полей ---
     import re as _re
