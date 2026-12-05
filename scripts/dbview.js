@@ -8466,6 +8466,15 @@
 
 
 
+    var _ageTxt = '';
+    if (i.first_seen) {
+      var _d0 = new Date(String(i.first_seen) + 'T00:00:00');
+      var _dn = Math.floor((Date.now() - _d0.getTime()) / 86400000);
+      if (!isNaN(_dn)) {
+        _ageTxt = _dn <= 0 ? 'в базе сегодня' : ('в базе ' + _dn + ' дн.');
+        if (i.recent) _ageTxt += ' · свежее в 2GIS';
+      }
+    }
     var ph = (i.photos || []);
 
 
@@ -8706,7 +8715,8 @@
 
 
 
-        hl(i.walk + " мин пешком", dCls) + " · " + hl(i.dist + " м", dCls) + "</p>" +
+        hl(i.walk + " мин пешком", dCls) + " · " + hl(i.dist + " м", dCls) +
+      (_ageTxt ? " · " + _ageTxt : "") + "</p>" +
 
 
 
