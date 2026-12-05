@@ -79,6 +79,7 @@ def fetch_all():
                     "text": (p.get("description") or "")[:1200],
                     "photos": (p.get("images") or []),
                     "name": p.get("name") or "",
+                    "recent": bool(o.get("is_recent")),
                 }
             if len(batch) < 20:
                 break
