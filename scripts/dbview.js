@@ -768,6 +768,8 @@
 
   var favs = {};
   var viewed = {};
+  var hidden = {};
+  try { (JSON.parse(localStorage.getItem('g31_hidden') || '[]') || []).forEach(function (id) { hidden[String(id)] = 1; }); } catch (e) {}
   try { (JSON.parse(localStorage.getItem('g31_viewed') || '[]') || []).forEach(function (id) { viewed[String(id)] = 1; }); } catch (e) {}
 
 
@@ -5014,6 +5016,8 @@
 
     list = list.filter(function (i) { return (i.price || 0) <= priceCap * 1e6; });
 
+    list = list.filter(function (i) { return !hidden[String(i.id)]; });
+
 
 
 
@@ -8863,6 +8867,7 @@
 
 
       srcLinks(i) +
+      '<button class="hidebtn" data-hide="' + i.id + '">Скрыть объявление</button>' +
 
 
 
@@ -9299,6 +9304,23 @@
 
 
 
+
+  function setHidden(id, val) {
+    id = String(id);
+    if (val) hidden[id] = 1; else delete hidden[id];
+    try { localStorage.setItem('g31_hidden', JSON.stringify(Object.keys(hidden))); } catch (e) {}
+  }
+
+  function hiddenCount() {
+    return Object.keys(hidden).length;
+  }
+
+  function restoreAllHidden() {
+    hidden = {};
+    try { localStorage.removeItem('g31_hidden'); } catch (e) {}
+    render();
+    syncPins();
+  }
 
   function markViewed(id) {
     var k = String(id);
@@ -10699,7 +10721,24 @@
 
 
 
-    if (_fc) _fc.textContent = 'Найдено: ' + list.length;
+    if (_fc) {
+      _fc.textContent = 'Найдено: ' + list.length;
+      var _hc = hiddenCount();
+      var _hl = document.getElementById('hiddennote');
+      if (_hc) {
+        if (!_hl) {
+          _hl = document.createElement('div');
+          _hl.id = 'hiddennote';
+          _hl.className = 'hidnote';
+          _hl.addEventListener('click', function () { restoreAllHidden(); });
+          _fc.parentNode.insertBefore(_hl, _fc.nextSibling);
+        }
+        _hl.textContent = 'Скрыто: ' + _hc + ' · вернуть все';
+        _hl.style.display = '';
+      } else if (_hl) {
+        _hl.style.display = 'none';
+      }
+    }
 
 
 
@@ -10867,6 +10906,16 @@
 
 
 
+    Array.prototype.forEach.call(table.querySelectorAll('.hidebtn'), function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setHidden(b.getAttribute('data-hide'), 1);
+        selected = null;
+        suppressAutoSelect = true;
+        render();
+        syncPins();
+      });
+    });
     var mb = document.getElementById('moreBtn');
 
 
