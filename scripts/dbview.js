@@ -767,6 +767,8 @@
 
 
   var favs = {};
+  var viewed = {};
+  try { (JSON.parse(localStorage.getItem('g31_viewed') || '[]') || []).forEach(function (id) { viewed[String(id)] = 1; }); } catch (e) {}
 
 
 
@@ -9298,6 +9300,13 @@
 
 
 
+  function markViewed(id) {
+    var k = String(id);
+    if (viewed[k]) return;
+    viewed[k] = 1;
+    try { localStorage.setItem('g31_viewed', JSON.stringify(Object.keys(viewed))); } catch (e) {}
+  }
+
   function onPinClick(id) {
 
     var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
@@ -11067,6 +11076,7 @@
 
 
         if (!it) return;
+        markViewed(it.id);
 
 
 
@@ -15358,7 +15368,7 @@
 
 
 
-  function pinSvg(n, sel) {
+  function pinSvg(n, sel, dim) {
 
 
 
@@ -15374,7 +15384,7 @@
 
 
 
-    var fill = sel ? '#ffd21f' : '#b6dfa0';
+    var fill = sel ? '#ffd21f' : (dim ? '#c3ccd4' : '#b6dfa0');
 
 
 
@@ -15518,7 +15528,7 @@
 
 
 
-  function pinHref(n, sel) {
+  function pinHref(n, sel, dim) {
 
 
 
@@ -15534,7 +15544,7 @@
 
 
 
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pinSvg(n, sel));
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pinSvg(n, sel, dim));
 
 
 
@@ -17690,7 +17700,7 @@
 
 
 
-      iconImageHref: pinHref(pinLabel(it), isSel),
+      iconImageHref: pinHref(pinLabel(it), isSel, !!viewed[String(it.id)]),
 
 
 
