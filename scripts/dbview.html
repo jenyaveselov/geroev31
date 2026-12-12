@@ -729,6 +729,18 @@ body.mapfs .fsbtn{top:12px;right:12px}
   padding:5px 10px;font:600 11.5px "Segoe UI",Arial;cursor:pointer}
 .hidebtn:hover{background:#fdf2f2;border-color:#f0d5d5}
 .hidnote{font:11.5px "Segoe UI",Arial;color:#8b98a5;margin-top:6px;cursor:pointer;text-decoration:underline}
+
+/* полоса избранного */
+.favbar{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#fff;
+  border-bottom:1px solid #eef2f6;position:sticky;top:0;z-index:9}
+.favbar .favtoggle{width:22px;height:22px;border-radius:6px;border:1px solid #e6ecf2;background:#fff;
+  color:#12202c;font:600 12px/1 "Segoe UI",Arial;cursor:pointer}
+.favbar .favtitle{font:600 12px "Segoe UI",Arial;color:#12202c;white-space:nowrap}
+.favbar .favchips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.favbar .favchips::-webkit-scrollbar{height:0}
+.favchip{border:0;background:#ffd21f;color:#12202c;border-radius:999px;padding:4px 10px;
+  font:700 11px "Segoe UI",Arial;cursor:pointer;flex:0 0 auto}
+.dblist .trow.fav.fav-hidden{display:none!important}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
