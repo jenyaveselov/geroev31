@@ -769,6 +769,8 @@
   var favs = {};
   var viewed = {};
   var hidden = {};
+  var favCollapsed = true;
+  try { favCollapsed = localStorage.getItem('g31_favcollapsed') !== '0'; } catch (e) {}
   try { (JSON.parse(localStorage.getItem('g31_hidden') || '[]') || []).forEach(function (id) { hidden[String(id)] = 1; }); } catch (e) {}
   try { (JSON.parse(localStorage.getItem('g31_viewed') || '[]') || []).forEach(function (id) { viewed[String(id)] = 1; }); } catch (e) {}
 
@@ -10625,6 +10627,19 @@
 
 
 
+  function favBarHtml(list) {
+    var f = list.filter(function (i) { return favs[String(i.id)]; });
+    if (!f.length) return '';
+    var chips = f.map(function (i) {
+      return '<button class="favchip" data-favsel="' + i.id + '">' + pinLabel(i) + '</button>';
+    }).join('');
+    return '<div class="favbar" id="favbar">' +
+      '<button class="favtoggle" id="favToggle">' + (favCollapsed ? '&#9656;' : '&#9662;') + '</button>' +
+      '<span class="favtitle">Избранное: ' + f.length + '</span>' +
+      (favCollapsed ? '<span class="favchips">' + chips + '</span>' : '') +
+      '</div>';
+  }
+
   function render() {
 
 
@@ -10850,7 +10865,7 @@
 
 
 
-    table.innerHTML = buildRows(_rows) + _more;
+    table.innerHTML = favBarHtml(list) + buildRows(_rows) + _more;
 
 
 
@@ -10879,6 +10894,7 @@
       var acc = stickTop;
 
       Array.prototype.forEach.call(favRows, function (row, k) {
+        row.classList.toggle('fav-hidden', !!favCollapsed);
 
         row.classList.remove('fav-last');
 
@@ -10914,6 +10930,21 @@
         suppressAutoSelect = true;
         render();
         syncPins();
+      });
+    });
+    var ft = document.getElementById('favToggle');
+    if (ft) ft.addEventListener('click', function (e) {
+      e.stopPropagation();
+      favCollapsed = !favCollapsed;
+      try { localStorage.setItem('g31_favcollapsed', favCollapsed ? '1' : '0'); } catch (e) {}
+      render();
+    });
+    Array.prototype.forEach.call(table.querySelectorAll('.favchip'), function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var id = b.getAttribute('data-favsel');
+        var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+        if (it) select(it, false);
       });
     });
     var mb = document.getElementById('moreBtn');
@@ -15417,7 +15448,7 @@
 
 
 
-  function pinSvg(n, sel, dim) {
+  function pinSvg(n, sel, dim, fav) {
 
 
 
@@ -15433,7 +15464,7 @@
 
 
 
-    var fill = sel ? '#ffd21f' : (dim ? '#c3ccd4' : '#b6dfa0');
+    var fill = sel ? '#12202c' : (fav ? '#ffd21f' : (dim ? '#c3ccd4' : '#b6dfa0'));
 
 
 
@@ -15449,7 +15480,7 @@
 
 
 
-    var col = '#12202c';
+    var col = sel ? '#ffffff' : '#12202c';
 
 
 
@@ -15577,7 +15608,7 @@
 
 
 
-  function pinHref(n, sel, dim) {
+  function pinHref(n, sel, dim, fav) {
 
 
 
@@ -15593,7 +15624,7 @@
 
 
 
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pinSvg(n, sel, dim));
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pinSvg(n, sel, dim, fav));
 
 
 
@@ -17749,7 +17780,7 @@
 
 
 
-      iconImageHref: pinHref(pinLabel(it), isSel, !!viewed[String(it.id)]),
+      iconImageHref: pinHref(pinLabel(it), isSel, !!viewed[String(it.id)], !!favs[String(it.id)]),
 
 
 
