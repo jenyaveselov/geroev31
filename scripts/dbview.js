@@ -8983,6 +8983,8 @@
     var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
 
     if (!it) return;
+    /* клик по булавке отмечает объявление просмотренным — так же, как клик по строке */
+    markViewed(it.id);
 
     if (String(selected) === String(id)) {
 
