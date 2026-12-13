@@ -30,19 +30,27 @@ LINK_RE = re.compile(r'href="(/sankt-peterburg/[^"]+_\d+)"')
 
 
 def edge_running():
+    for name in ("lockfile", "SingletonLock"):
+        if os.path.exists(os.path.join(PROFILE, name)):
+            return True
+    tmp = os.path.join(tempfile.gettempdir(), "avito_tl.txt")
     try:
-        out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq msedge.exe"], capture_output=True, text=True, timeout=15)
-        return "msedge.exe" in (out.stdout or "").lower()
+        with open(tmp, "w", encoding="utf-8", errors="ignore") as f:
+            subprocess.run(["tasklist"], stdout=f, timeout=15)
+        with open(tmp, encoding="utf-8", errors="ignore") as f:
+            return "msedge.exe" in f.read().lower()
     except Exception:
         return False
 
 
 def fetch(query, wait_ms=9000):
     url = SEARCH.format(q=query.replace(" ", "+"))
+    if edge_running():
+        return ""
     cmd = [EDGE, "--headless=new", "--disable-gpu", "--user-data-dir=" + PROFILE,
            "--no-first-run", "--virtual-time-budget=%d" % wait_ms, "--dump-dom", url]
     try:
-        out = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
+        out = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         return out.stdout or ""
     except Exception as e:
         return ""
