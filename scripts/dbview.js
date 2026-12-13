@@ -46,7 +46,7 @@
 
 
 
-  var HEADORDER = ['price', 'area', 'ppm', 'walk'];
+  var HEADORDER = ['set', 'price', 'area', 'ppm', 'walk'];
 
 
 
@@ -9554,7 +9554,11 @@
 
 
 
-      price: '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ ▾</button>',
+      set: '<button id="setBtn" class="hsetbtn' + (setCollapsed ? '' : ' on') +
+      '" aria-label="настройки" aria-expanded="' + (setCollapsed ? 'false' : 'true') + '">' +
+      ((window.ICONS && window.ICONS.equalizer) || '&#9881;') + '</button>' +
+      '<span id="foundcount" class="foundc"></span>',
+    price: '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ ▾</button>',
 
 
 
@@ -10137,6 +10141,27 @@
   }
 
   /* липкий слой сидит ровно под картой; на десктопе карта в своей колонке — слой у верха панели */
+  function updateFoundCount(list) {
+    var fc = document.getElementById('foundcount');
+    if (!fc) return;
+    fc.textContent = 'Найдено: ' + list.length;
+    var hc = hiddenCount();
+    var note = document.getElementById('hiddennote');
+    if (hc) {
+      if (!note) {
+        note = document.createElement('div');
+        note.id = 'hiddennote';
+        note.className = 'hidnote';
+        note.addEventListener('click', function () { restoreAllHidden(); });
+        fc.parentNode.insertBefore(note, fc.nextSibling);
+      }
+      note.textContent = 'Скрыто: ' + hc + ' · вернуть все';
+      note.style.display = '';
+    } else if (note) {
+      note.style.display = 'none';
+    }
+  }
+
   function layoutStack() {
     var stack = document.getElementById('stickstack');
     if (!stack) return;
@@ -10152,23 +10177,12 @@
 
   function applySetState() {
     var body = document.getElementById('setBody');
-    var arrow = document.getElementById('setArrow');
-    var head = document.getElementById('setHead');
     if (body) body.style.display = setCollapsed ? 'none' : '';
-    if (arrow) arrow.innerHTML = setCollapsed ? '&#9656;' : '&#9662;';
-    if (head) head.setAttribute('aria-expanded', setCollapsed ? 'false' : 'true');
-  }
-
-  function setSummary() {
-    var sum = document.getElementById('setSum');
-    if (!sum) return;
-    var n = 0;
-    if (flt.noFirst) n++;
-    if (flt.noLast) n++;
-    if (flt.remont.none || flt.remont.cosm || flt.remont.euro) n++;
-    if (flt.year.old || flt.year.mid || flt.year.fresh) n++;
-    if (flt.mat.panel || flt.mat.brick || flt.mat.mono) n++;
-    sum.textContent = n ? ('фильтров: ' + n) : '';
+    var btn = document.getElementById('setBtn');
+    if (btn) {
+      btn.classList.toggle('on', !setCollapsed);
+      btn.setAttribute('aria-expanded', setCollapsed ? 'false' : 'true');
+    }
   }
 
   function render() {
@@ -10251,40 +10265,6 @@
 
 
 
-    var _fc = document.getElementById('foundcount');
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    if (_fc) {
-      _fc.textContent = 'Найдено: ' + list.length;
-      var _hc = hiddenCount();
-      var _hl = document.getElementById('hiddennote');
-      if (_hc) {
-        if (!_hl) {
-          _hl = document.createElement('div');
-          _hl.id = 'hiddennote';
-          _hl.className = 'hidnote';
-          _hl.addEventListener('click', function () { restoreAllHidden(); });
-          _fc.parentNode.insertBefore(_hl, _fc.nextSibling);
-        }
-        _hl.textContent = 'Скрыто: ' + _hc + ' · вернуть все';
-        _hl.style.display = '';
-      } else if (_hl) {
-        _hl.style.display = 'none';
-      }
-    }
 
 
 
@@ -10317,6 +10297,15 @@
 
 
     if (_headEl) _headEl.innerHTML = buildHead();
+    updateFoundCount(list);
+    var _sb = document.getElementById('setBtn');
+    if (_sb) _sb.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setCollapsed = !setCollapsed;
+      try { localStorage.setItem('g31_setcollapsed', setCollapsed ? '1' : '0'); } catch (e) {}
+      applySetState();
+      layoutStack();
+    });
 
 
 
@@ -10333,7 +10322,6 @@
 
 
     applySetState();
-    setSummary();
     var _favList = list.filter(function (i) { return favs[String(i.id)]; });
     var _rest = list.filter(function (i) { return !favs[String(i.id)]; });
     var _rows = _rest.slice(0, shown);
@@ -17722,16 +17710,6 @@
 
   function startApp() {
     applySetState();
-    setSummary();
-    var _sico = document.getElementById('setIco');
-    if (_sico && !_sico.innerHTML) _sico.innerHTML = (window.ICONS && window.ICONS.equalizer) || '&#9881;';
-    var _shead = document.getElementById('setHead');
-    if (_shead) _shead.addEventListener('click', function () {
-      setCollapsed = !setCollapsed;
-      try { localStorage.setItem('g31_setcollapsed', setCollapsed ? '1' : '0'); } catch (e) {}
-      applySetState();
-      layoutStack();
-    });
     window.addEventListener('resize', layoutStack);
 
 
@@ -18293,7 +18271,6 @@
 
 
 })();
-
 
 
 
