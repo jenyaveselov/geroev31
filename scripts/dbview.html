@@ -699,15 +699,6 @@ body.mapfs .fsbtn{top:12px;right:12px}
   background:#fff;box-shadow:none!important}
 .stickstack .thead{position:static!important;top:auto!important}
 .setinline{background:#fff}
-.sethead{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;
-  border-bottom:1px solid #eef2f6;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.sethead .setico{display:flex;width:18px;height:18px;color:#12202c;flex:0 0 18px}
-.sethead .setico svg{width:18px;height:18px;display:block}
-.sethead .settitle{font:600 12.5px "Segoe UI",Arial;color:#12202c;white-space:nowrap}
-.sethead .setsum{font:11.5px "Segoe UI",Arial;color:#7b8894;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sethead .foundc{margin:0;font:11.5px "Segoe UI",Arial;color:#7b8894;white-space:nowrap}
-.sethead .hidnote{margin:0}
-.sethead .setarrow{margin-left:auto;font:600 12px "Segoe UI",Arial;color:#12202c;flex:0 0 auto}
 .setbody{border-bottom:1px solid #eef2f6}
 .favwrap{background:#fff}
 .favwrap:empty{display:none}
@@ -723,14 +714,23 @@ body.mapfs .fsbtn{top:12px;right:12px}
   .stickstack{top:100vw;display:flex;flex-direction:column;
     max-height:calc(100vh - var(--map-h, 100vw))}
   /* порядок задаём явно: старые правила .panel .setinline{order:1} иначе ставят избранное выше настроек */
-  .stickstack > .setinline{order:1;flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
-  .stickstack .sethead{flex:0 0 auto}
-  .stickstack .setbody{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  .stickstack > .favwrap{order:2;flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
+  .stickstack > .setinline{order:3;flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
+    .stickstack .setbody{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .stickstack > .favwrap{order:1;flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
   .stickstack .favbar{flex:0 0 auto}
   .stickstack .favbody{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  .stickstack > #dbtablehead{order:3;flex:0 0 auto}
+  .stickstack > #dbtablehead{order:2;flex:0 0 auto}
 }
+
+/* иконка настроек в шапке таблицы (13.12) */
+.dblist .thead .hc-set{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.hsetbtn{border:0;background:none;padding:0;width:24px;height:24px;display:flex;align-items:center;
+  justify-content:center;cursor:pointer;color:#12202c;flex:0 0 auto;-webkit-tap-highlight-color:transparent}
+.hsetbtn svg{width:18px;height:18px;display:block}
+.hsetbtn.on{color:#1f8a4c}
+.hc-set .foundc{margin:0;font:11.5px "Segoe UI",Arial;color:#7b8894;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.hc-set .hidnote{margin:0}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
@@ -738,18 +738,11 @@ body.mapfs .fsbtn{top:12px;right:12px}
 <!--SPLIT-->
 <div class="dbbottom">
   <div class="stickstack" id="stickstack">
-    <div class="setinline" id="setinline">
-      <div class="sethead" id="setHead" role="button" tabindex="0" aria-expanded="false">
-        <span class="setico" id="setIco"></span>
-        <span class="settitle">Настройки</span>
-        <span class="setsum" id="setSum"></span>
-        <span id="foundcount" class="foundc"></span>
-        <span class="setarrow" id="setArrow">&#9656;</span>
-      </div>
-      <div class="setbody" id="setBody"><div class="dbw" id="dbw"></div></div>
-    </div>
     <div class="dblist favwrap" id="favwrap"></div>
     <div class="dblist" id="dbtablehead"></div>
+    <div class="setinline" id="setinline">
+      <div class="setbody" id="setBody"><div class="dbw" id="dbw"></div></div>
+    </div>
   </div>
   <div class="dblist" id="dbtable"></div>
 </div>
