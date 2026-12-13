@@ -769,6 +769,8 @@
   var hidden = {};
   var favCollapsed = true;
   try { favCollapsed = localStorage.getItem('g31_favcollapsed') !== '0'; } catch (e) {}
+  var setCollapsed = true;
+  try { setCollapsed = localStorage.getItem('g31_setcollapsed') !== '0'; } catch (e) {}
   try { (JSON.parse(localStorage.getItem('g31_hidden') || '[]') || []).forEach(function (id) { hidden[String(id)] = 1; }); } catch (e) {}
   try { (JSON.parse(localStorage.getItem('g31_viewed') || '[]') || []).forEach(function (id) { viewed[String(id)] = 1; }); } catch (e) {}
 
@@ -787,22 +789,6 @@
 
 
   var promoted = [];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  var favOrderPending = true;
 
 
 
@@ -4820,118 +4806,6 @@
 
 
 
-  function favFirst(list) {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    if (!Object.keys(favs).length) return list;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    var fav = [], rest = [];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    list.forEach(function (i) { (favs[String(i.id)] ? fav : rest).push(i); });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    return fav.concat(rest);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   function currentList() {
 
 
@@ -8735,7 +8609,10 @@
 
 
 
-    var el = table.querySelector('.trow[data-id="' + idS + '"]');
+    var el = null;
+    rowRoots().forEach(function (root) {
+      if (!el) el = root.querySelector('.trow[data-id="' + idS + '"]');
+    });
 
 
 
@@ -10231,17 +10108,67 @@
 
 
 
-  function favBarHtml(list) {
-    var f = list.filter(function (i) { return favs[String(i.id)]; });
-    if (!f.length) return '';
-    var chips = f.map(function (i) {
+  /* корни, в которых живут строки объявлений: таблица и раздел избранного */
+  function rowRoots() {
+    var fw = document.getElementById('favwrap');
+    return fw ? [table, fw] : [table];
+  }
+
+  function allIn(sel) {
+    var out = [];
+    rowRoots().forEach(function (root) {
+      if (root) Array.prototype.push.apply(out, Array.prototype.slice.call(root.querySelectorAll(sel)));
+    });
+    return out;
+  }
+
+  /* раздел избранного: строка-заголовок, при развороте — строки объявлений как в таблице */
+  function favSectionHtml(favList, collapsed) {
+    if (!favList.length) return '';
+    var chips = favList.map(function (i) {
       return '<button class="favchip" data-favsel="' + i.id + '">' + pinLabel(i) + '</button>';
     }).join('');
     return '<div class="favbar" id="favbar">' +
-      '<button class="favtoggle" id="favToggle">' + (favCollapsed ? '&#9656;' : '&#9662;') + '</button>' +
-      '<span class="favtitle">Избранное: ' + f.length + '</span>' +
-      (favCollapsed ? '<span class="favchips">' + chips + '</span>' : '') +
-      '</div>';
+      '<button class="favtoggle" id="favToggle">' + (collapsed ? '&#9656;' : '&#9662;') + '</button>' +
+      '<span class="favtitle">Избранное: ' + favList.length + '</span>' +
+      (collapsed ? '<span class="favchips">' + chips + '</span>' : '') +
+      '</div>' +
+      (collapsed ? '' : '<div class="favbody" id="favBody">' + buildRows(favList) + '</div>');
+  }
+
+  /* липкий слой сидит ровно под картой; на десктопе карта в своей колонке — слой у верха панели */
+  function layoutStack() {
+    var stack = document.getElementById('stickstack');
+    if (!stack) return;
+    var top = 0;
+    if (window.matchMedia('(max-width:899px)').matches) {
+      var m = document.getElementById('map');
+      if (m) top = Math.round(m.getBoundingClientRect().height);
+    }
+    stack.style.top = top + 'px';
+    /* высота карты нужна CSS, чтобы ограничить слой экраном */
+    try { document.documentElement.style.setProperty('--map-h', top + 'px'); } catch (e) {}
+  }
+
+  function applySetState() {
+    var body = document.getElementById('setBody');
+    var arrow = document.getElementById('setArrow');
+    var head = document.getElementById('setHead');
+    if (body) body.style.display = setCollapsed ? 'none' : '';
+    if (arrow) arrow.innerHTML = setCollapsed ? '&#9656;' : '&#9662;';
+    if (head) head.setAttribute('aria-expanded', setCollapsed ? 'false' : 'true');
+  }
+
+  function setSummary() {
+    var sum = document.getElementById('setSum');
+    if (!sum) return;
+    var n = 0;
+    if (flt.noFirst) n++;
+    if (flt.noLast) n++;
+    if (flt.remont.none || flt.remont.cosm || flt.remont.euro) n++;
+    if (flt.year.old || flt.year.mid || flt.year.fresh) n++;
+    if (flt.mat.panel || flt.mat.brick || flt.mat.mono) n++;
+    sum.textContent = n ? ('фильтров: ' + n) : '';
   }
 
   function render() {
@@ -10405,7 +10332,11 @@
 
 
 
-    var _rows = list.slice(0, shown);
+    applySetState();
+    setSummary();
+    var _favList = list.filter(function (i) { return favs[String(i.id)]; });
+    var _rest = list.filter(function (i) { return !favs[String(i.id)]; });
+    var _rows = _rest.slice(0, shown);
 
 
 
@@ -10421,7 +10352,7 @@
 
 
 
-    var _more = list.length > shown ? '<div class="morewrap"><button id="moreBtn">Показать ещё ' + Math.min(60, list.length - shown) + '</button></div>' : '';
+    var _more = _rest.length > shown ? '<div class="morewrap"><button id="moreBtn">Показать ещё ' + Math.min(60, _rest.length - shown) + '</button></div>' : '';
 
 
 
@@ -10437,7 +10368,6 @@
 
 
 
-    favOrderPending = false;
 
 
 
@@ -10453,6 +10383,7 @@
 
 
 
+    if (!_rest.length && list.length) _more = '';
     if (!list.length) _more = '<div class="morewrap" style="color:#7b8894;font:14px \'Segoe UI\',Arial">Под эти условия ничего не подошло — ослабьте фильтры.</div>';
 
 
@@ -10469,48 +10400,10 @@
 
 
 
-    table.innerHTML = favBarHtml(list) + buildRows(_rows) + _more;
-
-
-
-    /* избранные: закрепляем под шапкой, друг под другом */
-
-    (function () {
-
-      var favRows = table.querySelectorAll('.trow.fav');
-
-      if (!favRows.length) return;
-
-      var headEl2 = document.getElementById('dbtablehead');
-
-      var headH = headEl2 ? headEl2.getBoundingClientRect().height : 44;
-
-      var stickTop = 0;
-
-      if (headEl2) {
-
-        var tp = parseFloat(getComputedStyle(headEl2).top);
-
-        if (!isNaN(tp)) stickTop = tp;
-
-      }
-
-      var acc = stickTop;
-
-      Array.prototype.forEach.call(favRows, function (row, k) {
-        row.classList.toggle('fav-hidden', !!favCollapsed);
-
-        row.classList.remove('fav-last');
-
-        row.style.top = Math.round(headH + acc) + 'px';
-
-        acc += row.getBoundingClientRect().height;
-
-        if (k === favRows.length - 1) row.classList.add('fav-last');
-
-      });
-
-    })();
+    table.innerHTML = buildRows(_rows) + _more;
+    var _fw = document.getElementById('favwrap');
+    if (_fw) _fw.innerHTML = favSectionHtml(_favList, favCollapsed);
+    layoutStack();
 
 
 
@@ -10526,7 +10419,7 @@
 
 
 
-    Array.prototype.forEach.call(table.querySelectorAll('.hidebtn'), function (b) {
+    Array.prototype.forEach.call(allIn('.hidebtn'), function (b) {
       b.addEventListener('click', function (e) {
         e.stopPropagation();
         setHidden(b.getAttribute('data-hide'), 1);
@@ -10543,7 +10436,7 @@
       try { localStorage.setItem('g31_favcollapsed', favCollapsed ? '1' : '0'); } catch (e) {}
       render();
     });
-    Array.prototype.forEach.call(table.querySelectorAll('.favchip'), function (b) {
+    Array.prototype.forEach.call(allIn('.favchip'), function (b) {
       b.addEventListener('click', function (e) {
         e.stopPropagation();
         var id = b.getAttribute('data-favsel');
@@ -10679,7 +10572,7 @@
 
 
 
-    Array.prototype.forEach.call(table.querySelectorAll('.trow'), function (tr) {
+    Array.prototype.forEach.call(allIn('.trow'), function (tr) {
 
 
 
@@ -10936,7 +10829,7 @@
 
 
 
-    Array.prototype.forEach.call(table.querySelectorAll('.cthumbs img'), function (t) {
+    Array.prototype.forEach.call(allIn('.cthumbs img'), function (t) {
 
 
 
@@ -11048,7 +10941,7 @@
 
 
 
-    Array.prototype.forEach.call(table.querySelectorAll('.favbtn'), function (b) {
+    Array.prototype.forEach.call(allIn('.favbtn'), function (b) {
 
 
 
@@ -17822,6 +17715,18 @@
 
 
   function startApp() {
+    applySetState();
+    setSummary();
+    var _sico = document.getElementById('setIco');
+    if (_sico && !_sico.innerHTML) _sico.innerHTML = (window.ICONS && window.ICONS.equalizer) || '&#9881;';
+    var _shead = document.getElementById('setHead');
+    if (_shead) _shead.addEventListener('click', function () {
+      setCollapsed = !setCollapsed;
+      try { localStorage.setItem('g31_setcollapsed', setCollapsed ? '1' : '0'); } catch (e) {}
+      applySetState();
+      layoutStack();
+    });
+    window.addEventListener('resize', layoutStack);
 
 
 
@@ -18382,7 +18287,6 @@
 
 
 })();
-
 
 
 
