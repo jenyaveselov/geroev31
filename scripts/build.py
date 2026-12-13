@@ -501,28 +501,8 @@ def main():
             _ds = _ds.replace("__ICONS_JSON__", json.dumps(_icons, ensure_ascii=False))
             open(_dp, "w", encoding="utf-8").write(_ds)
 
-
-    _names = {"walker": "Пешеход", "minimap": "Миникарта", "minimap-on": "Миникарта (активна)", "equalizer": "Эквалайзер"}
-    _cells = ""
-    for _k in sorted(_icons):
-        _cells += ('<div class="c">' + _icons[_k] +
-                   '<div class="n">' + _names.get(_k, _k) + '</div>' +
-                   '<div class="f">icons/' + _k + '.svg</div></div>')
-    _gal = ('<!doctype html><meta charset="utf-8"><title>Иконки проекта</title>'
-            '<style>body{font:14px "Segoe UI",Arial;background:#f6f8fa;margin:0;padding:24px;color:#12202c}'
-            'h1{font-size:18px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}'
-            '.c{background:#fff;border:1px solid #e6ecf2;border-radius:14px;padding:16px;text-align:center}'
-            '.c svg{width:96px;height:96px}.n{margin-top:10px;font-weight:600}.f{color:#7b8894;font-size:12px;margin-top:4px}</style>'
-            '<h1>Иконки проекта</h1><div class="grid">' + _cells + '</div>')
-
-    _man = {}
-    _mp = os.path.join(_icdir, "manifest.json")
-    if os.path.isfile(_mp):
-        with open(_mp, encoding="utf-8") as _f:
-            _man = json.load(_f)
-    _lt = open(os.path.join(sc, "lab_template.html"), encoding="utf-8").read()
-    _lab = (_lt.replace("__ICONS__", json.dumps(_icons, ensure_ascii=False))
-               .replace("__MANIFEST__", json.dumps(_man, ensure_ascii=False)))
+    # Мастерская иконок (icons.html, lab.html) удалена 01.12; блок, который собирал эти страницы,
+    # но никуда их не записывал, убран 13.12.
     if not fast:
         json.dump(cards, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         json.dump({"ts": stamp, "prices": {c["pid"]: c["price"] for c in cards if not c.get("sold")}}, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
