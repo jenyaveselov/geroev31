@@ -662,8 +662,6 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .pcmenu:not(.amenu) button{padding:9px 12px!important;width:100%!important}
 
 /* избранные карточки остаются под шапкой при прокрутке */
-.dblist .trow.fav{position:sticky;z-index:6;background:#fff}
-.dblist .trow.fav.sel{background:#f6f8fa}
 
 /* меню цен: ширина строго по контенту, отступы слева и справа одинаковые */
 .pcmenu:not(.amenu){width:max-content!important;min-width:0!important;max-width:none!important;
@@ -672,9 +670,6 @@ body.mapfs .fsbtn{top:12px;right:12px}
   padding:9px 12px!important;text-align:left!important}
 
 /* нижняя избранная карточка бросает тень на таблицу под ней */
-.dblist .trow.fav.fav-last{box-shadow:var(--shadow-plate)}
-.dblist .trow.fav.fav-last::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;
-  background:rgba(18,32,44,.10)}
 
 /* мобильная версия: шапка без тени, чтобы не падала на избранные */
 @media (max-width:899px){
@@ -689,7 +684,7 @@ body.mapfs .fsbtn{top:12px;right:12px}
 
 /* полоса избранного */
 .favbar{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#fff;
-  border-bottom:1px solid #eef2f6;position:sticky;top:0;z-index:9}
+  border-bottom:1px solid #eef2f6}
 .favbar .favtoggle{width:22px;height:22px;border-radius:6px;border:1px solid #e6ecf2;background:#fff;
   color:#12202c;font:600 12px/1 "Segoe UI",Arial;cursor:pointer}
 .favbar .favtitle{font:600 12px "Segoe UI",Arial;color:#12202c;white-space:nowrap}
@@ -697,19 +692,65 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .favbar .favchips::-webkit-scrollbar{height:0}
 .favchip{border:0;background:#ffd21f;color:#12202c;border-radius:999px;padding:4px 10px;
   font:700 11px "Segoe UI",Arial;cursor:pointer;flex:0 0 auto}
-.dblist .trow.fav.fav-hidden{display:none!important}
+
+/* ===== верхний липкий слой: карта → настройки → избранное → шапка таблицы (13.12) ===== */
+.stickstack{position:sticky;top:245px;z-index:40;background:#fff;display:block}
+.stickstack #dbtablehead{position:static!important;top:auto!important;z-index:auto!important;
+  background:#fff;box-shadow:none!important}
+.stickstack .thead{position:static!important;top:auto!important}
+.setinline{background:#fff}
+.sethead{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;
+  border-bottom:1px solid #eef2f6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sethead .setico{display:flex;width:18px;height:18px;color:#12202c;flex:0 0 18px}
+.sethead .setico svg{width:18px;height:18px;display:block}
+.sethead .settitle{font:600 12.5px "Segoe UI",Arial;color:#12202c;white-space:nowrap}
+.sethead .setsum{font:11.5px "Segoe UI",Arial;color:#7b8894;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sethead .foundc{margin:0;font:11.5px "Segoe UI",Arial;color:#7b8894;white-space:nowrap}
+.sethead .hidnote{margin:0}
+.sethead .setarrow{margin-left:auto;font:600 12px "Segoe UI",Arial;color:#12202c;flex:0 0 auto}
+.setbody{border-bottom:1px solid #eef2f6}
+.favwrap{background:#fff}
+.favwrap:empty{display:none}
+.favwrap .favbar{position:static!important;top:auto!important;z-index:auto!important}
+.favbody{background:#fff}
+.favbody:empty{display:none}
+.favbody .trow.fav{position:static!important;top:auto!important;z-index:auto!important}
+
+@media (max-width:899px){
+  /* карта 1:1 */
+  #map{height:auto!important;aspect-ratio:1/1}
+  /* слой никогда не выше экрана: настройки и избранное при переполнении прокручиваются внутри */
+  .stickstack{top:100vw;display:flex;flex-direction:column;
+    max-height:calc(100vh - var(--map-h, 100vw))}
+  /* порядок задаём явно: старые правила .panel .setinline{order:1} иначе ставят избранное выше настроек */
+  .stickstack > .setinline{order:1;flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
+  .stickstack .sethead{flex:0 0 auto}
+  .stickstack .setbody{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .stickstack > .favwrap{order:2;flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
+  .stickstack .favbar{flex:0 0 auto}
+  .stickstack .favbody{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .stickstack > #dbtablehead{order:3;flex:0 0 auto}
+}
 </style>
 <span id="dbtitle" data-stamp="__STAMP__" hidden></span>
 
 
 <!--SPLIT-->
 <div class="dbbottom">
-  
-  <div class="dblist" id="dbtablehead"></div>
-  <div class="setinline">
-  <div class="dbw" id="dbw"></div>
-  <div id="foundcount" class="foundc"></div>
-</div>
+  <div class="stickstack" id="stickstack">
+    <div class="setinline" id="setinline">
+      <div class="sethead" id="setHead" role="button" tabindex="0" aria-expanded="false">
+        <span class="setico" id="setIco"></span>
+        <span class="settitle">Настройки</span>
+        <span class="setsum" id="setSum"></span>
+        <span id="foundcount" class="foundc"></span>
+        <span class="setarrow" id="setArrow">&#9656;</span>
+      </div>
+      <div class="setbody" id="setBody"><div class="dbw" id="dbw"></div></div>
+    </div>
+    <div class="dblist favwrap" id="favwrap"></div>
+    <div class="dblist" id="dbtablehead"></div>
+  </div>
   <div class="dblist" id="dbtable"></div>
 </div>
 <div id="pview" class="pview"><img id="pviewImg" alt=""><button class="pclose" id="pviewClose" aria-label="закрыть">&times;</button><button class="pnav prev" id="pviewPrev" aria-label="назад">&#8249;</button><button class="pnav next" id="pviewNext" aria-label="вперёд">&#8250;</button></div>
