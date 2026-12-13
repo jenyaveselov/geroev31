@@ -606,7 +606,6 @@
 
 
 
-  var MAP_ON = '<i class="on"></i>';
 
 
 
@@ -622,7 +621,6 @@
 
 
 
-  var MAP_OFF = '<i class="off"></i>';
 
 
 
@@ -916,7 +914,6 @@
 
 
 
-  var pinLevels = [0, 10, 20, 9999];
 
 
 
@@ -932,7 +929,6 @@
 
 
 
-  var pinLevel = 9999;
 
 
 
@@ -5466,7 +5462,6 @@
 
 
 
-    var n = pinLevel >= 9999 ? list.length : pinLevel;
 
 
 
@@ -5482,7 +5477,7 @@
 
 
 
-    list.slice(0, n).forEach(function (i) { pinned[String(i.id)] = true; });
+    list.forEach(function (i) { pinned[String(i.id)] = true; });
 
 
 
@@ -7514,231 +7509,6 @@
 
 
 
-  function hmapHtml() {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    var ic = (window.ICONS && window.ICONS.minimap) || '';
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    if (!ic) return '';
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    var _pi = pinLevels.indexOf(pinLevel);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    if (_pi < 0) _pi = 3;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    var n = _pi;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    var panels = [
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      'M5 7.5 11 9.5 11 24.5 5 22.5Z',
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      'M13 9.5 19 7.5 19 22.5 13 24.5Z',
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      'M21 7.5 27 9.5 27 24.5 21 22.5Z'
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    ];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    var fill = '';
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    for (var i = 0; i < n; i++) fill += '<path d="' + panels[i] + '" fill="#B6DFA0"/>';
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    return ic.replace(/<svg([^>]*)>/, '<svg$1>' + fill);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  }
 
 
 
@@ -9891,15 +9661,12 @@
 
 
 
-    var _any = Object.keys(pinned).length > 0;
 
 
 
-    var _hmap = hmapHtml();
 
 
 
-    var _lvlcls = (_any ? ' on' : '');
 
 
 
@@ -9907,7 +9674,6 @@
 
 
 
-      hmap: '<button id="hmapBtn" class="hmap' + _lvlcls + '">' + _hmap + '</button>',
 
 
 
@@ -10051,7 +9817,6 @@
 
 
 
-      var isPinned = !!pinned[String(i.id)];
 
 
 
@@ -10435,167 +10200,6 @@
 
 
 
-  function togglePin(id) {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    if (!it) return;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    if (pinned[String(id)]) {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      delete pinned[String(id)];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    } else {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      pinned[String(id)] = true;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    syncPins();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    render();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  }
 
 
 
@@ -11107,7 +10711,7 @@
 
 
 
-        if (e.target.closest('.mapbtn') || e.target.closest('.favbtn')) return;
+        if (e.target.closest('.favbtn')) return;
 
 
 
@@ -11556,87 +11160,6 @@
 
 
 
-    Array.prototype.forEach.call(table.querySelectorAll('.mapbtn'), function (b) {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      b.addEventListener('click', function (e) {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        e.stopPropagation();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        togglePin(b.getAttribute('data-pin'));
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    });
 
 
 
@@ -12036,7 +11559,6 @@
 
 
 
-    var hb = document.getElementById('hmapBtn');
 
 
 
@@ -12052,103 +11574,6 @@
 
 
 
-    if (hb) hb.addEventListener('click', function () {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      var idx = pinLevels.indexOf(pinLevel);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      pinLevel = pinLevels[(idx + 1) % pinLevels.length];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      setTopPins();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      render();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      syncPins();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    });
 
 
 
