@@ -10441,7 +10441,13 @@
         e.stopPropagation();
         var id = b.getAttribute('data-favsel');
         var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
-        if (it) select(it, false);
+        if (!it) return;
+        /* строка избранного живёт только в развёрнутом разделе — иначе карточку показать негде */
+        if (favCollapsed) {
+          favCollapsed = false;
+          try { localStorage.setItem('g31_favcollapsed', '0'); } catch (e) {}
+        }
+        select(it, false);
       });
     });
     var mb = document.getElementById('moreBtn');
@@ -18287,7 +18293,6 @@
 
 
 })();
-
 
 
 
