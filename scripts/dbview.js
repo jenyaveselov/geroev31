@@ -9554,10 +9554,11 @@
 
 
 
-      set: '<button id="setBtn" class="hsetbtn' + (setCollapsed ? '' : ' on') +
+    set: '<button id="setBtn" class="hsetbtn' + (setCollapsed ? '' : ' on') +
       '" aria-label="настройки" aria-expanded="' + (setCollapsed ? 'false' : 'true') + '">' +
       ((window.ICONS && window.ICONS.equalizer) || '&#9881;') + '</button>' +
-      '<span id="foundcount" class="foundc"></span>',
+      /* подписи у иконки нет; счётчик «Найдено» остаётся скрытым якорем для заметки «Скрыто» */
+      '<span id="foundcount" class="foundc" hidden></span>',
     price: '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ ▾</button>',
 
 
@@ -18271,7 +18272,6 @@
 
 
 })();
-
 
 
 
