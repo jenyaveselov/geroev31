@@ -156,11 +156,29 @@ def main():
         it["last_seen"] = today
         items.append(it)
 
+    # канонический список ручных/авито-объявлений: правки и удаления в avito_items.json должны
+    # доходить до базы (раньше копия из db.json побеждала и список был «только для чтения»)
+    _avp = os.path.join(BASE, "avito_items.json")
+    _manual = {}
+    if os.path.exists(_avp):
+        try:
+            for _e in json.load(open(_avp, encoding="utf-8")):
+                _manual[str(_e.get("id"))] = _e
+        except Exception:
+            _manual = {}
+
     for pid, prev in was.items():
         if pid in found:
             continue
         if prev.get("src") in ("avito", "manual"):
-            items.append(dict(prev))
+            cur = _manual.get(str(pid))
+            if cur is not None:
+                items.append(dict(cur))
+            else:
+                prev = dict(prev)
+                prev["status"] = "gone"
+                prev["gone_at"] = prev.get("gone_at") or today
+                items.append(prev)
             continue
         prev = dict(prev)
         prev["miss"] = int(prev.get("miss") or 0) + 1
@@ -169,17 +187,11 @@ def main():
             prev["gone_at"] = today
         items.append(prev)
 
-    _avp = os.path.join(BASE, "avito_items.json")
-    if os.path.exists(_avp):
-        try:
-            _extra = json.load(open(_avp, encoding="utf-8"))
-        except Exception:
-            _extra = []
-        _have = {str(i.get("id")) for i in items}
-        for _e in _extra:
-            if str(_e.get("id")) not in _have:
-                items.append(_e)
-                _have.add(str(_e.get("id")))
+    _have = {str(i.get("id")) for i in items}
+    for _e in _manual.values():
+        if str(_e.get("id")) not in _have:
+            items.append(_e)
+            _have.add(str(_e.get("id")))
 
     _groups = {}
     for it in items:
