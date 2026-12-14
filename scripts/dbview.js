@@ -765,9 +765,10 @@
 
 
   var favs = {};
+  var fav2 = {};
   var viewed = {};
   var hidden = {};
-  var tomb = { favs: {}, hidden: {} };
+  var tomb = { favs: {}, hidden: {}, fav2: {} };
   var marksLastTs = 0;
   var favCollapsed = true;
   try { favCollapsed = localStorage.getItem('g31_favcollapsed') !== '0'; } catch (e) {}
@@ -784,7 +785,7 @@
   _loadMarkMap('g31_viewed', viewed);
   try {
     var _tombRaw = JSON.parse(localStorage.getItem('g31_tomb') || '{}') || {};
-    tomb = { favs: _tombRaw.favs || {}, hidden: _tombRaw.hidden || {} };
+    tomb = { favs: _tombRaw.favs || {}, hidden: _tombRaw.hidden || {}, fav2: _tombRaw.fav2 || {} };
   } catch (e) {}
 
 
@@ -819,6 +820,7 @@
 
 
   _loadMarkMap('g31_favs', favs);
+  _loadMarkMap('g31_fav2', fav2);
 
 
 
@@ -9939,7 +9941,8 @@
 
 
 
-        '<span class="cnum"><button class="favbtn' + (favs[String(i.id)] ? ' on' : '') + '" data-fav="' + i.id + '">' +
+        '<span class="cnum"><button class="favbtn' + (favs[String(i.id)] ? ' on' : '') + (fav2[String(i.id)] ? ' hot' : '') +
+        '" data-fav="' + i.id + '" title="' + (fav2[String(i.id)] ? 'Особо избранное — нажмите, чтобы убрать' : (favs[String(i.id)] ? 'Избранное — нажмите ещё раз для особо избранного' : 'В избранное')) + '">' +
 
 
 
@@ -9955,7 +9958,7 @@
 
 
 
-        starSvg(!!favs[String(i.id)]) + '<span class="fprice">' + pinLabel(i) + '</span></button></span>' +
+        starSvg(favs[String(i.id)] ? (fav2[String(i.id)] ? 2 : 1) : 0) + '<span class="fprice">' + pinLabel(i) + '</span></button></span>' +
 
 
 
@@ -10163,12 +10166,18 @@
   /* раздел избранного: строка-заголовок, при развороте — строки объявлений как в таблице */
   function favSectionHtml(favList, collapsed) {
     if (!favList.length) return '';
+    var hotN = favList.filter(function (i) { return fav2[String(i.id)]; }).length;
+    /* особо избранные — первыми */
+    favList = favList.slice().sort(function (a, b) {
+      return (fav2[String(b.id)] ? 1 : 0) - (fav2[String(a.id)] ? 1 : 0);
+    });
     var chips = favList.map(function (i) {
-      return '<button class="favchip" data-favsel="' + i.id + '">' + pinLabel(i) + '</button>';
+      var hot = fav2[String(i.id)];
+      return '<button class="favchip' + (hot ? ' hot' : '') + '" data-favsel="' + i.id + '">' + pinLabel(i) + '</button>';
     }).join('');
     return '<div class="favbar" id="favbar">' +
       '<button class="favtoggle" id="favToggle">' + (collapsed ? '&#9656;' : '&#9662;') + '</button>' +
-      '<span class="favtitle">Избранное: ' + favList.length + '</span>' +
+      '<span class="favtitle">Избранное: ' + favList.length + (hotN ? ' · особых: ' + hotN : '') + '</span>' +
       (collapsed ? '<span class="favchips">' + chips + '</span>' : '') +
       '</div>' +
       (collapsed ? '' : '<div class="favbody" id="favBody">' + buildRows(favList) + '</div>');
@@ -10297,8 +10306,8 @@
     syncUi('Читаю пометки из облака…');
     syncMod.fsMod.getDoc(syncDoc()).then(function (snap) {
       var cloud = snap.exists() ? snap.data() : null;
-      var localHas = Object.keys(favs).length + Object.keys(hidden).length + Object.keys(viewed).length +
-        Object.keys(tomb.favs).length + Object.keys(tomb.hidden).length > 0;
+      var localHas = Object.keys(favs).length + Object.keys(fav2).length + Object.keys(hidden).length + Object.keys(viewed).length +
+        Object.keys(tomb.favs).length + Object.keys(tomb.hidden).length + Object.keys(tomb.fav2).length > 0;
       /* облако, записанное старой версией (без меток и надгробий), на этом устройстве устарело:
          старая версия не отправляла изменения, поэтому верим локальному состоянию */
       if (cloud && cloud.v !== 2 && localHas) {
@@ -10376,15 +10385,15 @@
     st = st || {};
     var t = st.tomb || {};
     return {
-      favs: marksMap(st.favs), hidden: marksMap(st.hidden), viewed: marksMap(st.viewed),
-      tomb: { favs: marksMap(t.favs), hidden: marksMap(t.hidden) }
+      favs: marksMap(st.favs), fav2: marksMap(st.fav2), hidden: marksMap(st.hidden), viewed: marksMap(st.viewed),
+      tomb: { favs: marksMap(t.favs), hidden: marksMap(t.hidden), fav2: marksMap(t.fav2) }
     };
   }
 
   function marksLocalNorm() {
     return {
-      favs: Object.assign({}, favs), hidden: Object.assign({}, hidden), viewed: Object.assign({}, viewed),
-      tomb: { favs: Object.assign({}, tomb.favs), hidden: Object.assign({}, tomb.hidden) }
+      favs: Object.assign({}, favs), fav2: Object.assign({}, fav2), hidden: Object.assign({}, hidden), viewed: Object.assign({}, viewed),
+      tomb: { favs: Object.assign({}, tomb.favs), hidden: Object.assign({}, tomb.hidden), fav2: Object.assign({}, tomb.fav2) }
     };
   }
 
@@ -10404,16 +10413,19 @@
 
   function marksMerge(a, b) {
     var f = marksMergeSet(a.favs, a.tomb.favs, b.favs, b.tomb.favs);
+    var f2 = marksMergeSet(a.fav2, a.tomb.fav2, b.fav2, b.tomb.fav2);
     var h = marksMergeSet(a.hidden, a.tomb.hidden, b.hidden, b.tomb.hidden);
     var v = marksMergeSet(a.viewed, {}, b.viewed, {});
-    return { favs: f.add, hidden: h.add, viewed: v.add, tomb: { favs: f.tomb, hidden: h.tomb } };
+    return { favs: f.add, fav2: f2.add, hidden: h.add, viewed: v.add,
+             tomb: { favs: f.tomb, hidden: h.tomb, fav2: f2.tomb } };
   }
 
   function marksSet(m) {
     favs = m.favs;
+    fav2 = m.fav2 || {};
     hidden = m.hidden;
     viewed = m.viewed;
-    tomb = { favs: (m.tomb && m.tomb.favs) || {}, hidden: (m.tomb && m.tomb.hidden) || {} };
+    tomb = { favs: (m.tomb && m.tomb.favs) || {}, hidden: (m.tomb && m.tomb.hidden) || {}, fav2: (m.tomb && m.tomb.fav2) || {} };
     promoted = [];
   }
 
@@ -10431,14 +10443,15 @@
   function saveMarks() {
     syncPush();
     try { localStorage.setItem('g31_favs', JSON.stringify(favs)); } catch (e) {}
+    try { localStorage.setItem('g31_fav2', JSON.stringify(fav2)); } catch (e) {}
     try { localStorage.setItem('g31_hidden', JSON.stringify(hidden)); } catch (e) {}
     try { localStorage.setItem('g31_viewed', JSON.stringify(viewed)); } catch (e) {}
     try { localStorage.setItem('g31_tomb', JSON.stringify(tomb)); } catch (e) {}
   }
 
   function marksCounts() {
-    return { favs: Object.keys(favs).length, hidden: Object.keys(hidden).length,
-             viewed: Object.keys(viewed).length };
+    return { favs: Object.keys(favs).length, fav2: Object.keys(fav2).length,
+             hidden: Object.keys(hidden).length, viewed: Object.keys(viewed).length };
   }
 
   function marksState() {
@@ -10448,9 +10461,10 @@
       ts: marksNow(),
       exported: new Date().toISOString(),
       favs: Object.assign({}, favs),
+      fav2: Object.assign({}, fav2),
       hidden: Object.assign({}, hidden),
       viewed: Object.assign({}, viewed),
-      tomb: { favs: Object.assign({}, tomb.favs), hidden: Object.assign({}, tomb.hidden) },
+      tomb: { favs: Object.assign({}, tomb.favs), hidden: Object.assign({}, tomb.hidden), fav2: Object.assign({}, tomb.fav2) },
       settings: {
         levels: levels, priceCap: priceCap, areaMin: areaMin, sortMode: sortMode,
         favCollapsed: favCollapsed, setCollapsed: setCollapsed, ts: marksSettingsTs()
@@ -10496,7 +10510,8 @@
     if (!text) {
       if (el.classList.contains('flash')) return;
       var c = marksCounts();
-      el.textContent = 'Избранное: ' + c.favs + ' · скрытых: ' + c.hidden + ' · просмотренных: ' + c.viewed;
+      el.textContent = 'Избранное: ' + c.favs + (c.fav2 ? ' (особых: ' + c.fav2 + ')' : '') +
+        ' · скрытых: ' + c.hidden + ' · просмотренных: ' + c.viewed;
       return;
     }
     el.textContent = text;
@@ -14757,7 +14772,7 @@
 
 
 
-  function starSvg(on) {
+  function starSvg(state) {
 
 
 
@@ -14789,7 +14804,7 @@
 
 
 
-      'fill="' + (on ? '#ffd21f' : 'none') + '" stroke="#12202c" stroke-width="0.9" stroke-linejoin="round"/></svg>';
+      'fill="' + (state === 2 ? '#e53935' : (state ? '#ffd21f' : 'none')) + '" stroke="#12202c" stroke-width="0.9" stroke-linejoin="round"/></svg>';
 
 
 
@@ -14870,6 +14885,7 @@
 
 
     var adding = !favs[id];
+    var nextState = !favs[id] ? 1 : (fav2[id] ? 0 : 2);
 
 
 
@@ -14885,7 +14901,8 @@
 
 
 
-    if (adding) { favs[id] = marksNow(); if (tomb.favs[id]) delete tomb.favs[id]; if (promoted.indexOf(id) < 0) promoted.unshift(id); }
+    if (nextState === 1) { favs[id] = marksNow(); if (tomb.favs[id]) delete tomb.favs[id]; if (fav2[id]) { delete fav2[id]; tomb.fav2[id] = marksNow(); } if (promoted.indexOf(id) < 0) promoted.unshift(id); }
+    else if (nextState === 2) { fav2[id] = marksNow(); if (tomb.fav2[id]) delete tomb.fav2[id]; }
 
 
 
@@ -14919,6 +14936,7 @@
 
       delete favs[id];
       tomb.favs[id] = marksNow();
+      if (fav2[id]) { delete fav2[id]; tomb.fav2[id] = marksNow(); }
 
 
 
@@ -15000,7 +15018,7 @@
 
     render(); syncPins();
 
-    if (adding) { scrollToSelected(id); }
+    if (nextState === 1) { scrollToSelected(id); }
 
     return;
 
@@ -15082,7 +15100,7 @@
 
 
 
-      if (svg) svg.setAttribute('fill', favs[id] ? '#ffd21f' : 'none');
+      if (svg) svg.setAttribute('fill', favs[id] ? (fav2[id] ? '#e53935' : '#ffd21f') : 'none');
 
 
 
@@ -15226,7 +15244,7 @@
 
 
 
-  function pinSvg(n, sel, dim, fav) {
+  function pinSvg(n, sel, dim, fav, hot) {
 
 
 
@@ -15242,7 +15260,7 @@
 
 
 
-    var fill = sel ? '#12202c' : (fav ? '#ffd21f' : (dim ? '#c3ccd4' : '#b6dfa0'));
+    var fill = sel ? '#12202c' : (hot ? '#e53935' : (fav ? '#ffd21f' : (dim ? '#c3ccd4' : '#b6dfa0')));
 
 
 
@@ -15386,7 +15404,7 @@
 
 
 
-  function pinHref(n, sel, dim, fav) {
+  function pinHref(n, sel, dim, fav, hot) {
 
 
 
@@ -15402,7 +15420,7 @@
 
 
 
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pinSvg(n, sel, dim, fav));
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pinSvg(n, sel, dim, fav, hot));
 
 
 
@@ -17558,7 +17576,7 @@
 
 
 
-      iconImageHref: pinHref(pinLabel(it), isSel, !!viewed[String(it.id)], !!favs[String(it.id)]),
+      iconImageHref: pinHref(pinLabel(it), isSel, !!viewed[String(it.id)], !!favs[String(it.id)], !!fav2[String(it.id)]),
 
 
 
