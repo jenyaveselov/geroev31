@@ -10172,7 +10172,14 @@
      Пока SYNC_CONFIG = null, блок синхронизации скрыт и страница работает как раньше.
      Конфиг берётся в консоли Firebase: Project settings → Your apps → Web app → SDK setup.
      Это не секрет: доступ защищают правила Firestore (см. FIREBASE-SETUP.md). */
-  var SYNC_CONFIG = null;
+  var SYNC_CONFIG = {
+    apiKey: "AIzaSyDa6E7ng6QdGGWtm3VkF1igOHoLxkGXs4I",
+    authDomain: "geroev31-ad015.firebaseapp.com",
+    projectId: "geroev31-ad015",
+    storageBucket: "geroev31-ad015.firebasestorage.app",
+    messagingSenderId: "225313367636",
+    appId: "1:225313367636:web:def61f106e30ad32db2fc1"
+  };
   var SYNC_SDK = '10.12.2';
   var syncMod = null;
   var syncUser = null;
