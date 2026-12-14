@@ -875,6 +875,18 @@ body.mapfs .fsbtn{top:12px;right:12px}
 .hc-set .foundc{margin:0;font:11.5px "Segoe UI",Arial;color:#7b8894;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
 .hc-set .hidnote{margin:0}
+
+/* пометки: перенос между устройствами (14.12) */
+.marksbox{border-top:1px solid #eef2f6;padding:8px 10px 10px;background:#fff}
+.marksrow{display:flex;gap:6px;flex-wrap:wrap}
+.mbtn{border:1px solid #e6ecf2;background:#fff;color:#12202c;border-radius:8px;padding:6px 10px;
+  font:600 11.5px "Segoe UI",Arial;cursor:pointer}
+.mbtn:hover{background:#f4f8fb}
+.markshint{margin-top:6px;font:11.5px "Segoe UI",Arial;color:#7b8894}
+.markshint.flash{color:#1f8a4c;font-weight:600}
+.markshint.err{color:#8a1f1f}
+.syncrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.syncstate{font:11.5px "Segoe UI",Arial;color:#7b8894}
 </style>
 <span id="dbtitle" data-stamp="14.12 04:07" hidden></span>
 
@@ -889,7 +901,19 @@ body.mapfs .fsbtn{top:12px;right:12px}
     <div class="dblist favwrap" id="favwrap"></div>
     <div class="dblist" id="dbtablehead"></div>
     <div class="setinline" id="setinline">
-      <div class="setbody" id="setBody"><div class="dbw" id="dbw"></div></div>
+      <div class="setbody" id="setBody">
+        <div class="dbw" id="dbw"></div>
+        <div class="marksbox" id="marksBox">
+          <div class="marksrow">
+            <button type="button" class="mbtn" id="marksSave">Сохранить в файл</button>
+            <button type="button" class="mbtn" id="marksLoad">Загрузить из файла</button>
+            <button type="button" class="mbtn" id="marksLink">Скопировать ссылку</button>
+          </div>
+          <div class="markshint" id="marksHint"></div>
+          <input type="file" id="marksFile" accept="application/json,.json" hidden>
+          <div class="syncbox" id="syncBox" hidden></div>
+        </div>
+      </div>
     </div>
   </div>
   <div class="dblist" id="dbtable"></div>
@@ -2039,7 +2063,8 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
 
 
 
-  function saveL() { try { localStorage.setItem('g31_levels2', JSON.stringify(levels)); } catch (e) {} }
+  function saveL() { try { localStorage.setItem('g31_levels2', JSON.stringify(levels)); } catch (e) {}
+    touchSettings(); }
 
 
 
@@ -7085,6 +7110,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
 
 
       try { localStorage.setItem('g31_areamin', String(v)); } catch (e) {}
+    touchSettings();
 
 
 
@@ -7853,6 +7879,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
 
 
           try { localStorage.setItem('g31_pricecap', String(val)); } catch (e) {}
+    touchSettings();
 
 
 
@@ -11066,6 +11093,336 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
     }
   }
 
+  /* ---------- синхронизация пометок через Firebase (14.12) ----------
+     Пока SYNC_CONFIG = null, блок синхронизации скрыт и страница работает как раньше.
+     Конфиг берётся в консоли Firebase: Project settings → Your apps → Web app → SDK setup.
+     Это не секрет: доступ защищают правила Firestore (см. FIREBASE-SETUP.md). */
+  var SYNC_CONFIG = null;
+  var SYNC_SDK = '10.12.2';
+  var syncMod = null;
+  var syncUser = null;
+  var syncTimer = null;
+  var syncQuiet = false;
+
+  function syncReady() { return !!SYNC_CONFIG; }
+
+  function loadSync() {
+    if (syncMod) return Promise.resolve(syncMod);
+    if (!SYNC_CONFIG) return Promise.reject(new Error('синхронизация не настроена'));
+    var base = 'https://www.gstatic.com/firebasejs/' + SYNC_SDK + '/';
+    return import(base + 'firebase-app.js').then(function (appMod) {
+      return Promise.all([import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')])
+        .then(function (mods) {
+          var app = appMod.initializeApp(SYNC_CONFIG);
+          syncMod = { app: app, authMod: mods[0], auth: mods[0].getAuth(app),
+                      fsMod: mods[1], db: mods[1].getFirestore(app) };
+          return syncMod;
+        });
+    });
+  }
+
+  function syncUi(text, cls) {
+    var el = document.getElementById('syncState');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'markshint' + (cls ? ' ' + cls : '');
+  }
+
+  function syncRenderUi() {
+    var box = document.getElementById('syncBox');
+    if (!box) return;
+    if (!syncReady()) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<div class="syncrow">' +
+      (syncUser
+        ? '<button type="button" class="mbtn" id="syncOut">Выйти</button>' +
+          '<span class="syncstate">' + (syncUser.email || 'вход выполнен') + '</span>'
+        : '<button type="button" class="mbtn" id="syncIn">Войти через Google</button>' +
+          '<span class="syncstate">пометки будут на всех устройствах</span>') +
+      '</div><div class="markshint" id="syncState"></div>';
+    var bi = document.getElementById('syncIn');
+    if (bi) bi.addEventListener('click', syncSignIn);
+    var bo = document.getElementById('syncOut');
+    if (bo) bo.addEventListener('click', function () {
+      if (syncMod) syncMod.authMod.signOut(syncMod.auth);
+      syncUser = null;
+      syncRenderUi();
+    });
+  }
+
+  function syncSignIn() {
+    syncUi('Загружаю модуль входа…');
+    loadSync().then(function (m) {
+      var provider = new m.authMod.GoogleAuthProvider();
+      return m.authMod.signInWithPopup(m.auth, provider).catch(function (e) {
+        if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
+          return m.authMod.signInWithRedirect(m.auth, provider);
+        }
+        throw e;
+      });
+    }).catch(function (e) {
+      syncUi('Не удалось войти: ' + ((e && e.message) || e), 'err');
+    });
+  }
+
+  /* объединение облака и устройства: списки складываются, настройки — по последней правке */
+  function syncMerge(local, cloud) {
+    var uniq = function (a, b) {
+      var seen = {}, out = [];
+      (a || []).concat(b || []).forEach(function (id) {
+        var k = String(id);
+        if (id != null && !seen[k]) { seen[k] = 1; out.push(k); }
+      });
+      return out;
+    };
+    var ls = local.settings || {};
+    var cs = (cloud && cloud.settings) || {};
+    var newer = (cs.ts || 0) > (ls.ts || 0) ? cs : ls;
+    return {
+      app: MARKS_APP, v: MARKS_V, ts: Date.now(),
+      favs: uniq(local.favs, cloud && cloud.favs),
+      hidden: uniq(local.hidden, cloud && cloud.hidden),
+      viewed: uniq(local.viewed, cloud && cloud.viewed),
+      settings: Object.assign({}, newer, { ts: Date.now() })
+    };
+  }
+
+  function syncDoc() { return syncMod.fsMod.doc(syncMod.db, 'marks', syncUser.uid); }
+
+  function syncPull() {
+    if (!syncUser || !syncMod) return;
+    syncUi('Читаю пометки из облака…');
+    syncMod.fsMod.getDoc(syncDoc()).then(function (snap) {
+      var cloud = snap.exists() ? snap.data() : null;
+      var merged = syncMerge(marksState(), cloud);
+      return syncMod.fsMod.setDoc(syncDoc(), merged).then(function () {
+        syncQuiet = true;
+        applyMarks(merged);
+        syncQuiet = false;
+        syncUi('Синхронизировано в ' + new Date().toLocaleTimeString(), 'flash');
+      });
+    }).catch(function (e) {
+      syncUi('Ошибка чтения: ' + ((e && e.message) || e), 'err');
+    });
+  }
+
+  /* вызывается при каждом изменении пометок; пишем с задержкой, чтобы не долбить облако */
+  function syncPush() {
+    if (!syncUser || !syncMod || syncQuiet) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () {
+      syncMod.fsMod.setDoc(syncDoc(), marksState()).then(function () {
+        syncUi('Синхронизировано в ' + new Date().toLocaleTimeString(), 'flash');
+      }).catch(function (e) {
+        syncUi('Ошибка записи: ' + ((e && e.message) || e), 'err');
+      });
+    }, 2500);
+  }
+
+  function syncStart() {
+    if (!syncReady()) { syncRenderUi(); return; }
+    syncRenderUi();
+    loadSync().then(function (m) {
+      m.authMod.onAuthStateChanged(m.auth, function (user) {
+        syncUser = user;
+        syncRenderUi();
+        if (user) syncPull();
+      });
+      return m.authMod.getRedirectResult(m.auth).catch(function () {});
+    }).catch(function (e) {
+      syncUi('Синхронизация недоступна: ' + ((e && e.message) || e), 'err');
+    });
+  }
+
+  /* ---------- пометки между устройствами: файл и ссылка (14.12) ---------- */
+  var MARKS_APP = 'geroev31-marks';
+  var MARKS_V = 1;
+
+  function marksSettingsTs() {
+    var t = 0;
+    try { t = parseInt(localStorage.getItem('g31_setts'), 10) || 0; } catch (e) {}
+    return t;
+  }
+
+  function touchSettings() {
+    syncPush();
+    try { localStorage.setItem('g31_setts', String(Date.now())); } catch (e) {}
+  }
+
+  function saveMarks() {
+    syncPush();
+    try { localStorage.setItem('g31_favs', JSON.stringify(Object.keys(favs))); } catch (e) {}
+    try { localStorage.setItem('g31_hidden', JSON.stringify(Object.keys(hidden))); } catch (e) {}
+    try { localStorage.setItem('g31_viewed', JSON.stringify(Object.keys(viewed))); } catch (e) {}
+  }
+
+  function marksCounts() {
+    return { favs: Object.keys(favs).length, hidden: Object.keys(hidden).length,
+             viewed: Object.keys(viewed).length };
+  }
+
+  function marksState() {
+    return {
+      app: MARKS_APP,
+      v: MARKS_V,
+      exported: new Date().toISOString(),
+      favs: Object.keys(favs),
+      hidden: Object.keys(hidden),
+      viewed: Object.keys(viewed),
+      settings: {
+        levels: levels, priceCap: priceCap, areaMin: areaMin,
+        favCollapsed: favCollapsed, setCollapsed: setCollapsed, ts: marksSettingsTs()
+      }
+    };
+  }
+
+  /* объединение списков + настройки по последней правке */
+  function applyMarks(st) {
+    if (!st || st.app !== MARKS_APP) return { ok: false, why: 'это не файл пометок' };
+    var add = function (obj, list) {
+      (list || []).forEach(function (id) { if (id != null) obj[String(id)] = 1; });
+    };
+    add(favs, st.favs);
+    add(hidden, st.hidden);
+    add(viewed, st.viewed);
+    var applied = { favs: (st.favs || []).length, hidden: (st.hidden || []).length,
+                    viewed: (st.viewed || []).length, settings: false };
+    var inc = st.settings || {};
+    if ((inc.ts || 0) > marksSettingsTs()) {
+      if (inc.levels && typeof inc.levels === 'object') levels = Object.assign({}, DEFAULTS, inc.levels);
+      if (typeof inc.priceCap === 'number' && inc.priceCap >= 5 && inc.priceCap <= 15) priceCap = inc.priceCap;
+      if (typeof inc.areaMin === 'number') areaMin = inc.areaMin;
+      if (typeof inc.favCollapsed === 'boolean') favCollapsed = inc.favCollapsed;
+      if (typeof inc.setCollapsed === 'boolean') setCollapsed = inc.setCollapsed;
+      touchSettings();
+      saveL();
+      try { localStorage.setItem('g31_pricecap', String(priceCap)); } catch (e) {}
+      try { localStorage.setItem('g31_areamin', String(areaMin)); } catch (e) {}
+      try { localStorage.setItem('g31_favcollapsed', favCollapsed ? '1' : '0'); } catch (e) {}
+      try { localStorage.setItem('g31_setcollapsed', setCollapsed ? '1' : '0'); } catch (e) {}
+      applied.settings = true;
+    }
+    saveMarks();
+    buildControls();
+    applySetState();
+    render();
+    syncPins();
+    return { ok: true, applied: applied };
+  }
+
+  function marksHint(text) {
+    var el = document.getElementById('marksHint');
+    if (!el) return;
+    if (!text) {
+      if (el.classList.contains('flash')) return;
+      var c = marksCounts();
+      el.textContent = 'Избранное: ' + c.favs + ' · скрытых: ' + c.hidden + ' · просмотренных: ' + c.viewed;
+      return;
+    }
+    el.textContent = text;
+    el.classList.add('flash');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('flash'); marksHint(); }, 4500);
+  }
+
+  function exportMarks() {
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var d = new Date();
+    var name = 'geroev31-pometki-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.json';
+    var blob = new Blob([JSON.stringify(marksState(), null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    marksHint('Файл ' + name + ' сохранён');
+  }
+
+  function importMarksFile(file) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var st = null;
+      try { st = JSON.parse(String(fr.result)); } catch (e) {}
+      var r = applyMarks(st);
+      if (!r.ok) { marksHint('Не получилось: ' + r.why); return; }
+      marksHint('Загружено: избранное ' + r.applied.favs + ', скрытых ' + r.applied.hidden +
+                ', просмотренных ' + r.applied.viewed + (r.applied.settings ? ', настройки обновлены' : ''));
+    };
+    fr.readAsText(file);
+  }
+
+  function marksLink() {
+    var json = JSON.stringify(marksState());
+    var b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return location.origin + location.pathname + '#m=' + b64;
+  }
+
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+
+  /* ссылка вида ...#m=... переносит пометки на другое устройство */
+  function importFromHash() {
+    var m = /[#&]m=([A-Za-z0-9\-_]+)/.exec(location.hash || '');
+    if (!m) return false;
+    var st = null;
+    try {
+      var b = m[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      st = JSON.parse(decodeURIComponent(escape(atob(b))));
+    } catch (e) {}
+    var clear = function () {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (location.hash) { try { location.hash = ''; } catch (e2) {} }
+    };
+    if (!st || st.app !== MARKS_APP) { clear(); return false; }
+    var c = marksCounts();
+    var msg = 'Импортировать пометки из ссылки?\n\n' +
+      'В ссылке: избранное ' + (st.favs || []).length + ', скрытых ' + (st.hidden || []).length +
+      ', просмотренных ' + (st.viewed || []).length + '\n' +
+      'Сейчас: избранное ' + c.favs + ', скрытых ' + c.hidden + ', просмотренных ' + c.viewed + '\n\n' +
+      'Списки объединятся — ничего не потеряется.';
+    if (!window.confirm(msg)) { clear(); return false; }
+    var r = applyMarks(st);
+    clear();
+    marksHint(r.ok ? 'Пометки из ссылки применены' : 'Ссылка не распознана');
+    return r.ok;
+  }
+
+  function bindMarks() {
+    var sv = document.getElementById('marksSave');
+    if (sv) sv.addEventListener('click', exportMarks);
+    var ld = document.getElementById('marksLoad');
+    var fi = document.getElementById('marksFile');
+    if (ld && fi) {
+      ld.addEventListener('click', function () { fi.click(); });
+      fi.addEventListener('change', function () {
+        if (fi.files && fi.files[0]) importMarksFile(fi.files[0]);
+        fi.value = '';
+      });
+    }
+    var lk = document.getElementById('marksLink');
+    if (lk) lk.addEventListener('click', function () {
+      copyText(marksLink()).then(function () {
+        marksHint('Ссылка скопирована — откройте её на другом устройстве');
+      }, function () {
+        marksHint('Не удалось скопировать ссылку');
+      });
+    });
+    marksHint();
+  }
+
   function layoutStack() {
     var stack = document.getElementById('stickstack');
     if (!stack) return;
@@ -11206,6 +11563,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
     if (_sb) _sb.addEventListener('click', function (e) {
       e.stopPropagation();
       setCollapsed = !setCollapsed;
+      touchSettings();
       try { localStorage.setItem('g31_setcollapsed', setCollapsed ? '1' : '0'); } catch (e) {}
       applySetState();
       layoutStack();
@@ -11226,6 +11584,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
 
 
     applySetState();
+    marksHint();
     var _favList = list.filter(function (i) { return favs[String(i.id)]; });
     var _rest = list.filter(function (i) { return !favs[String(i.id)]; });
     var _rows = _rest.slice(0, shown);
@@ -11325,6 +11684,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
     if (ft) ft.addEventListener('click', function (e) {
       e.stopPropagation();
       favCollapsed = !favCollapsed;
+      touchSettings();
       try { localStorage.setItem('g31_favcollapsed', favCollapsed ? '1' : '0'); } catch (e) {}
       render();
     });
@@ -11337,6 +11697,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
         /* строка избранного живёт только в развёрнутом разделе — иначе карточку показать негде */
         if (favCollapsed) {
           favCollapsed = false;
+          touchSettings();
           try { localStorage.setItem('g31_favcollapsed', '0'); } catch (e) {}
         }
         select(it, false);
@@ -18615,6 +18976,9 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
   function startApp() {
     applySetState();
     window.addEventListener('resize', layoutStack);
+    bindMarks();
+    syncStart();
+    setTimeout(importFromHash, 600);
 
 
 
