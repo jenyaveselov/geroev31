@@ -899,6 +899,11 @@
 
 
   try { var _pc = parseInt(localStorage.getItem('g31_pricecap'), 10); if (_pc >= 5 && _pc <= 15) priceCap = _pc; } catch (e) {}
+  var sortMode = 'score';
+  try {
+    var _sm = localStorage.getItem('g31_sort');
+    if (_sm === 'score' || _sm === 'price-asc' || _sm === 'price-desc') sortMode = _sm;
+  } catch (e) {}
 
 
 
@@ -5142,6 +5147,11 @@
 
 
 
+
+    if (sortMode === 'price-asc' || sortMode === 'price-desc') {
+      var _dir = sortMode === 'price-desc' ? -1 : 1;
+      return list.slice().sort(function (a, b) { return _dir * ((a.price || 0) - (b.price || 0)); });
+    }
 
     var isTop = function (it) {
 
@@ -9580,7 +9590,9 @@
       ((window.ICONS && window.ICONS.equalizer) || '&#9881;') + '</button>' +
       /* подписи у иконки нет; счётчик «Найдено» остаётся скрытым якорем для заметки «Скрыто» */
       '<span id="foundcount" class="foundc" hidden></span>',
-    price: '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽ ▾</button>',
+    price: '<button id="priceBtn" class="pcapbtn">до ' + priceCap + ' млн ₽' +
+      (sortMode === 'price-asc' ? ' \u2191' : (sortMode === 'price-desc' ? ' \u2193' : '')) +
+      ' ▾</button>',
 
 
 
@@ -10440,7 +10452,7 @@
       viewed: Object.assign({}, viewed),
       tomb: { favs: Object.assign({}, tomb.favs), hidden: Object.assign({}, tomb.hidden) },
       settings: {
-        levels: levels, priceCap: priceCap, areaMin: areaMin,
+        levels: levels, priceCap: priceCap, areaMin: areaMin, sortMode: sortMode,
         favCollapsed: favCollapsed, setCollapsed: setCollapsed, ts: marksSettingsTs()
       }
     };
@@ -10461,6 +10473,7 @@
       if (typeof inc.areaMin === 'number') areaMin = inc.areaMin;
       if (typeof inc.favCollapsed === 'boolean') favCollapsed = inc.favCollapsed;
       if (typeof inc.setCollapsed === 'boolean') setCollapsed = inc.setCollapsed;
+      if (inc.sortMode === 'score' || inc.sortMode === 'price-asc' || inc.sortMode === 'price-desc') sortMode = inc.sortMode;
       touchSettings();
       saveL();
       try { localStorage.setItem('g31_pricecap', String(priceCap)); } catch (e) {}
@@ -12452,6 +12465,12 @@
 
 
 
+    html += '<div class="dbline"><div class="dbname">Сортировка</div><div class="toggles">' +
+      '<button type="button" class="tgl' + (sortMode === 'score' ? ' on' : '') + '" data-s="score">По оценке</button>' +
+      '<button type="button" class="tgl' + (sortMode === 'price-asc' ? ' on' : '') + '" data-s="price-asc">Дешевле</button>' +
+      '<button type="button" class="tgl' + (sortMode === 'price-desc' ? ' on' : '') + '" data-s="price-desc">Дороже</button>' +
+      '</div></div>';
+
     html += '<div class="sblock">' +
 
 
@@ -13043,6 +13062,20 @@
 
 
 
+
+    Array.prototype.forEach.call(box.querySelectorAll('.tgl[data-s]'), function (b) {
+      b.addEventListener('click', function () {
+        sortMode = b.getAttribute('data-s');
+        try { localStorage.setItem('g31_sort', sortMode); } catch (e) {}
+        touchSettings();
+        selected = null;
+        suppressAutoSelect = true;
+        shown = 60;
+        buildControls();
+        render();
+        syncPins();
+      });
+    });
 
     Array.prototype.forEach.call(box.querySelectorAll('.tgl[data-t]'), function (b) {
 
