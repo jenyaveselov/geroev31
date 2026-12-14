@@ -1692,12 +1692,26 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
   var favs = {};
   var viewed = {};
   var hidden = {};
+  var tomb = { favs: {}, hidden: {} };
+  var marksLastTs = 0;
   var favCollapsed = true;
   try { favCollapsed = localStorage.getItem('g31_favcollapsed') !== '0'; } catch (e) {}
   var setCollapsed = true;
   try { setCollapsed = localStorage.getItem('g31_setcollapsed') !== '0'; } catch (e) {}
-  try { (JSON.parse(localStorage.getItem('g31_hidden') || '[]') || []).forEach(function (id) { hidden[String(id)] = 1; }); } catch (e) {}
-  try { (JSON.parse(localStorage.getItem('g31_viewed') || '[]') || []).forEach(function (id) { viewed[String(id)] = 1; }); } catch (e) {}
+  var _loadMarkMap = function (key, obj) {
+    try {
+      var raw = JSON.parse(localStorage.getItem(key) || '[]') || [];
+      if (Array.isArray(raw)) raw.forEach(function (id) { obj[String(id)] = 1; });
+      else Object.keys(raw).forEach(function (id) { obj[id] = +raw[id] || 1; });
+    } catch (e) {}
+  };
+  _loadMarkMap('g31_hidden', hidden);
+  _loadMarkMap('g31_viewed', viewed);
+  try {
+    var _tombRaw = JSON.parse(localStorage.getItem('g31_tomb') || '{}') || {};
+    tomb = { favs: _tombRaw.favs || {}, hidden: _tombRaw.hidden || {} };
+  } catch (e) {}
+
 
 
 
@@ -1729,7 +1743,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
 
 
 
-  try { (JSON.parse(localStorage.getItem('g31_favs') || '[]') || []).forEach(function (id) { favs[String(id)] = 1; }); } catch (e) {}
+  _loadMarkMap('g31_favs', favs);
 
 
 
@@ -9884,8 +9898,8 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
 
   function setHidden(id, val) {
     id = String(id);
-    if (val) hidden[id] = 1; else delete hidden[id];
-    try { localStorage.setItem('g31_hidden', JSON.stringify(Object.keys(hidden))); } catch (e) {}
+    if (val) { hidden[id] = marksNow(); if (tomb.hidden[id]) delete tomb.hidden[id]; } else { delete hidden[id]; }
+    saveMarks();
   }
 
   function hiddenCount() {
@@ -9893,8 +9907,10 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
   }
 
   function restoreAllHidden() {
+    var _now = marksNow();
+    Object.keys(hidden).forEach(function (id) { tomb.hidden[id] = _now; });
     hidden = {};
-    try { localStorage.removeItem('g31_hidden'); } catch (e) {}
+    saveMarks();
     render();
     syncPins();
   }
@@ -9902,8 +9918,8 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
   function markViewed(id) {
     var k = String(id);
     if (viewed[k]) return;
-    viewed[k] = 1;
-    try { localStorage.setItem('g31_viewed', JSON.stringify(Object.keys(viewed))); } catch (e) {}
+    viewed[k] = marksNow();
+    saveMarks();
   }
 
   function onPinClick(id) {
@@ -11174,23 +11190,16 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
 
   /* объединение облака и устройства: списки складываются, настройки — по последней правке */
   function syncMerge(local, cloud) {
-    var uniq = function (a, b) {
-      var seen = {}, out = [];
-      (a || []).concat(b || []).forEach(function (id) {
-        var k = String(id);
-        if (id != null && !seen[k]) { seen[k] = 1; out.push(k); }
-      });
-      return out;
-    };
+    var a = marksNorm(local);
+    var b = marksNorm(cloud || {});
+    var m = marksMerge(a, b);
     var ls = local.settings || {};
     var cs = (cloud && cloud.settings) || {};
     var newer = (cs.ts || 0) > (ls.ts || 0) ? cs : ls;
     return {
-      app: MARKS_APP, v: MARKS_V, ts: Date.now(),
-      favs: uniq(local.favs, cloud && cloud.favs),
-      hidden: uniq(local.hidden, cloud && cloud.hidden),
-      viewed: uniq(local.viewed, cloud && cloud.viewed),
-      settings: Object.assign({}, newer, { ts: Date.now() })
+      app: MARKS_APP, v: 2, ts: marksNow(),
+      favs: m.favs, hidden: m.hidden, viewed: m.viewed, tomb: m.tomb,
+      settings: Object.assign({}, newer, { ts: marksNow() })
     };
   }
 
@@ -11201,6 +11210,15 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
     syncUi('Читаю пометки из облака…');
     syncMod.fsMod.getDoc(syncDoc()).then(function (snap) {
       var cloud = snap.exists() ? snap.data() : null;
+      var localHas = Object.keys(favs).length + Object.keys(hidden).length + Object.keys(viewed).length +
+        Object.keys(tomb.favs).length + Object.keys(tomb.hidden).length > 0;
+      /* облако, записанное старой версией (без меток и надгробий), на этом устройстве устарело:
+         старая версия не отправляла изменения, поэтому верим локальному состоянию */
+      if (cloud && cloud.v !== 2 && localHas) {
+        return syncMod.fsMod.setDoc(syncDoc(), marksState()).then(function () {
+          syncUi('Синхронизировано в ' + new Date().toLocaleTimeString(), 'flash');
+        });
+      }
       var merged = syncMerge(marksState(), cloud);
       return syncMod.fsMod.setDoc(syncDoc(), merged).then(function () {
         syncQuiet = true;
@@ -11213,17 +11231,22 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
     });
   }
 
-  /* вызывается при каждом изменении пометок; пишем с задержкой, чтобы не долбить облако */
+  function syncPushNow() {
+    clearTimeout(syncTimer);
+    syncTimer = null;
+    if (!syncUser || !syncMod || syncQuiet) return;
+    syncMod.fsMod.setDoc(syncDoc(), marksState()).then(function () {
+      syncUi('Синхронизировано в ' + new Date().toLocaleTimeString(), 'flash');
+    }).catch(function (e) {
+      syncUi('Ошибка записи: ' + ((e && e.message) || e), 'err');
+    });
+  }
+
+  /* вызывается при каждом изменении пометок; пишем с небольшой задержкой, чтобы не долбить облако */
   function syncPush() {
     if (!syncUser || !syncMod || syncQuiet) return;
     clearTimeout(syncTimer);
-    syncTimer = setTimeout(function () {
-      syncMod.fsMod.setDoc(syncDoc(), marksState()).then(function () {
-        syncUi('Синхронизировано в ' + new Date().toLocaleTimeString(), 'flash');
-      }).catch(function (e) {
-        syncUi('Ошибка записи: ' + ((e && e.message) || e), 'err');
-      });
-    }, 2500);
+    syncTimer = setTimeout(syncPushNow, 700);
   }
 
   function syncStart() {
@@ -11245,6 +11268,68 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
   var MARKS_APP = 'geroev31-marks';
   var MARKS_V = 1;
 
+  function marksNow() {
+    var t = Date.now();
+    if (t <= marksLastTs) t = marksLastTs + 1;
+    marksLastTs = t;
+    return t;
+  }
+
+  function marksMap(x) {
+    var m = {};
+    if (Array.isArray(x)) {
+      x.forEach(function (id) { if (id != null) m[String(id)] = marksNow(); });
+    } else if (x && typeof x === 'object') {
+      Object.keys(x).forEach(function (id) { m[id] = +x[id] || 0; });
+    }
+    return m;
+  }
+
+  function marksNorm(st) {
+    st = st || {};
+    var t = st.tomb || {};
+    return {
+      favs: marksMap(st.favs), hidden: marksMap(st.hidden), viewed: marksMap(st.viewed),
+      tomb: { favs: marksMap(t.favs), hidden: marksMap(t.hidden) }
+    };
+  }
+
+  function marksLocalNorm() {
+    return {
+      favs: Object.assign({}, favs), hidden: Object.assign({}, hidden), viewed: Object.assign({}, viewed),
+      tomb: { favs: Object.assign({}, tomb.favs), hidden: Object.assign({}, tomb.hidden) }
+    };
+  }
+
+  function marksMergeSet(aAdd, aTomb, bAdd, bTomb) {
+    var add = {}, rm = {}, ids = {};
+    [aAdd, bAdd, aTomb, bTomb].forEach(function (m) {
+      Object.keys(m || {}).forEach(function (id) { ids[id] = 1; });
+    });
+    Object.keys(ids).forEach(function (id) {
+      var at = Math.max((aAdd && aAdd[id]) || 0, (bAdd && bAdd[id]) || 0);
+      var rt = Math.max((aTomb && aTomb[id]) || 0, (bTomb && bTomb[id]) || 0);
+      if (at > 0 && at >= rt) add[id] = at;
+      else if (rt > 0) rm[id] = rt;
+    });
+    return { add: add, tomb: rm };
+  }
+
+  function marksMerge(a, b) {
+    var f = marksMergeSet(a.favs, a.tomb.favs, b.favs, b.tomb.favs);
+    var h = marksMergeSet(a.hidden, a.tomb.hidden, b.hidden, b.tomb.hidden);
+    var v = marksMergeSet(a.viewed, {}, b.viewed, {});
+    return { favs: f.add, hidden: h.add, viewed: v.add, tomb: { favs: f.tomb, hidden: h.tomb } };
+  }
+
+  function marksSet(m) {
+    favs = m.favs;
+    hidden = m.hidden;
+    viewed = m.viewed;
+    tomb = { favs: (m.tomb && m.tomb.favs) || {}, hidden: (m.tomb && m.tomb.hidden) || {} };
+    promoted = [];
+  }
+
   function marksSettingsTs() {
     var t = 0;
     try { t = parseInt(localStorage.getItem('g31_setts'), 10) || 0; } catch (e) {}
@@ -11252,15 +11337,16 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
   }
 
   function touchSettings() {
-    syncPush();
     try { localStorage.setItem('g31_setts', String(Date.now())); } catch (e) {}
+    syncPush();
   }
 
   function saveMarks() {
     syncPush();
-    try { localStorage.setItem('g31_favs', JSON.stringify(Object.keys(favs))); } catch (e) {}
-    try { localStorage.setItem('g31_hidden', JSON.stringify(Object.keys(hidden))); } catch (e) {}
-    try { localStorage.setItem('g31_viewed', JSON.stringify(Object.keys(viewed))); } catch (e) {}
+    try { localStorage.setItem('g31_favs', JSON.stringify(favs)); } catch (e) {}
+    try { localStorage.setItem('g31_hidden', JSON.stringify(hidden)); } catch (e) {}
+    try { localStorage.setItem('g31_viewed', JSON.stringify(viewed)); } catch (e) {}
+    try { localStorage.setItem('g31_tomb', JSON.stringify(tomb)); } catch (e) {}
   }
 
   function marksCounts() {
@@ -11271,11 +11357,13 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
   function marksState() {
     return {
       app: MARKS_APP,
-      v: MARKS_V,
+      v: 2,
+      ts: marksNow(),
       exported: new Date().toISOString(),
-      favs: Object.keys(favs),
-      hidden: Object.keys(hidden),
-      viewed: Object.keys(viewed),
+      favs: Object.assign({}, favs),
+      hidden: Object.assign({}, hidden),
+      viewed: Object.assign({}, viewed),
+      tomb: { favs: Object.assign({}, tomb.favs), hidden: Object.assign({}, tomb.hidden) },
       settings: {
         levels: levels, priceCap: priceCap, areaMin: areaMin,
         favCollapsed: favCollapsed, setCollapsed: setCollapsed, ts: marksSettingsTs()
@@ -11286,14 +11374,11 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
   /* объединение списков + настройки по последней правке */
   function applyMarks(st) {
     if (!st || st.app !== MARKS_APP) return { ok: false, why: 'это не файл пометок' };
-    var add = function (obj, list) {
-      (list || []).forEach(function (id) { if (id != null) obj[String(id)] = 1; });
-    };
-    add(favs, st.favs);
-    add(hidden, st.hidden);
-    add(viewed, st.viewed);
-    var applied = { favs: (st.favs || []).length, hidden: (st.hidden || []).length,
-                    viewed: (st.viewed || []).length, settings: false };
+    var inc = marksNorm(st);
+    var merged = marksMerge(marksLocalNorm(), inc);
+    var applied = { favs: Object.keys(inc.favs).length, hidden: Object.keys(inc.hidden).length,
+                    viewed: Object.keys(inc.viewed).length, settings: false };
+    marksSet(merged);
     var inc = st.settings || {};
     if ((inc.ts || 0) > marksSettingsTs()) {
       if (inc.levels && typeof inc.levels === 'object') levels = Object.assign({}, DEFAULTS, inc.levels);
@@ -15692,7 +15777,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
 
 
 
-    if (adding) { favs[id] = 1; if (promoted.indexOf(id) < 0) promoted.unshift(id); }
+    if (adding) { favs[id] = marksNow(); if (tomb.favs[id]) delete tomb.favs[id]; if (promoted.indexOf(id) < 0) promoted.unshift(id); }
 
 
 
@@ -15725,6 +15810,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
 
 
       delete favs[id];
+      tomb.favs[id] = marksNow();
 
 
 
@@ -15788,7 +15874,7 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
 
 
 
-    try { localStorage.setItem('g31_favs', JSON.stringify(Object.keys(favs))); } catch (e) {}
+    saveMarks();
 
 
 
@@ -18983,6 +19069,10 @@ window.G31DB={"meta":{"updated_at":"2026-12-14","target":{"lat":59.8589707,"lon"
   function startApp() {
     applySetState();
     window.addEventListener('resize', layoutStack);
+    window.addEventListener('pagehide', function () { if (syncTimer) syncPushNow(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden' && syncTimer) syncPushNow();
+    });
     bindMarks();
     syncStart();
     setTimeout(importFromHash, 600);
