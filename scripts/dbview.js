@@ -5140,6 +5140,8 @@
 
 
     list = list.filter(passes);
+    /* скрытые цвета булавок скрывают и сами объявления (таблица, избранное, карта, счётчики) */
+    list = list.filter(function (i) { return pinAllowed(i); });
 
 
 
@@ -5224,7 +5226,8 @@
 
 
 
-    var extraTop = db.items.filter(function (i) { return isTop(i) && list.indexOf(i) < 0; });
+    /* выбранное выносится наверх, но скрытые цвета булавок остаются скрытыми и здесь */
+    var extraTop = db.items.filter(function (i) { return isTop(i) && list.indexOf(i) < 0 && pinAllowed(i); });
 
 
 
@@ -13102,6 +13105,11 @@
         try { localStorage.setItem('g31_pinshow', JSON.stringify(pinShow)); } catch (e) {}
         touchSettings();
         b.classList.toggle('on', !!pinShow[k]);
+        selected = null;
+        suppressAutoSelect = true;
+        shown = 60;
+        setTopPins();
+        render();
         syncPins();
       });
     });
