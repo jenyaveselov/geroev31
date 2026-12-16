@@ -902,6 +902,11 @@
 
   try { var _pc = parseInt(localStorage.getItem('g31_pricecap'), 10); if (_pc >= 5 && _pc <= 15) priceCap = _pc; } catch (e) {}
   var sortMode = 'score';
+  var pinShow = { green: true, grey: true, yellow: true, red: true };
+  try {
+    var _ps = JSON.parse(localStorage.getItem('g31_pinshow') || '{}') || {};
+    ['green','grey','yellow','red'].forEach(function (k) { if (_ps[k] === false) pinShow[k] = false; });
+  } catch (e) {}
   try {
     var _sm = localStorage.getItem('g31_sort');
     if (_sm === 'score' || _sm === 'price-asc' || _sm === 'price-desc') sortMode = _sm;
@@ -10467,6 +10472,7 @@
       tomb: { favs: Object.assign({}, tomb.favs), hidden: Object.assign({}, tomb.hidden), fav2: Object.assign({}, tomb.fav2) },
       settings: {
         levels: levels, priceCap: priceCap, areaMin: areaMin, sortMode: sortMode,
+        pinShow: pinShow,
         favCollapsed: favCollapsed, setCollapsed: setCollapsed, ts: marksSettingsTs()
       }
     };
@@ -10488,6 +10494,10 @@
       if (typeof inc.favCollapsed === 'boolean') favCollapsed = inc.favCollapsed;
       if (typeof inc.setCollapsed === 'boolean') setCollapsed = inc.setCollapsed;
       if (inc.sortMode === 'score' || inc.sortMode === 'price-asc' || inc.sortMode === 'price-desc') sortMode = inc.sortMode;
+      if (inc.pinShow && typeof inc.pinShow === 'object') {
+        ['green','grey','yellow','red'].forEach(function (k) { if (typeof inc.pinShow[k] === 'boolean') pinShow[k] = inc.pinShow[k]; });
+        try { localStorage.setItem('g31_pinshow', JSON.stringify(pinShow)); } catch (e) {}
+      }
       touchSettings();
       saveL();
       try { localStorage.setItem('g31_pricecap', String(priceCap)); } catch (e) {}
@@ -12486,6 +12496,13 @@
       '<button type="button" class="tgl' + (sortMode === 'price-desc' ? ' on' : '') + '" data-s="price-desc">Дороже</button>' +
       '</div></div>';
 
+    html += '<div class="dbline"><div class="dbname">Булавки</div><div class="toggles">' +
+      '<button type="button" class="tgl' + (pinShow.green ? ' on' : '') + '" data-pk="green">Зелёные</button>' +
+      '<button type="button" class="tgl' + (pinShow.grey ? ' on' : '') + '" data-pk="grey">Серые</button>' +
+      '<button type="button" class="tgl' + (pinShow.yellow ? ' on' : '') + '" data-pk="yellow">Жёлтые</button>' +
+      '<button type="button" class="tgl' + (pinShow.red ? ' on' : '') + '" data-pk="red">Красные</button>' +
+      '</div></div>';
+
     html += '<div class="sblock">' +
 
 
@@ -13077,6 +13094,17 @@
 
 
 
+
+    Array.prototype.forEach.call(box.querySelectorAll('.tgl[data-pk]'), function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-pk');
+        pinShow[k] = !pinShow[k];
+        try { localStorage.setItem('g31_pinshow', JSON.stringify(pinShow)); } catch (e) {}
+        touchSettings();
+        b.classList.toggle('on', !!pinShow[k]);
+        syncPins();
+      });
+    });
 
     Array.prototype.forEach.call(box.querySelectorAll('.tgl[data-s]'), function (b) {
       b.addEventListener('click', function () {
@@ -17744,6 +17772,17 @@
 
 
 
+  /* цвет булавки по состоянию: red — особо избранное, yellow — избранное, grey — просмотренное, green — обычное */
+  function pinKind(id) {
+    id = String(id);
+    if (fav2[id]) return 'red';
+    if (favs[id]) return 'yellow';
+    if (viewed[id]) return 'grey';
+    return 'green';
+  }
+
+  function pinAllowed(it) { return !!pinShow[pinKind(it.id)]; }
+
   function syncPins() {
 
 
@@ -17792,7 +17831,10 @@
 
 
 
-    Object.keys(pinned).forEach(function (id) { want[id] = 1; });
+    Object.keys(pinned).forEach(function (id) {
+      var _it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+      if (_it && pinAllowed(_it)) want[id] = 1;
+    });
 
 
 
@@ -17808,7 +17850,10 @@
 
 
 
-    if (selected != null) want[String(selected)] = 1;
+    if (selected != null) {
+      var _selIt = db.items.filter(function (x) { return String(x.id) === String(selected); })[0];
+      if (_selIt && pinAllowed(_selIt)) want[String(selected)] = 1;
+    }
 
 
 
