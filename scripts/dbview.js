@@ -5141,7 +5141,7 @@
 
     list = list.filter(passes);
     /* скрытые цвета булавок скрывают и сами объявления (таблица, избранное, карта, счётчики) */
-    list = list.filter(function (i) { return pinAllowed(i); });
+    list = list.filter(function (i) { return pinVisible(i); });
 
 
 
@@ -5227,7 +5227,7 @@
 
 
     /* выбранное выносится наверх, но скрытые цвета булавок остаются скрытыми и здесь */
-    var extraTop = db.items.filter(function (i) { return isTop(i) && list.indexOf(i) < 0 && pinAllowed(i); });
+    var extraTop = db.items.filter(function (i) { return isTop(i) && list.indexOf(i) < 0 && pinVisible(i); });
 
 
 
@@ -17790,6 +17790,12 @@
   }
 
   function pinAllowed(it) { return !!pinShow[pinKind(it.id)]; }
+  /* выбранное объявление не прячем по цвету: сначала даём его изучить, скрытие — при переходе
+     на другое объявление (тогда выбранным станет уже оно) */
+  function pinVisible(it) {
+    if (selected != null && String(it.id) === String(selected)) return true;
+    return pinAllowed(it);
+  }
 
   function syncPins() {
 
@@ -17859,8 +17865,8 @@
 
 
     if (selected != null) {
-      var _selIt = db.items.filter(function (x) { return String(x.id) === String(selected); })[0];
-      if (_selIt && pinAllowed(_selIt)) want[String(selected)] = 1;
+      /* выбранное показываем даже при скрытом цвете: пока изучают, оно должно быть на карте */
+      want[String(selected)] = 1;
     }
 
 
