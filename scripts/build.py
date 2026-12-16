@@ -130,10 +130,54 @@ def main():
         for _e in _extra:
             if str(_e.get("id")) not in _have:
                 _dbd.setdefault("items", []).append(_e)
-                _have.add(str(_e.get("id")))
-        json.dump(_dbd, open(_dbp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+            _have.add(str(_e.get("id")))
+    json.dump(_dbd, open(_dbp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
-        _dbm = {str(i["id"]): i for i in _dbd.get("items", [])}
+    # --- правило (16.12): квартиры в домах старше 2000 года в базу страницы не попадают ---
+    # Год дома вычисляется здесь, до карты и счётчиков: у части записей он ещё не проставлен,
+    # и только эвристика по описанию + распространение по адресу даёт тот год, что видит пользователь.
+    # Где года нет — объявление ОСТАВЛЯЕМ (неизвестно != старше). Помечаем gone прямо в db.json.
+    _CUTOFF_YEAR = 2000
+    _YEAR_RE = [re.compile(r"год\s*постройки\s*[:\-]?\s*(19[2-9]\d|20[0-2]\d)", re.I),
+                re.compile(r"\b(19[2-9]\d|20[0-2]\d)\s*(?:г\.|год|года|году)", re.I)]
+    _y_houses = {}
+    for _it in _dbd.get("items", []):
+        if not _it.get("year"):
+            _t = " ".join(str(v) for v in (_it.get("desc"), _it.get("text")) if isinstance(v, str))
+            for _p in _YEAR_RE:
+                _m = _p.search(_t)
+                if _m:
+                    _it["year"] = int(_m.group(1))
+                    break
+        _yy = _it.get("year")
+        if _yy:
+            try:
+                _y_houses[str(_it.get("addr", "")).strip().lower()] = int(_yy)
+            except Exception:
+                pass
+    for _it in _dbd.get("items", []):
+        if not _it.get("year"):
+            _yy = _y_houses.get(str(_it.get("addr", "")).strip().lower())
+            if _yy:
+                _it["year"] = _yy
+    _removed_old = 0
+    for _it in _dbd.get("items", []):
+        _yy = _it.get("year")
+        if not _yy:
+            continue
+        try:
+            _yy = int(_yy)
+        except Exception:
+            continue
+        if _yy < _CUTOFF_YEAR and _it.get("status") != "gone":
+            _it["status"] = "gone"
+            _it["gone_at"] = _it.get("gone_at") or datetime.datetime.now(datetime.UTC).date().isoformat()
+            _removed_old += 1
+    if _removed_old:
+        json.dump(_dbd, open(_dbp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print(f"removed-active-older-than-{_CUTOFF_YEAR}: {_removed_old} (marked gone)", flush=True)
+
+    _dbm = {str(i["id"]): i for i in _dbd.get("items", [])}
     _act = [i for i in _dbm.values() if i.get("status") != "gone" and not i.get("dup") and i.get("lat")]
     map_items = []
     if _act:
