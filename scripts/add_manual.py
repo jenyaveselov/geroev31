@@ -2,7 +2,7 @@
 """Добавить объявление вручную — например, найденное на Авито у собственника.
 
 Пример:
-  python scripts/add_manual.py --addr "улица Маршала Захарова, 12 к2" --area 44.8 \
+  python scripts/add_manual.py --src yandex --addr "улица Маршала Захарова, 12 к2" --area 44.8 \
       --price 8820000 --floor 4 --floors 18 --rooms 1 \
       --url "https://www.avito.ru/..." --lat 59.8561 --lon 30.1473 --photos "https://..." 
 """
