@@ -152,7 +152,14 @@ def main():
             it["src"] = prev["src"]
         else:
             _u = it.get("url") or ""
-            it["src"] = "cian" if "cian.ru" in _u else ("domclick" if "domclick.ru" in _u else "2gis")
+            if "cian.ru" in _u:
+                it["src"] = "cian"
+            elif "domclick.ru" in _u:
+                it["src"] = "domclick"
+            elif "yandex.ru" in _u:
+                it["src"] = "yandex"
+            else:
+                it["src"] = "2gis"
         it["last_seen"] = today
         items.append(it)
 
@@ -170,7 +177,7 @@ def main():
     for pid, prev in was.items():
         if pid in found:
             continue
-        if prev.get("src") in ("avito", "manual"):
+        if prev.get("src") in ("avito", "manual", "yandex"):
             cur = _manual.get(str(pid))
             if cur is not None:
                 items.append(dict(cur))
