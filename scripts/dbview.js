@@ -4609,7 +4609,7 @@
 
 
 
-  var SRC_NAMES = { '2gis': '2ГИС', cian: 'ЦИАН', domclick: 'Домклик', avito: 'Авито', manual: 'Вручную' };
+  var SRC_NAMES = { '2gis': '2ГИС', cian: 'ЦИАН', domclick: 'Домклик', avito: 'Авито', yandex: 'Яндекс', manual: 'Вручную' };
 
 
 
@@ -10513,7 +10513,9 @@
     buildControls();
     applySetState();
     render();
+    try { setTopPins(); } catch (e) {}
     syncPins();
+    try { fitPins(); } catch (e) {}
     return { ok: true, applied: applied };
   }
 
@@ -17420,7 +17422,7 @@
 
 
 
-      if (it && it.lat && it.lon) pts.push([it.lat, it.lon]);
+      if (it && it.lat && it.lon && pinVisible(it)) pts.push([it.lat, it.lon]);
 
 
 
@@ -17798,6 +17800,11 @@
   }
 
   function syncPins() {
+    if (!ymap || !ypins) return;
+    /* если по каким-то причинам набор помеченных пуст, а список не пуст — пересобираем его */
+    if (!Object.keys(pinned).length) {
+      try { if (currentList().length) setTopPins(); } catch (e) {}
+    }
 
 
 
@@ -17849,6 +17856,16 @@
       var _it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
       if (_it && pinAllowed(_it)) want[id] = 1;
     });
+
+    /* аварийный путь: если набор помеченных почему-то пуст, берём булавки прямо из списка —
+       лучше показать все подходящие объявления, чем пустую карту */
+    if (!Object.keys(want).length) {
+      try {
+        currentList().forEach(function (i) {
+          if (i.lat && i.lon && pinVisible(i)) want[String(i.id)] = 1;
+        });
+      } catch (e) { console.error('pin fallback failed', e); }
+    }
 
 
 
@@ -18709,69 +18726,15 @@
 
 
   function autoPinTop() {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    setTopPins();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    syncPins();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    render();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    try {
+      setTopPins();
+    } catch (e) { console.error('setTopPins failed', e); }
+    try {
+      syncPins();
+    } catch (e) { console.error('syncPins failed', e); }
+    try {
+      fitPins();
+    } catch (e) { console.error('fitPins failed', e); }
   }
 
 
