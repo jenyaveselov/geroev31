@@ -12515,9 +12515,9 @@
       '</div></div>';
 
     html += '<div class="dbline"><div class="dbname">Карточка</div><div class="toggles">' +
-      '<button type="button" class="tgl" id="addCardBtn">Добавить карточку</button>' +
+      '<a class="tgl" id="addCardBtn" href="http://127.0.0.1:8765/add-card" target="_blank" rel="noopener">Добавить карточку</a>' +
       '</div></div>' +
-      '<div id="addCardMsg" class="markshint"></div>';
+      '<div id="addCardMsg" class="markshint">Откроется в новой вкладке; локальный помощник должен быть запущен.</div>';
 
     html += '<div class="sblock">' +
 
@@ -12648,31 +12648,6 @@
 
 
     box.innerHTML = html;
-
-    var _acb = box.querySelector('#addCardBtn');
-    if (_acb) _acb.addEventListener('click', function () {
-      var msg = box.querySelector('#addCardMsg');
-      function say(t, cls) {
-        if (!msg) return;
-        msg.textContent = t;
-        msg.className = 'markshint' + (cls ? ' ' + cls : '');
-      }
-      say('Читаю буфер обмена…');
-      fetch('http://127.0.0.1:8765/add-card', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-G31-Add': '1' },
-        body: '{}'
-      }).then(function (r) {
-        return r.json().then(function (j) { return { ok: r.ok, j: j }; });
-      }).then(function (res) {
-        say(res.j.message || (res.ok ? 'Готово' : 'Ошибка'), res.ok ? 'flash' : 'err');
-        if (res.ok && !res.j.duplicate) {
-          setTimeout(function () { say((res.j.message || '') + ' Страница пересоберётся через минуту — обновите её.'); }, 200);
-        }
-      }).catch(function () {
-        say('Локальный помощник не запущен. Скажите агенту «запусти помощника по карточкам».', 'err');
-      });
-    });
 
 
 
@@ -18823,7 +18798,6 @@
 
 
 })();
-
 
 
 
