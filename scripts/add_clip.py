@@ -19,11 +19,14 @@
   --lat/--lon       координаты вручную, если их нет в тексте
 """
 import argparse
+import json
 import io
 import os
 import re
 import subprocess
 import sys
+import urllib.parse
+import urllib.request
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -127,6 +130,23 @@ def parse_text(text):
     return d
 
 
+
+
+def geocode(addr):
+    """Координаты дома по адресу через OpenStreetMap (Nominatim)."""
+    q = addr + ", Санкт-Петербург"
+    url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + urllib.parse.quote(q)
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "geroev31-my-cards/1.0 (personal project)"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            d = json.loads(r.read().decode("utf-8"))
+        if d:
+            return float(d[0]["lat"]), float(d[0]["lon"])
+    except Exception:
+        pass
+    return None, None
+
+
 def main():
     p = argparse.ArgumentParser(description="Добавить карточку в категорию «Моё» из буфера обмена")
     p.add_argument("--file", default=None, help="файл с текстом вместо буфера")
@@ -148,6 +168,10 @@ def main():
 
     d = parse_text(text)
     d["lat"], d["lon"], d["url"] = a.lat, a.lon, a.url
+    if d.get("lat") is None and d.get("addr"):
+        d["lat"], d["lon"] = geocode(d["addr"])
+        if d.get("lat") is not None:
+            print("координаты найдены по адресу:", d["lat"], d["lon"])
 
     print("распознано из скопированного текста:")
     for k in ("addr", "price", "area", "rooms", "floor", "floors", "lat", "lon", "url"):
