@@ -126,11 +126,16 @@ def main():
             _extra = json.load(open(_avp, encoding="utf-8"))
         except Exception:
             _extra = []
-        _have = {str(i.get("id")) for i in _dbd.get("items", [])}
+        _byid = {str(i.get("id")): i for i in _dbd.get("items", [])}
         for _e in _extra:
-            if str(_e.get("id")) not in _have:
+            _eid = str(_e.get("id"))
+            if _eid in _byid:
+                # avito_items.json — канонический список ручных карточек: его правки
+                # (включая перевод существующей карточки в «Моё») важнее копии в db.json
+                _byid[_eid].update(_e)
+            else:
                 _dbd.setdefault("items", []).append(_e)
-            _have.add(str(_e.get("id")))
+                _byid[_eid] = _e
     json.dump(_dbd, open(_dbp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
     # --- правило (16.12): квартиры в домах старше 2000 года в базу страницы не попадают ---
@@ -427,7 +432,7 @@ def main():
 
     # Ядро: всё, что нужно таблице/карте/фильтрам. Без фото и ссылок — они лениво.
     _core_keep = ("id", "addr", "area", "rooms", "floor", "floors_total", "price", "ppm", "dist", "walk",
-                  "lat", "lon", "src", "owner", "status", "dup", "first_seen", "last_seen",
+                  "lat", "lon", "src", "original_src", "owner", "status", "dup", "first_seen", "last_seen",
                   "gone_at", "price_history", "remont_level", "recent")
 
     # --- год постройки и материал дома: из описания + уже известных полей ---
