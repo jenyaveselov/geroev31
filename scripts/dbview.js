@@ -2446,6 +2446,7 @@
 
 
     if (i.src === 'avito') out += '<span class="dbadge own">Авито</span>';
+    else if (i.src === 'my') out += '<span class="dbadge own">Моё</span>';
 
 
 
@@ -4881,7 +4882,7 @@
 
 
 
-      list = list.filter(function (i) { return !!i.owner; });
+      list = list.filter(function (i) { return isMy(i) || !!i.owner; });
 
 
 
@@ -4913,11 +4914,9 @@
 
 
 
-    list = list.filter(function (i) { return (i.price || 0) <= priceCap * 1e6; });
+    list = list.filter(function (i) { return isMy(i) || (i.price || 0) <= priceCap * 1e6; });
 
-    list = list.filter(function (i) { return !hidden[String(i.id)]; });
-
-
+    list = list.filter(function (i) { return isMy(i) || !hidden[String(i.id)]; });
 
 
 
@@ -4931,7 +4930,9 @@
 
 
 
-    if (areaMin) list = list.filter(function (i) { return (i.area || 0) >= areaMin; });
+
+
+    if (areaMin) list = list.filter(function (i) { return isMy(i) || (i.area || 0) >= areaMin; });
 
 
 
@@ -4995,7 +4996,7 @@
 
 
 
-        return sourcesOf(i).some(function (s) { return srcFilter[s.src]; });
+        return isMy(i) || sourcesOf(i).some(function (s) { return srcFilter[s.src]; });
 
 
 
@@ -5091,7 +5092,7 @@
 
 
 
-        return (fstate.new && a <= 7) || (fstate.old && a > 60);
+        return isMy(i) || (fstate.new && a <= 7) || (fstate.old && a > 60);
 
 
 
@@ -5139,7 +5140,7 @@
 
 
 
-    list = list.filter(passes);
+    list = list.filter(function (i) { return isMy(i) || passes(i); });
     /* скрытые цвета булавок скрывают и сами объявления (таблица, избранное, карта, счётчики) */
     list = list.filter(function (i) { return pinVisible(i); });
 
@@ -10704,7 +10705,11 @@
 
 
 
-    if (!selected && list.length && !suppressAutoSelect) selected = list[0].id;
+    if (!selected && list.length && !suppressAutoSelect) {
+      /* карточки «Моё» не перехватывают выбор при загрузке — их синяя булавка должна быть видна сразу */
+      var firstPick = list.filter(function (i) { return !isMy(i); })[0] || list[0];
+      selected = firstPick.id;
+    }
 
 
 
@@ -12509,6 +12514,11 @@
       '<button type="button" class="tgl' + (pinShow.blue ? ' on' : '') + '" data-pk="blue">Моё</button>' +
       '</div></div>';
 
+    html += '<div class="dbline"><div class="dbname">Карточка</div><div class="toggles">' +
+      '<button type="button" class="tgl" id="addCardBtn">Добавить карточку</button>' +
+      '</div></div>' +
+      '<div id="addCardMsg" class="markshint"></div>';
+
     html += '<div class="sblock">' +
 
 
@@ -12638,6 +12648,31 @@
 
 
     box.innerHTML = html;
+
+    var _acb = box.querySelector('#addCardBtn');
+    if (_acb) _acb.addEventListener('click', function () {
+      var msg = box.querySelector('#addCardMsg');
+      function say(t, cls) {
+        if (!msg) return;
+        msg.textContent = t;
+        msg.className = 'markshint' + (cls ? ' ' + cls : '');
+      }
+      say('Читаю буфер обмена…');
+      fetch('http://127.0.0.1:8765/add-card', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-G31-Add': '1' },
+        body: '{}'
+      }).then(function (r) {
+        return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+      }).then(function (res) {
+        say(res.j.message || (res.ok ? 'Готово' : 'Ошибка'), res.ok ? 'flash' : 'err');
+        if (res.ok && !res.j.duplicate) {
+          setTimeout(function () { say((res.j.message || '') + ' Страница пересоберётся через минуту — обновите её.'); }, 200);
+        }
+      }).catch(function () {
+        say('Локальный помощник не запущен. Скажите агенту «запусти помощника по карточкам».', 'err');
+      });
+    });
 
 
 
@@ -18788,10 +18823,6 @@
 
 
 })();
-
-
-
-
 
 
 
