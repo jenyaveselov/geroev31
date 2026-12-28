@@ -169,7 +169,7 @@ def main():
             _yy = int(_yy)
         except Exception:
             continue
-    if _yy < _CUTOFF_YEAR and _it.get("status") != "gone" and _it.get("src") != "my":
+        if _yy < _CUTOFF_YEAR and _it.get("status") != "gone" and _it.get("src") != "my":
             _it["status"] = "gone"
             _it["gone_at"] = _it.get("gone_at") or datetime.datetime.now(datetime.UTC).date().isoformat()
             _removed_old += 1
