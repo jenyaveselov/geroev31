@@ -4322,7 +4322,7 @@
 
 
 
-    var out = [{ src: i.src || '2gis', url: i.url || '' }];
+    var out = [{ src: i.original_src || i.src || '2gis', url: i.url || '' }];
 
 
 
@@ -18798,7 +18798,6 @@
 
 
 })();
-
 
 
 
