@@ -4916,7 +4916,7 @@
 
     list = list.filter(function (i) { return isMy(i) || (i.price || 0) <= priceCap * 1e6; });
 
-    list = list.filter(function (i) { return isMy(i) || !hidden[String(i.id)]; });
+    list = list.filter(function (i) { return !hidden[String(i.id)]; });
 
 
 
@@ -5228,7 +5228,7 @@
 
 
     /* выбранное выносится наверх, но скрытые цвета булавок остаются скрытыми и здесь */
-    var extraTop = db.items.filter(function (i) { return isTop(i) && list.indexOf(i) < 0 && pinVisible(i); });
+    var extraTop = db.items.filter(function (i) { return isTop(i) && list.indexOf(i) < 0 && pinVisible(i) && !hidden[String(i.id)]; });
 
 
 
@@ -9007,6 +9007,7 @@
     Object.keys(hidden).forEach(function (id) { tomb.hidden[id] = _now; });
     hidden = {};
     saveMarks();
+    try { setTopPins(); } catch (e) {}
     render();
     syncPins();
   }
@@ -10891,6 +10892,7 @@
         setHidden(b.getAttribute('data-hide'), 1);
         selected = null;
         suppressAutoSelect = true;
+        try { setTopPins(); } catch (e) {}
         render();
         syncPins();
       });
@@ -17868,7 +17870,7 @@
 
     Object.keys(pinned).forEach(function (id) {
       var _it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
-      if (_it && pinAllowed(_it)) want[id] = 1;
+      if (_it && !hidden[String(id)] && pinAllowed(_it)) want[id] = 1;
     });
 
     /* аварийный путь: если набор помеченных почему-то пуст, берём булавки прямо из списка —
@@ -18798,8 +18800,6 @@
 
 
 })();
-
-
 
 
 
