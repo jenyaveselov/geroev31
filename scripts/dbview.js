@@ -749,6 +749,7 @@
 
 
   var pinned = {};
+  var pinFanMargin = 40;
 
 
 
@@ -15295,7 +15296,21 @@
 
 
 
-  function pinSvg(n, sel, dim, fav, hot, mine) {
+  function pinMetrics(angle) {
+    var a = Math.abs(Number(angle) || 0) * Math.PI / 180;
+    var halfW = 14 * Math.cos(a) + 32.5 * Math.sin(a) + 1.5;
+    var vx = 14 - halfW, vbW = 2 * halfW;
+    var vy = -4, vbH = 41;
+    var w = Math.round(vbW * 34 / 28);
+    var h = Math.round(vbH * 44 / 36);
+    var baseX = (14 - vx) * w / vbW;
+    var baseY = (34.5 - vy) * h / vbH;
+    return { vx: vx, vy: vy, vbW: vbW, vbH: vbH, w: w, h: h, baseX: baseX, baseY: baseY };
+  }
+
+  function pinSvg(n, sel, dim, fav, hot, mine, angle) {
+    var g = pinMetrics(angle);
+    var ang = Number(angle) || 0;
 
 
 
@@ -15343,7 +15358,7 @@
 
 
 
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 28 36">' +
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + g.w + '" height="' + g.h + '" viewBox="' + g.vx + ' ' + g.vy + ' ' + g.vbW + ' ' + g.vbH + '">' +
 
 
 
@@ -15359,6 +15374,7 @@
 
 
 
+      '<g transform="rotate(' + ang + ' 14 34.5)">' +
       '<path d="M14 1.5c6.9 0 12.5 5.4 12.5 12.1 0 8.6-9.4 17.9-12.5 20.9C10.9 31.5 1.5 22.2 1.5 13.6 1.5 6.9 7.1 1.5 14 1.5z" ' +
 
 
@@ -15392,6 +15408,7 @@
 
 
       '<text x="14" y="18" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="700" fill="' + col + '">' + n + '</text>' +
+      '</g>' +
 
 
 
@@ -15455,7 +15472,7 @@
 
 
 
-  function pinHref(n, sel, dim, fav, hot, mine) {
+  function pinHref(n, sel, dim, fav, hot, mine, angle) {
 
 
 
@@ -15471,7 +15488,7 @@
 
 
 
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pinSvg(n, sel, dim, fav, hot, mine));
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pinSvg(n, sel, dim, fav, hot, mine, angle));
 
 
 
@@ -17531,7 +17548,7 @@
 
 
 
-                    [Math.max.apply(null, lats), Math.max.apply(null, lons)]], { checkZoomRange: true, zoomMargin: 24 });
+                    [Math.max.apply(null, lats), Math.max.apply(null, lons)]], { checkZoomRange: true, zoomMargin: pinFanMargin });
 
 
 
@@ -17579,7 +17596,9 @@
 
 
 
-  function makePlacemark(it, isSel) {
+  function makePlacemark(it, isSel, angle, dx) {
+    var _ang = Number(angle) || 0;
+    var _g = pinMetrics(_ang);
 
 
 
@@ -17627,7 +17646,7 @@
 
 
 
-      iconImageHref: pinHref(pinLabel(it), isSel, !!viewed[String(it.id)], !!favs[String(it.id)], !!fav2[String(it.id)], isMy(it)),
+      iconImageHref: pinHref(pinLabel(it), isSel, !!viewed[String(it.id)], !!favs[String(it.id)], !!fav2[String(it.id)], isMy(it), _ang),
 
 
 
@@ -17643,7 +17662,7 @@
 
 
 
-      iconImageSize: [34, 44],
+      iconImageSize: [_g.w, _g.h],
 
 
 
@@ -17659,7 +17678,7 @@
 
 
 
-      iconImageOffset: [-17, -44],
+      iconImageOffset: [-_g.baseX + (Number(dx) || 0), -_g.baseY],
 
 
 
@@ -17901,6 +17920,46 @@
       /* выбранное показываем даже при скрытом цвете: пока изучают, оно должно быть на карте */
       want[String(selected)] = 1;
     }
+
+    /* Булавки с одинаковыми координатами разводим веером: -5°, +5°, -10°, +10°… */
+    var fanAngles = {};
+    var fanOffsets = {};
+    (function () {
+      var groups = {};
+      Object.keys(want).forEach(function (id) {
+        var it = db.items.filter(function (x) { return String(x.id) === String(id); })[0];
+        if (!it || !it.lat || !it.lon) return;
+        var key = Number(it.lat).toFixed(5) + ',' + Number(it.lon).toFixed(5);
+        (groups[key] = groups[key] || []).push(it);
+      });
+      Object.keys(groups).forEach(function (key) {
+        var items = groups[key].slice();
+        items.sort(function (a, b) {
+          return (a._rank || 99999) - (b._rank || 99999) || String(a.id).localeCompare(String(b.id));
+        });
+        var n = items.length;
+        if (n < 2) {
+          if (n) { fanAngles[String(items[0].id)] = 0; fanOffsets[String(items[0].id)] = 0; }
+          return;
+        }
+        var angles = [];
+        if (n % 2) {
+          var half = (n - 1) / 2;
+          for (var k = -half; k <= half; k++) angles.push(k * 5);
+        } else {
+          for (var k = 1; k <= n / 2; k++) { angles.push(-k * 5); angles.push(k * 5); }
+          angles.sort(function (a, b) { return a - b; });
+        }
+        items.forEach(function (it, idx) {
+          var sid = String(it.id);
+          fanAngles[sid] = angles[idx];
+          fanOffsets[sid] = (idx - (n - 1) / 2) * 28;
+        });
+      });
+      var maxOff = 0;
+      Object.keys(fanOffsets).forEach(function (id) { maxOff = Math.max(maxOff, Math.abs(fanOffsets[id])); });
+      pinFanMargin = Math.max(40, Math.ceil(maxOff + 50));
+    })();
 
 
 
@@ -18188,7 +18247,7 @@
 
 
 
-      var pm = makePlacemark(it, isSel);
+      var pm = makePlacemark(it, isSel, fanAngles[String(id)] || 0, fanOffsets[String(id)] || 0);
 
 
 
@@ -18800,12 +18859,6 @@
 
 
 })();
-
-
-
-
-
-
 
 
 
