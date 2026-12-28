@@ -164,6 +164,7 @@ footer{color:#7b8894;font-size:10.5px;padding:0 14px 20px;line-height:1.45;backg
 .seg button.on{background:#12202c;color:#fff}
 .toggles{display:flex;gap:6px}
 .tgl{border:1px solid #cfd8e0;background:#fff;border-radius:9px;padding:6px 9px;font:11.5px "Segoe UI",Arial;cursor:pointer}
+a.tgl{text-decoration:none;display:inline-block;color:#3b4b57;box-sizing:border-box}
 .tgl.on{background:#12202c;color:#fff;border-color:#12202c}
 .dbrst{border:1px solid #dbe3ea;background:#fff;border-radius:9px;padding:6px 10px;font:11.5px "Segoe UI",Arial;
   cursor:pointer;align-self:flex-start}
@@ -13445,9 +13446,9 @@ window.G31DB={"meta":{"updated_at":"2026-12-28","target":{"lat":59.8589707,"lon"
       '</div></div>';
 
     html += '<div class="dbline"><div class="dbname">Карточка</div><div class="toggles">' +
-      '<button type="button" class="tgl" id="addCardBtn">Добавить карточку</button>' +
+      '<a class="tgl" id="addCardBtn" href="http://127.0.0.1:8765/add-card" target="_blank" rel="noopener">Добавить карточку</a>' +
       '</div></div>' +
-      '<div id="addCardMsg" class="markshint"></div>';
+      '<div id="addCardMsg" class="markshint">Откроется в новой вкладке; локальный помощник должен быть запущен.</div>';
 
     html += '<div class="sblock">' +
 
@@ -13578,31 +13579,6 @@ window.G31DB={"meta":{"updated_at":"2026-12-28","target":{"lat":59.8589707,"lon"
 
 
     box.innerHTML = html;
-
-    var _acb = box.querySelector('#addCardBtn');
-    if (_acb) _acb.addEventListener('click', function () {
-      var msg = box.querySelector('#addCardMsg');
-      function say(t, cls) {
-        if (!msg) return;
-        msg.textContent = t;
-        msg.className = 'markshint' + (cls ? ' ' + cls : '');
-      }
-      say('Читаю буфер обмена…');
-      fetch('http://127.0.0.1:8765/add-card', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-G31-Add': '1' },
-        body: '{}'
-      }).then(function (r) {
-        return r.json().then(function (j) { return { ok: r.ok, j: j }; });
-      }).then(function (res) {
-        say(res.j.message || (res.ok ? 'Готово' : 'Ошибка'), res.ok ? 'flash' : 'err');
-        if (res.ok && !res.j.duplicate) {
-          setTimeout(function () { say((res.j.message || '') + ' Страница пересоберётся через минуту — обновите её.'); }, 200);
-        }
-      }).catch(function () {
-        say('Локальный помощник не запущен. Скажите агенту «запусти помощника по карточкам».', 'err');
-      });
-    });
 
 
 
@@ -19753,7 +19729,6 @@ window.G31DB={"meta":{"updated_at":"2026-12-28","target":{"lat":59.8589707,"lon"
 
 
 })();
-
 
 
 
