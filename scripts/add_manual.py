@@ -60,6 +60,8 @@ def main():
     p.add_argument("--src", default="avito")
     p.add_argument("--note", default="")
     p.add_argument("--owner", action="store_true")
+    p.add_argument("--promote", action="store_true",
+                   help="если такое объявление уже есть, отметить его как «Моё» (src=my)")
     a = p.parse_args()
 
     db = json.load(open(DB, encoding="utf-8"))
@@ -73,6 +75,21 @@ def main():
                 and abs(float(it.get("area") or 0) - a.area) < 0.15
                 and str(it.get("floor")) == str(a.floor)
                 and abs(float(it["price"]) - a.price) <= a.price * 0.01):
+            if a.promote and it.get("src") != "my":
+                it["original_src"] = it.get("original_src") or it.get("src") or ""
+                it["src"] = "my"
+                extra = os.path.join(BASE, "avito_items.json")
+                try:
+                    lst = json.load(open(extra, encoding="utf-8"))
+                except Exception:
+                    lst = []
+                lst = [x for x in lst if x.get("id") != it["id"]]
+                lst.append(dict(it))
+                json.dump(lst, open(extra, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+                db.setdefault("meta", {})["updated_at"] = today
+                json.dump(db, open(DB, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+                print("Отмечено как «Моё»:", it["id"])
+                return
             print("Такое объявление уже есть:", it["id"], it.get("url", ""))
             return
 
