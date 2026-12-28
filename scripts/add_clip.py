@@ -56,10 +56,10 @@ def num(v):
     return float(m.group(0)) if m else None
 
 
-STREET_TYPE = (r"(?:улица|ул\.?|проспект|пр-т|пр\.?|шоссе|переулок|пер\.?|бульвар|б-р|"
+STREET_TYPE = (r"(?:улица|ул\.?|проспект|просп\.?|пр-т|пр\.?|шоссе|переулок|пер\.?|бульвар|бульв\.?|б-р|"
                r"набережная|наб\.?|площадь|пл\.?|аллея|проезд|линия|квартал)")
 NAME_TOKEN = r"[A-Za-zА-Яа-яЁё0-9][A-Za-zА-Яа-яЁё0-9.\-]*"
-HOUSE_PART = (r"(?:д\.?[ \t]*)?\d+[А-Яа-яA-Za-z]?\d*"
+HOUSE_PART = (r"(?:д\.?[ \t]*)?(?:\d+[А-Яа-яA-Za-z](?![А-Яа-яA-Za-z])\d*|\d+)"
               r"(?:[ \t]*(?:корп\.?|корпус|к|стр\.?|строение|ст\.?|лит\.?|литера)[ \t]*\d*[А-Яа-яA-Za-z]?)?")
 HOUSE_TAIL = r"(?:[ \t]*,[ \t]*|[ \t]+)" + HOUSE_PART
 # «улица Маршала Захарова, 12 к2», «ул. Стойкости, 14», «пр-т Ветеранов, 169к6»
@@ -69,30 +69,66 @@ ADDR_TYPE_FIRST = re.compile(
 ADDR_NAME_FIRST = re.compile(
     NAME_TOKEN + r"(?:[ \t]+" + NAME_TOKEN + r"){0,6}[ \t]+" + STREET_TYPE + HOUSE_TAIL, re.I)
 
+PRICE_RUB_RE = re.compile(
+    r"(?<![\w])(\d{1,3}(?:[ \t]\d{3})+|\d{4,})(?:[.,]\d+)?[ \t]*(?:₽|руб\.?|RUB)", re.I)
+PRICE_MLN_RE = re.compile(r"(?<![\w])(\d+(?:[.,]\d+)?)[ \t]*млн(?:[ \t]*₽)?", re.I)
+PER_M2_RE = re.compile(
+    r"(?<![\w])(\d{1,3}(?:[ \t]\d{3})+|\d{4,})(?:[.,]\d+)?[ \t]*(?:₽|руб\.?)[ \t]*/[ \t]*(?:м²|м2|кв\.?[ \t]*м\.?)",
+    re.I)
+
+
+def _price_context_excluded(before):
+    return bool(re.search(r"(?:^|[^\w])(?:от|до|например)[ \t,.:-]*$", before, re.I))
+
+
+def _extract_price(text, area=None):
+    """Основная цена объявления, а не платёж по ипотеке, цена за метр или цена похожего лота."""
+    per_m2 = [num(m.group(1)) for m in PER_M2_RE.finditer(text)]
+    per_m2 = [v for v in per_m2 if v]
+    cands = []
+    for m in PRICE_RUB_RE.finditer(text):
+        before = text[max(0, m.start() - 30):m.start()].lower()
+        after = text[m.end():m.end() + 30].lower()
+        if _price_context_excluded(before) or re.match(r"[ \t]*/[ \t]*м", after):
+            continue
+        v = num(m.group(1))
+        if v:
+            cands.append((v, after))
+    if not cands:
+        for m in PRICE_MLN_RE.finditer(text):
+            before = text[max(0, m.start() - 30):m.start()].lower()
+            after = text[m.end():m.end() + 45].lower()
+            if _price_context_excluded(before) or re.match(r"[ \t]*/[ \t]*м", after):
+                continue
+            v = num(m.group(1))
+            if v:
+                cands.append((v * 1_000_000, after))
+    # если известна площадь и цена за метр — сверяем: это самый надёжный признак основной цены
+    if area and per_m2:
+        for v, _after in cands:
+            for pm in per_m2:
+                if abs(pm * area - v) <= v * 0.015:
+                    return int(round(v))
+    # иначе пропускаем лоты, у которых сразу за ценой стоит цена за метр (блок похожих объявлений)
+    for v, after in cands:
+        if not re.search(r"₽[ \t]*/[ \t]*м|руб\.?[ \t]*/[ \t]*м", after):
+            return int(round(v))
+    return int(round(cands[0][0])) if cands else None
+
 
 def parse_text(text):
     t = text.replace("\u00a0", " ").replace("\r\n", "\n").replace("\r", "\n")
     lines = [l.strip() for l in t.split("\n") if l.strip()]
     d = {}
 
-    # цена: «8 950 000 ₽», «8 950 000 руб.», «8,95 млн ₽»
-    price = None
-    m = re.search(r"(?<![\w])(\d{1,3}(?:[ \t]\d{3})+|\d{4,})(?:[.,]\d+)?[ \t]*(?:₽|руб\.?|RUB)", t, re.I)
-    if m:
-        price = num(m.group(1))
-    if not price:
-        m = re.search(r"(\d+(?:[.,]\d+)?)\s*млн", t, re.I)
-        if m:
-            price = num(m.group(1))
-            if price:
-                price = price * 1_000_000
-    d["price"] = int(price) if price else None
-
     # площадь
     m = re.search(r"(\d+(?:[.,]\d+)?)[ \t]*(?:м²|м2|кв\.?[ \t]*м\.?)", t, re.I)
     if not m:
         m = re.search(r"(?:общая[ \t]+)?площад[ьи][ \t]*[:\-]?[ \t]*(\d+(?:[.,]\d+)?)", t, re.I)
     d["area"] = num(m.group(1)) if m else None
+
+    # цена: «8 950 000 ₽», «8 950 000 руб.», «8,95 млн ₽»
+    d["price"] = _extract_price(t, d["area"])
 
     # комнаты
     rooms = None
@@ -126,7 +162,7 @@ def parse_text(text):
     # этаж
     floor = floors = None
     # «Этаж 4 из 18», «4 из 18 этаж», «4 этаж из 18», «4/18 этаж», «этаж 4/18»
-    m = re.search(r"этаж[ \t]*[:\-]?[ \t]*(\d+)[ \t]*(?:из|/)[ \t]*(\d+)", t, re.I)
+    m = re.search(r"этаж[ \t]*(?:[:\-][ \t]*)?(?:\r?\n[ \t]*)?(\d+)[ \t]*(?:из|/)[ \t]*(\d+)", t, re.I)
     if not m:
         m = re.search(r"(\d+)[ \t]*(?:из|/)[ \t]*(\d+)[ \t]*-?[ \t]*й?[ \t]*этаж", t, re.I)
     if not m:
@@ -199,12 +235,15 @@ def _norm_addr(addr):
     s = str(addr or "").replace("\u00a0", " ").lower().replace("ё", "е")
     s = re.sub(r"[«»\"']", "", s)
     s = re.sub(r"(?<![а-яa-z])ул\.?(?=\s|,|$)", "улица", s)
+    s = re.sub(r"(?<![а-яa-z])просп\.?(?=\s|,|$)", "проспект", s)
     s = re.sub(r"(?<![а-яa-z])пр-т(?=\s|,|$)", "проспект", s)
     s = re.sub(r"(?<![а-яa-z])пр\.?(?=\s|,|$)", "проспект", s)
+    s = re.sub(r"(?<![а-яa-z])пр-д(?=\s|,|$)", "проезд", s)
     s = re.sub(r"(?<![а-яa-z])наб\.?(?=\s|,|$)", "набережная", s)
     s = re.sub(r"(?<![а-яa-z])пер\.?(?=\s|,|$)", "переулок", s)
     s = re.sub(r"(?<![а-яa-z])б-р(?=\s|,|$)", "бульвар", s)
     s = re.sub(r"(?<![а-яa-z])бул\.?(?=\s|,|$)", "бульвар", s)
+    s = re.sub(r"(?<![а-яa-z])бульв\.?(?=\s|,|$)", "бульвар", s)
     s = re.sub(r"(?<![а-яa-z])пл\.?(?=\s|,|$)", "площадь", s)
     s = re.sub(r"(?<![а-яa-z])ш\.?(?=\s|,|$)", "шоссе", s)
     s = re.sub(r"(?<![а-яa-z])д\.?\s*(?=\d)", "", s)
