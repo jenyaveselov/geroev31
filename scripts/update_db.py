@@ -160,6 +160,8 @@ def main():
                 it["src"] = "yandex"
             else:
                 it["src"] = "2gis"
+        if prev and prev.get("original_src"):
+            it["original_src"] = prev["original_src"]
         it["last_seen"] = today
         items.append(it)
 
