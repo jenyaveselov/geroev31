@@ -25,6 +25,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -55,11 +56,18 @@ def num(v):
     return float(m.group(0)) if m else None
 
 
-STREET = re.compile(
-    r"(?:(?:улица|ул\.?|проспект|пр-т|пр\.?|шоссе|переулок|пер\.?|бульвар|б-р|набережная|наб\.?|"
-    r"площадь|пл\.?|аллея|проезд|линия|квартал)\s+)[^\n]{2,80}",
-    re.I,
-)
+STREET_TYPE = (r"(?:улица|ул\.?|проспект|пр-т|пр\.?|шоссе|переулок|пер\.?|бульвар|б-р|"
+               r"набережная|наб\.?|площадь|пл\.?|аллея|проезд|линия|квартал)")
+NAME_TOKEN = r"[A-Za-zА-Яа-яЁё0-9][A-Za-zА-Яа-яЁё0-9.\-]*"
+HOUSE_PART = (r"(?:д\.?[ \t]*)?\d+[А-Яа-яA-Za-z]?\d*"
+              r"(?:[ \t]*(?:корп\.?|корпус|к|стр\.?|строение|ст\.?|лит\.?|литера)[ \t]*\d*[А-Яа-яA-Za-z]?)?")
+HOUSE_TAIL = r"(?:[ \t]*,[ \t]*|[ \t]+)" + HOUSE_PART
+# «улица Маршала Захарова, 12 к2», «ул. Стойкости, 14», «пр-т Ветеранов, 169к6»
+ADDR_TYPE_FIRST = re.compile(
+    STREET_TYPE + r"[ \t]+" + NAME_TOKEN + r"(?:[ \t]+" + NAME_TOKEN + r"){0,6}?" + HOUSE_TAIL, re.I)
+# «Ленинский проспект, 51», «2-я Комсомольская улица, 8», «Петергофское шоссе, 19»
+ADDR_NAME_FIRST = re.compile(
+    NAME_TOKEN + r"(?:[ \t]+" + NAME_TOKEN + r"){0,6}[ \t]+" + STREET_TYPE + HOUSE_TAIL, re.I)
 
 
 def parse_text(text):
@@ -145,30 +153,34 @@ def parse_text(text):
     d["floor"] = floor
     d["floors"] = floors
 
-    # адрес: строка с улицей и номером дома
+    # адрес: «улица ...», «Ленинский проспект, 51» и т.п. (тип улицы может стоять до или после названия)
+    def addr_candidate(line):
+        if re.search(r"площад[ьи][ \t]+\d+(?:[.,]\d+)?[ \t]*(?:м2|м²|кв\.?[ \t]*м)", line, re.I):
+            return None
+        m = ADDR_TYPE_FIRST.search(line) or ADDR_NAME_FIRST.search(line)
+        if not m:
+            return None
+        cand = m.group(0).strip(" .,·|")
+        if not re.search(r"\d", cand) or re.search(r"(?:м2|м²|кв\.?[ \t]*м)", cand, re.I):
+            return None
+        return cand
+
     addr = None
     for line in lines:
-        m = STREET.search(line)
-        if not m:
+        cand = addr_candidate(line)
+        if not cand:
             continue
-        cand = m.group(0)
-        if not re.search(r"\d", cand):
-            continue
-        # отрезаем цену/площадь, если они попали в ту же строку
-        cand = re.split(
-            r"\s+(?=\d[\d \t]*\s*(?:₽|руб\.?|RUB))"
-            r"|\s+(?=\d+(?:[.,]\d+)?\s*(?:м²|м2|кв\.?\s*м\.?))",
-            cand, flags=re.I)[0]
-        # отрезаем «хвосты» от навигации и метро
-        cand = re.split(r"\s+(?:м\.|метро|мин\.|пешком|рядом|до метро)", cand, flags=re.I)[0]
-        cand = cand.strip(" .,·|")
-        addr = cand
-        break
+        if not addr:
+            addr = cand
+        # строку с городом считаем главным адресом, а не адресом из блока «Похожие объявления»
+        if re.search(r"Санкт-Петербург|СПб|Ленинград", line, re.I):
+            addr = cand
+            break
     if not addr:
         # фолбэк: первая строка, похожая на адрес
         for line in lines[:15]:
             if (re.search(r"\d", line) and len(line) < 90
-                    and not re.search(r"₽|м²|м2|этаж|комнат|квартир|руб|млн|кв\.?\s*м", line, re.I)):
+                    and not re.search(r"₽|м²|м2|этаж|комнат|квартир|руб|млн|кв\.?\s*м|площад", line, re.I)):
                 addr = line.strip(" .,·|")
                 break
     if addr:
@@ -182,30 +194,140 @@ def parse_text(text):
 
 
 
-def geocode(addr):
-    """Координаты дома по адресу: OpenStreetMap (Nominatim), затем уже известные дома из db.json."""
-    q = addr + ", Санкт-Петербург"
-    url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + urllib.parse.quote(q)
+def _norm_addr(addr):
+    """Приводит адрес к одному виду: «ул. Маршала Захарова, 12 к2» → «улица маршала захарова 12к2»."""
+    s = str(addr or "").replace("\u00a0", " ").lower().replace("ё", "е")
+    s = re.sub(r"[«»\"']", "", s)
+    s = re.sub(r"(?<![а-яa-z])ул\.?(?=\s|,|$)", "улица", s)
+    s = re.sub(r"(?<![а-яa-z])пр-т(?=\s|,|$)", "проспект", s)
+    s = re.sub(r"(?<![а-яa-z])пр\.?(?=\s|,|$)", "проспект", s)
+    s = re.sub(r"(?<![а-яa-z])наб\.?(?=\s|,|$)", "набережная", s)
+    s = re.sub(r"(?<![а-яa-z])пер\.?(?=\s|,|$)", "переулок", s)
+    s = re.sub(r"(?<![а-яa-z])б-р(?=\s|,|$)", "бульвар", s)
+    s = re.sub(r"(?<![а-яa-z])бул\.?(?=\s|,|$)", "бульвар", s)
+    s = re.sub(r"(?<![а-яa-z])пл\.?(?=\s|,|$)", "площадь", s)
+    s = re.sub(r"(?<![а-яa-z])ш\.?(?=\s|,|$)", "шоссе", s)
+    s = re.sub(r"(?<![а-яa-z])д\.?\s*(?=\d)", "", s)
+    s = re.sub(r"(?<![а-яa-z])(?:корп\.?|корпус)\s*(\d)", r"к\1", s)
+    s = re.sub(r"(?<![а-яa-z])(?:стр\.?|строение)\s*(\d)", r"ст\1", s)
+    s = re.sub(r"(?<![а-яa-z])(?:лит\.?|литера)\s*([а-яa-z])", r"лит\1", s)
+    s = re.sub(r"(?<=\d)\s*к\.?\s*(?=\d)", "к", s)
+    s = re.sub(r"(?<=\d)\s*ст\.?\s*(?=\d)", "ст", s)
+    s = re.sub(r"\s+", " ", s)
+    s = re.sub(r"\s*,\s*", " ", s)
+    return s.strip(" ,")
+
+
+def _addr_parts(addr):
+    return [p.strip() for p in re.split(r"\s+/\s+", str(addr or "")) if p.strip()]
+
+
+def _street_key(part):
+    s = _norm_addr(part)
+    s = re.sub(r"\s+\d+(?:/\d+)?[а-яa-z]?\d*(?:\s*(?:к|ст|лит)\s*[а-яa-z0-9]*)*\s*$", "", s)
+    return s.strip(" ,")
+
+
+def _house_num(part):
+    s = _norm_addr(part)
+    m = re.search(r"(\d+)(?:/\d+)?(?:[а-яa-z]\d*)?(?:\s*(?:к|ст|лит)\s*[а-яa-z0-9]*)*\s*$", s)
+    return int(m.group(1)) if m else None
+
+
+def _expand_build(s):
+    s = re.sub(r"(?<=\d)к(\d+)", r" корпус \1", s)
+    s = re.sub(r"(?<=\d)ст(\d+)", r" строение \1", s)
+    s = re.sub(r"лит([а-яa-z])", r"литера \1", s)
+    return s
+
+
+def _strip_build(s):
+    return re.sub(r"(?<=\d)(?:к\d+|ст\d+|лит[а-яa-z])", "", s)
+
+
+_DB_INDEX = None
+
+
+def _db_index():
+    """Индекс домов из db.json: точные адреса и дома по названию улицы."""
+    global _DB_INDEX
+    if _DB_INDEX is not None:
+        return _DB_INDEX
+    exact, streets = {}, {}
+    try:
+        dbp = os.path.join(BASE, "db.json")
+        if os.path.exists(dbp):
+            db = json.load(open(dbp, encoding="utf-8"))
+            for it in db.get("items", []):
+                if it.get("lat") is None or it.get("lon") is None:
+                    continue
+                lat, lon = float(it["lat"]), float(it["lon"])
+                for part in _addr_parts(it.get("addr")):
+                    key = _norm_addr(part)
+                    if key and key not in exact:
+                        exact[key] = (lat, lon)
+                    sk = _street_key(part)
+                    if sk:
+                        streets.setdefault(sk, []).append((_house_num(part), lat, lon))
+    except Exception:
+        pass
+    _DB_INDEX = (exact, streets)
+    return _DB_INDEX
+
+
+def _nominatim(q):
+    url = ("https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ru&q="
+           + urllib.parse.quote(q))
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "geroev31-my-cards/1.0 (personal project)"})
-        with urllib.request.urlopen(req, timeout=25) as r:
+        with urllib.request.urlopen(req, timeout=15) as r:
             d = json.loads(r.read().decode("utf-8"))
         if d:
             return float(d[0]["lat"]), float(d[0]["lon"])
     except Exception:
         pass
-    try:
-        dbp = os.path.join(BASE, "db.json")
-        if os.path.exists(dbp):
-            db = json.load(open(dbp, encoding="utf-8"))
-            key = re.sub(r"\s+", " ", addr).strip().lower()
-            for it in db.get("items", []):
-                a = re.sub(r"\s+", " ", str(it.get("addr") or "")).strip().lower()
-                if a == key and it.get("lat") is not None and it.get("lon") is not None:
-                    return float(it["lat"]), float(it["lon"])
-    except Exception:
-        pass
     return None, None
+
+
+def geocode(addr):
+    """Координаты: сначала точное совпадение в db.json, затем Nominatim, затем дом на той же улице."""
+    parts = _addr_parts(addr)
+    exact, streets = _db_index()
+
+    # 1. уже известный дом из базы — быстро и точно
+    for part in parts:
+        hit = exact.get(_norm_addr(part))
+        if hit:
+            return hit[0], hit[1], "из базы по адресу"
+
+    # 2. OpenStreetMap: пробуем исходный адрес, нормализованный и с «корпус/строение»
+    queries = []
+    for part in parts:
+        norm = _norm_addr(part)
+        variants = [part, norm, _expand_build(norm), _strip_build(norm)]
+        for v in variants:
+            q = v.strip(" ,") + ", Санкт-Петербург"
+            if q not in queries:
+                queries.append(q)
+    for idx, q in enumerate(queries[:6]):
+        if idx:
+            time.sleep(1.0)
+        lat, lon = _nominatim(q)
+        if lat is not None:
+            return lat, lon, "через OpenStreetMap"
+
+    # 3. запасной путь: дом на той же улице из базы (координаты приблизительные)
+    for part in parts:
+        cands = streets.get(_street_key(part))
+        if not cands:
+            continue
+        house = _house_num(part)
+        if house is not None:
+            cands = sorted(cands, key=lambda c: abs((c[0] if c[0] is not None else house) - house))
+        _, lat, lon = cands[0]
+        return lat, lon, "по улице (приблизительно)"
+
+    return None, None, ""
 
 
 def main():
@@ -229,10 +351,11 @@ def main():
 
     d = parse_text(text)
     d["lat"], d["lon"], d["url"] = a.lat, a.lon, a.url
+    geo_note = ""
     if d.get("lat") is None and d.get("addr"):
-        d["lat"], d["lon"] = geocode(d["addr"])
+        d["lat"], d["lon"], geo_note = geocode(d["addr"])
         if d.get("lat") is not None:
-            print("координаты найдены по адресу:", d["lat"], d["lon"])
+            print("координаты найдены по адресу:", d["lat"], d["lon"], "—", geo_note)
 
     print("распознано из скопированного текста:")
     for k in ("addr", "price", "area", "rooms", "floor", "floors", "lat", "lon", "url"):
@@ -245,7 +368,7 @@ def main():
         print("укажите его вручную: --url/--lat/--lon, либо добавьте через add_manual.py.")
         return 1
     if d.get("lat") is None or d.get("lon") is None:
-        print("\nне хватает: координаты (не удалось определить по адресу; укажите --lat/--lon)")
+        print("\nне хватает: координаты для адреса «%s» (не удалось определить; укажите --lat/--lon)" % d.get("addr"))
         return 1
 
     if not a.yes and not a.dry:
@@ -254,7 +377,7 @@ def main():
             print("отменено")
             return 0
 
-    cmd = [sys.executable, ADD, "--src", "my",
+    cmd = [sys.executable, ADD, "--src", "my", "--promote",
            "--addr", str(d["addr"]), "--area", str(d["area"]), "--price", str(int(d["price"]))]
     if d.get("rooms") is not None:
         cmd += ["--rooms", str(d["rooms"])]
@@ -275,6 +398,9 @@ def main():
                        encoding="utf-8", errors="replace")
     out = (r.stdout or "") + (r.stderr or "")
     print(out.strip())
+    if "Отмечено как" in out:
+        print("\nГотово: карточка отмечена как «Моё».")
+        return 0
     if "уже есть" in out:
         print("такое объявление уже есть в базе")
         return 0
