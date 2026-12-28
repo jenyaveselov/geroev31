@@ -177,7 +177,7 @@ def main():
     for pid, prev in was.items():
         if pid in found:
             continue
-        if prev.get("src") in ("avito", "manual", "yandex"):
+        if prev.get("src") in ("avito", "manual", "yandex", "my"):
             cur = _manual.get(str(pid))
             if cur is not None:
                 items.append(dict(cur))
