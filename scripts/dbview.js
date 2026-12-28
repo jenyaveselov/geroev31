@@ -902,10 +902,10 @@
 
   try { var _pc = parseInt(localStorage.getItem('g31_pricecap'), 10); if (_pc >= 5 && _pc <= 15) priceCap = _pc; } catch (e) {}
   var sortMode = 'score';
-  var pinShow = { green: true, grey: true, yellow: true, red: true };
+  var pinShow = { green: true, grey: true, yellow: true, red: true, blue: true };
   try {
     var _ps = JSON.parse(localStorage.getItem('g31_pinshow') || '{}') || {};
-    ['green','grey','yellow','red'].forEach(function (k) { if (_ps[k] === false) pinShow[k] = false; });
+    ['green','grey','yellow','red','blue'].forEach(function (k) { if (_ps[k] === false) pinShow[k] = false; });
   } catch (e) {}
   try {
     var _sm = localStorage.getItem('g31_sort');
@@ -4609,7 +4609,7 @@
 
 
 
-  var SRC_NAMES = { '2gis': '2ГИС', cian: 'ЦИАН', domclick: 'Домклик', avito: 'Авито', yandex: 'Яндекс', manual: 'Вручную' };
+  var SRC_NAMES = { '2gis': '2ГИС', cian: 'ЦИАН', domclick: 'Домклик', avito: 'Авито', yandex: 'Яндекс', my: 'Моё', manual: 'Вручную' };
 
 
 
@@ -10498,7 +10498,7 @@
       if (typeof inc.setCollapsed === 'boolean') setCollapsed = inc.setCollapsed;
       if (inc.sortMode === 'score' || inc.sortMode === 'price-asc' || inc.sortMode === 'price-desc') sortMode = inc.sortMode;
       if (inc.pinShow && typeof inc.pinShow === 'object') {
-        ['green','grey','yellow','red'].forEach(function (k) { if (typeof inc.pinShow[k] === 'boolean') pinShow[k] = inc.pinShow[k]; });
+        ['green','grey','yellow','red','blue'].forEach(function (k) { if (typeof inc.pinShow[k] === 'boolean') pinShow[k] = inc.pinShow[k]; });
         try { localStorage.setItem('g31_pinshow', JSON.stringify(pinShow)); } catch (e) {}
       }
       touchSettings();
@@ -12501,11 +12501,12 @@
       '<button type="button" class="tgl' + (sortMode === 'price-desc' ? ' on' : '') + '" data-s="price-desc">Дороже</button>' +
       '</div></div>';
 
-    html += '<div class="dbline"><div class="dbname">Булавки</div><div class="toggles">' +
+    html += '<div class="dbline pinsrow"><div class="dbname">Булавки</div><div class="toggles">' +
       '<button type="button" class="tgl' + (pinShow.green ? ' on' : '') + '" data-pk="green">Зелёные</button>' +
       '<button type="button" class="tgl' + (pinShow.grey ? ' on' : '') + '" data-pk="grey">Серые</button>' +
       '<button type="button" class="tgl' + (pinShow.yellow ? ' on' : '') + '" data-pk="yellow">Жёлтые</button>' +
       '<button type="button" class="tgl' + (pinShow.red ? ' on' : '') + '" data-pk="red">Красные</button>' +
+      '<button type="button" class="tgl' + (pinShow.blue ? ' on' : '') + '" data-pk="blue">Моё</button>' +
       '</div></div>';
 
     html += '<div class="sblock">' +
@@ -15282,7 +15283,7 @@
 
 
 
-  function pinSvg(n, sel, dim, fav, hot) {
+  function pinSvg(n, sel, dim, fav, hot, mine) {
 
 
 
@@ -15298,7 +15299,7 @@
 
 
 
-    var fill = sel ? '#12202c' : (hot ? '#e53935' : (fav ? '#ffd21f' : (dim ? '#c3ccd4' : '#b6dfa0')));
+    var fill = sel ? '#12202c' : (hot ? '#e53935' : (fav ? '#ffd21f' : (mine ? '#2f6fd0' : (dim ? '#c3ccd4' : '#b6dfa0'))));
 
 
 
@@ -15442,7 +15443,7 @@
 
 
 
-  function pinHref(n, sel, dim, fav, hot) {
+  function pinHref(n, sel, dim, fav, hot, mine) {
 
 
 
@@ -15458,7 +15459,7 @@
 
 
 
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pinSvg(n, sel, dim, fav, hot));
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pinSvg(n, sel, dim, fav, hot, mine));
 
 
 
@@ -17614,7 +17615,7 @@
 
 
 
-      iconImageHref: pinHref(pinLabel(it), isSel, !!viewed[String(it.id)], !!favs[String(it.id)], !!fav2[String(it.id)]),
+      iconImageHref: pinHref(pinLabel(it), isSel, !!viewed[String(it.id)], !!favs[String(it.id)], !!fav2[String(it.id)], isMy(it)),
 
 
 
@@ -17783,15 +17784,18 @@
 
 
   /* цвет булавки по состоянию: red — особо избранное, yellow — избранное, grey — просмотренное, green — обычное */
-  function pinKind(id) {
+  /* карточка добавлена вручную (категория «Моё») */
+  function isMy(it) { return String((it && it.src) || '') === 'my'; }
+  function pinKind(id, it) {
     id = String(id);
     if (fav2[id]) return 'red';
     if (favs[id]) return 'yellow';
+    if (it ? isMy(it) : isMy(db.items.filter(function (x) { return String(x.id) === id; })[0])) return 'blue';
     if (viewed[id]) return 'grey';
     return 'green';
   }
 
-  function pinAllowed(it) { return !!pinShow[pinKind(it.id)]; }
+  function pinAllowed(it) { return !!pinShow[pinKind(it.id, it)]; }
   /* выбранное объявление не прячем по цвету: сначала даём его изучить, скрытие — при переходе
      на другое объявление (тогда выбранным станет уже оно) */
   function pinVisible(it) {
